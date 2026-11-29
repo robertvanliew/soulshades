@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Soul Shades — Electronic Press Kit</title>
+<!-- Source for public/press/soul-shades-press-kit.pdf, the download on /epk.
+     To rebuild: open this file in Chrome, Print > Save as PDF, paper Letter,
+     margins None, background graphics on, and save over that file. Then
+     re-capture page 1 as public/press/soul-shades-press-kit-cover.webp and
+     update the size and date in KIT in src/pages/Epk.tsx. Colours come from the "Get Up" cover: cobalt sky, navy
+     skyline, molten gold, burnt orange. Facts only, in step with /epk and
+     public/llms.txt. Every address on the page is a real link. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  @page { size: 8.5in 11in; margin: 0; }
+  :root {
+    --navy: #101d57;
+    --navy-2: #182770;
+    --sans: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+    --cobalt: #2f52cf;
+    --gold: #eaa83a;
+    --gold-2: #f6cf7a;
+    --amber: #c4661d;
+    --cream: #f6ead0;
+    --text: #e3e8f7;
+    --muted: #9eaad4;
+    --line: rgba(246, 207, 122, 0.26);
+    --hair: rgba(158, 170, 212, 0.18);
+    --radius: 10pt;
+    --art: url('../../public/releases/get-up.jpg');
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--navy); }
+  body { font-family: 'Newsreader', Georgia, serif; color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  .num { font-variant-numeric: lining-nums tabular-nums; }
+
+  .page {
+    position: relative; width: 8.5in; height: 11in; overflow: hidden;
+    display: flex; flex-direction: column;
+    break-after: page;
+    background: var(--navy);
+    padding: 0.72in 0.8in 1in 0.8in;
+  }
+  .page:last-child { break-after: auto; }
+  .push { margin-top: auto; }
+  /* Blocks keep their own height; only the gap above .push stretches. */
+  .page > * { flex-shrink: 0; }
+
+  .kicker { font-family: 'Geist', sans-serif; font-size: 8pt; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+  .h { margin-top: 12pt; font-family: 'Instrument Serif', Georgia, serif; font-size: 46pt; font-weight: 400; line-height: 1; letter-spacing: -0.012em; color: var(--cream); }
+  .h em { font-style: italic; color: var(--gold-2); }
+  .foot {
+    position: absolute; left: 0.8in; right: 0.8in; bottom: 0.4in;
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-top: 9pt; border-top: 1px solid var(--hair);
+    font-family: 'Geist', sans-serif; font-size: 7pt; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+  }
+  .foot b { color: var(--gold); font-weight: 600; }
+  .foot a { color: var(--muted); }
+  .ext { font-family: 'Geist', sans-serif; font-size: 0.8em; color: var(--gold); }
+
+  /* ── 1 · Cover ──────────────────────────────────────── */
+  .cover { padding: 0; }
+  .cover-art { position: absolute; inset: 0 0 auto 0; height: 8.6in; background: var(--art) center / cover no-repeat; }
+  .cover-art::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(16,29,87,0.82) 0%, rgba(16,29,87,0.35) 18%, rgba(16,29,87,0) 34%, rgba(16,29,87,0) 58%, var(--navy) 100%);
+  }
+  .cover-top { position: absolute; top: 0.6in; left: 0.75in; right: 0.75in; display: flex; justify-content: space-between; align-items: flex-start; }
+  .cover-top img { display: block; width: 1.85in; }
+  .cover-top .kicker { color: var(--cream); text-align: right; line-height: 2; }
+  .cover-body { position: absolute; left: 0.75in; right: 0.75in; bottom: 0.7in; }
+  .cover-body > .kicker { margin-bottom: 10pt; }
+  .cover-title {
+    font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 118pt; line-height: 0.8; letter-spacing: 0.005em;
+    background: linear-gradient(100deg, var(--gold-2) 0%, var(--gold) 45%, var(--amber) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .cover-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.4in; margin-top: 16pt; padding-top: 16pt; border-top: 1px solid var(--line); }
+  .cover-sub { font-family: 'Instrument Serif', serif; font-size: 22pt; line-height: 1.18; color: var(--cream); }
+  .cover-sub em { color: var(--gold-2); }
+  .cover-date { text-align: right; font-family: 'Geist', sans-serif; font-size: 8.5pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text); line-height: 2; }
+  .cover-date b { display: block; color: var(--gold); font-weight: 600; }
+  .cover-date a { color: var(--cream); border-bottom: 1px solid var(--line); }
+
+  /* ── 2 · At a glance ────────────────────────────────── */
+  .glance { display: grid; grid-template-columns: 1fr 2.55in; gap: 0.42in; align-items: start; margin-top: 0.32in; }
+  .lede { font-size: 14.5pt; line-height: 1.52; color: var(--cream); }
+  .lede::first-letter { font-family: 'Instrument Serif', serif; float: left; font-size: 52pt; line-height: 0.8; padding: 5pt 7pt 0 0; color: var(--gold); }
+  .portrait { height: 3.4in; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+  /* Zoomed to heads and shoulders: the full-length studio shot showed too much coat. */
+  .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.45); transform-origin: 66% 24%; }
+  .cap { margin-top: 7pt; font-family: 'Geist', sans-serif; font-size: 7pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 0.4in; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stats div { padding: 15pt 10pt 14pt 0; }
+  .stats div + div { padding-left: 14pt; border-left: 1px solid var(--hair); }
+  .stats strong { display: flex; align-items: flex-end; height: 32pt; font-family: 'Bebas Neue', sans-serif; font-size: 34pt; font-weight: 400; line-height: 1; color: var(--gold); white-space: nowrap; }
+  .stats strong.sm { font-size: 25pt; }
+  .stats span { display: block; margin-top: 6pt; font-family: 'Geist', sans-serif; font-size: 7.5pt; line-height: 1.45; color: var(--muted); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.4in; }
+  .facts div { display: grid; grid-template-columns: 0.95in 1fr; gap: 10pt; padding: 10pt 0; border-bottom: 1px solid var(--hair); }
+  .facts div:nth-child(-n+2) { border-top: 1px solid var(--hair); }
+  .facts dt { font-family: 'Geist', sans-serif; font-size: 7pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); padding-top: 3pt; }
+  .facts dd { font-family: var(--sans); font-size: 10pt; line-height: 1.45; color: var(--text); }
+  .facts dd a { border-bottom: 1px solid var(--line); }
+
+  /* ── 3 · Biography ──────────────────────────────────── */
+  .bio { columns: 2; column-gap: 0.34in; margin-top: 0.32in; }
+  .bio p { font-family: var(--sans); font-size: 9.6pt; line-height: 1.72; letter-spacing: -0.003em; color: var(--text); margin-bottom: 10pt; text-wrap: pretty; }
+  .bio cite { font-style: normal; font-weight: 500; color: var(--cream); }
+  .members { display: grid; grid-template-columns: 1fr 1fr; gap: 0.22in; }
+  .member { position: relative; display: block; height: 2.75in; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+  .member img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .member div { position: absolute; inset: auto 0 0 0; padding: 36pt 14pt 12pt; background: linear-gradient(180deg, rgba(16,29,87,0), rgba(16,29,87,0.94)); }
+  .member h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 24pt; line-height: 1; letter-spacing: 0.03em; color: var(--cream); }
+  .member p { margin-top: 4pt; font-family: 'Geist', sans-serif; font-size: 7.5pt; letter-spacing: 0.06em; color: var(--gold-2); }
+  .member p span { display: block; }
+  .member p span:last-child { margin-top: 3pt; color: var(--cream); }
+
+  /* ── 4 · Live ───────────────────────────────────────── */
+  .shots { display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: 2.6in; gap: 0.14in; margin-top: 0.3in; }
+  .shots img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
+  .events { margin-top: 0.3in; }
+  .event { display: grid; grid-template-columns: 1.25in 1fr auto; gap: 14pt; align-items: baseline; padding: 12pt 0; border-bottom: 1px solid var(--hair); }
+  .event:first-child { border-top: 1px solid var(--line); }
+  .event time { font-family: 'Geist', sans-serif; font-size: 7.5pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+  .event h3 { font-family: var(--sans); font-weight: 600; font-size: 12.5pt; line-height: 1.25; letter-spacing: -0.01em; color: var(--cream); }
+  .event h3 em { font-style: normal; font-weight: 400; color: var(--gold-2); }
+  .event p { margin-top: 3pt; font-family: 'Geist', sans-serif; font-size: 8pt; color: var(--muted); }
+  .event .more { font-family: 'Geist', sans-serif; font-size: 7.5pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+  .quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.34in; padding-top: 0.26in; }
+  .quote { padding-left: 14pt; border-left: 2px solid var(--gold); }
+  .quote p { font-family: var(--sans); font-weight: 500; font-size: 11.5pt; line-height: 1.55; letter-spacing: -0.01em; color: var(--cream); text-wrap: pretty; }
+  .quote footer { margin-top: 10pt; font-family: 'Geist', sans-serif; font-size: 7.5pt; letter-spacing: 0.04em; color: var(--muted); }
+  .quote footer b { color: var(--gold-2); font-weight: 600; }
+
+  /* ── 5 · Listen & contact ───────────────────────────── */
+  .release { display: grid; grid-template-columns: 2.45in 1fr; gap: 0.34in; align-items: center; margin-top: 0.32in; padding: 0.22in; border: 1px solid var(--line); border-radius: calc(var(--radius) + 4pt); background: rgba(17,29,82,0.55); }
+  .release img { display: block; width: 100%; aspect-ratio: 1; border-radius: 4pt; }
+  .release .title { margin-top: 6pt; font-family: 'Bebas Neue', sans-serif; font-size: 58pt; line-height: 0.88; color: var(--gold); }
+  .release p { margin-top: 9pt; font-family: var(--sans); font-size: 10pt; line-height: 1.6; color: var(--text); }
+  .release .date { margin-top: 12pt; font-family: 'Geist', sans-serif; font-size: 8pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-2); }
+  .release .url { margin-top: 6pt; font-family: 'Geist', sans-serif; font-size: 8.5pt; color: var(--cream); }
+  .release .url a { border-bottom: 1px solid var(--line); }
+  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 0.3in; margin-top: 0.3in; }
+  .links a { display: flex; justify-content: space-between; align-items: baseline; padding: 9pt 0; border-bottom: 1px solid var(--hair); }
+  .links a:nth-child(-n+3) { border-top: 1px solid var(--hair); }
+  .links b { display: block; font-family: 'Geist', sans-serif; font-size: 9.5pt; font-weight: 600; color: var(--cream); }
+  .links small { display: block; margin-top: 2pt; font-family: 'Geist', sans-serif; font-size: 7.5pt; color: var(--muted); }
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 0.34in; }
+  .contact h3 { font-family: 'Geist', sans-serif; font-size: 7pt; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .contact a { display: inline-block; margin-top: 8pt; font-family: var(--sans); font-weight: 500; font-size: 13pt; letter-spacing: -0.01em; color: var(--cream); border-bottom: 1px solid var(--line); }
+  .contact p { margin-top: 6pt; font-family: 'Geist', sans-serif; font-size: 7.5pt; color: var(--muted); line-height: 1.55; }
+  .signoff { display: flex; justify-content: space-between; align-items: center; margin-top: 0.36in; padding-top: 0.24in; border-top: 1px solid var(--line); }
+  .signoff img { display: block; width: 1.7in; }
+  .signoff p { font-family: var(--sans); font-size: 9.5pt; color: var(--muted); }
+  .signoff p a { color: var(--gold-2); }
+  .signoff p a { border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<!-- 1 · Cover -->
+<section class="page cover">
+  <div class="cover-art"></div>
+  <div class="cover-top">
+    <a href="https://soulshadesmusic.com/"><img src="../../public/press/soul-shades-logo-stacked-for-dark-backgrounds.png" alt="Soul Shades" /></a>
+    <p class="kicker">Electronic Press Kit<br />New York City · <span class="num">2026</span></p>
+  </div>
+  <div class="cover-body">
+    <p class="kicker">The new single</p>
+    <h1 class="cover-title"><a href="https://soulshadesmusic.com/get-up">Get Up</a></h1>
+    <div class="cover-row">
+      <p class="cover-sub">DJ DX <em>&amp;</em> Julie Schatz.<br />A DJ set with a live violin on top.</p>
+      <p class="cover-date"><b>Out Friday</b><span class="num">December 18, 2026</span><br />
+        <a href="https://open.spotify.com/artist/2GES5fSFNcx25lv9RFcQjP">Spotify</a> · <a href="https://music.apple.com/us/artist/soul-shades/1783698611">Apple Music</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · At a glance -->
+<section class="page" style="--slice: 30%">
+  <p class="kicker">01 · At a glance</p>
+  <h2 class="h">Blending genres,<br /><em>creating moods.</em></h2>
+  <div class="glance">
+    <p class="lede">
+      Soul Shades is a New York–based music duo of DJ DX and vocalist and multi-instrumentalist Julie Schatz.
+      Formed in 2024, they blend Deep House, Afro House, Jazz, R&amp;B and Hip-Hop, playing DJ sets with live
+      violin, vocals and keys over the mix. With 14 releases, more than 10 million views across TikTok and
+      Instagram and a blend featured by Ninja Tune, they play clubs, corporate events, weddings and private
+      parties in New York and worldwide.
+    </p>
+    <figure>
+      <div class="portrait"><img src="../../public/ss-hero.jpg" alt="DJ DX and Julie Schatz" /></div>
+      <figcaption class="cap">DJ DX and Julie Schatz</figcaption>
+    </figure>
+  </div>
+  <div class="stats num">
+    <div><strong>10M+</strong><span>Views across TikTok and Instagram</span></div>
+    <div><strong>14</strong><span>Releases</span></div>
+    <div><strong class="sm">Ninja Tune</strong><span>Featured blend</span></div>
+    <div><strong>1,000+</strong><span>Guests at Contentsquare CX Circle NYC</span></div>
+  </div>
+  <dl class="facts push">
+    <div><dt>Members</dt><dd><a href="https://djdxmusic.com/">DJ DX</a>, <a href="https://julieschatzmusic.com/">Julie Schatz</a></dd></div>
+    <div><dt>Formed</dt><dd><span class="num">2024</span>, New York City</dd></div>
+    <div><dt>Sound</dt><dd>Deep House, Afro House, Jazz, R&amp;B, Hip-Hop, Reggaeton</dd></div>
+    <div><dt>Live show</dt><dd>DJ set with live violin, vocals and keys</dd></div>
+  </dl>
+  <div class="foot"><span><b>Soul Shades</b> · Press Kit · <span class="num">02 / 05</span></span><a href="https://soulshadesmusic.com/">soulshadesmusic.com</a></div>
+</section>
+
+<!-- 3 · Biography -->
+<section class="page" style="--slice: 62%">
+  <p class="kicker">02 · Biography</p>
+  <h2 class="h">Two crate-diggers,<br /><em>one set.</em></h2>
+  <div class="bio">
+    <p>
+      Soul Shades is a New York–based duo of DJ DX and Julie Schatz. DJ DX is a DJ, turntablist, producer and
+      rapper with more than 25 years behind the decks. Julie Schatz is a vocalist, violinist, pianist and
+      producer. Together since 2024, they make music that moves between Deep House, Afro House, Jazz, R&amp;B,
+      Hip-Hop and Reggaeton, and they perform it the same way: DJ DX mixes while Julie plays violin and keys
+      and sings over the set, live.
+    </p>
+    <p>
+      Both came up crate-digging in New York, DJ DX in the vinyl racks and Julie through the CD stacks, and the
+      catalogue reflects it. Originals including <cite>“Beyond Your Mind,”</cite> <cite>“Wait For Me,”</cite>
+      <cite>“Kiss Of Life”</cite> and <cite>“Buzz In London”</cite> sit beside blends of songs that rarely share
+      a playlist. Their pairing of <cite>“I Only Smoke When I Drink”</cite> with <cite>“Englishman in New York”</cite>
+      was featured by the label Ninja Tune.
+    </p>
+    <p>
+      The duo has 14 releases and more than 10 million views across TikTok and Instagram. Their new single,
+      <a href="https://soulshadesmusic.com/get-up"><cite>“Get Up,”</cite></a> is out on Friday, December 18, 2026.
+    </p>
+    <p>
+      On stage, Soul Shades plays clubs, weddings, private parties and corporate events across New York, New
+      Jersey and Connecticut, and further afield by arrangement. Recent dates include Contentsquare’s CX Circle
+      NYC at The Glasshouse, a reception for more than 1,000 guests, and a rooftop reception for the law firm
+      NautaDutilh at 620 Loft &amp; Garden in Rockefeller Center.
+    </p>
+  </div>
+  <div class="members push">
+    <a class="member" href="https://djdxmusic.com/">
+      <img src="../../public/glasshouse-dj-dx-contentsquare-nyc.jpg" alt="DJ DX at the decks" style="object-position:50% 34%" />
+      <div><h3>DJ DX</h3><p><span>DJ · Turntablist · Producer · Rapper</span><span>djdxmusic.com ↗</span></p></div>
+    </a>
+    <a class="member" href="https://julieschatzmusic.com/">
+      <img src="../../public/nautadutilh-julie-violin-cathedral-nyc.jpg" alt="Julie Schatz on violin" style="object-position:58% 30%" />
+      <div><h3>Julie Schatz</h3><p><span>Vocals · Violin · Keys · Production</span><span>julieschatzmusic.com ↗</span></p></div>
+    </a>
+  </div>
+  <div class="foot"><span><b>Soul Shades</b> · Press Kit · <span class="num">03 / 05</span></span><a href="https://soulshadesmusic.com/">soulshadesmusic.com</a></div>
+</section>
+
+<!-- 4 · Live -->
+<section class="page" style="--slice: 44%">
+  <p class="kicker">03 · Live</p>
+  <h2 class="h">The record stops<br /><em>being a record.</em></h2>
+  <div class="shots">
+    <img src="../../public/nautadutilh-violin-skyline-nyc.jpg" alt="Julie Schatz on violin with the Manhattan skyline" style="object-position:70% 92%" />
+    <img src="../../public/nautadutilh-dj-dx-620-loft-garden-nyc.jpg" alt="DJ DX at 620 Loft &amp; Garden" style="object-position:50% 35%" />
+    <img src="../../public/julie-schatz-violin-cocktail-hour.jpg" alt="Julie Schatz at a cocktail hour" style="object-position:50% 20%" />
+  </div>
+  <div class="events">
+    <a class="event" href="https://djdxmusic.com/venues/hutong-nyc">
+      <time class="num">Nov 21, 2026</time>
+      <div><h3>Private event <em>at Hutong NYC</em></h3><p>Bloomberg Tower, Midtown Manhattan · DJ set with live violin</p></div>
+      <span class="more">Photos ↗</span>
+    </a>
+    <a class="event" href="https://soulshadesmusic.com/events/contentsquare-cx-circle-nyc">
+      <time class="num">Oct 13, 2026</time>
+      <div><h3>Contentsquare CX Circle NYC <em>at The Glasshouse</em></h3><p>Hell’s Kitchen, Manhattan · evening reception · <span class="num">1,000+</span> guests</p></div>
+      <span class="more">Write-up ↗</span>
+    </a>
+    <a class="event" href="https://soulshadesmusic.com/events/nautadutilh-620-loft-garden">
+      <time class="num">Jun 2, 2026</time>
+      <div><h3>NautaDutilh reception <em>at 620 Loft &amp; Garden</em></h3><p>Rockefeller Center rooftop · DJ set with live violin · <span class="num">175</span> guests</p></div>
+      <span class="more">Write-up ↗</span>
+    </a>
+  </div>
+  <div class="quotes push">
+    <blockquote class="quote">
+      <p>“The music was just perfect and the vibe was great. I love the uniqueness of keyboard and violin together with DJing. I don’t think there are a lot of DJs who come with this built into the duo.”</p>
+      <footer><b>Sue Krebs</b> · NautaDutilh New York P.C.</footer>
+    </blockquote>
+    <blockquote class="quote">
+      <p>“Your performance set the tone for our event, and the addition of the violin amplified our guests’ experience and made the evening memorable.”</p>
+      <footer><b>Anna Naraine</b> · NautaDutilh New York P.C.</footer>
+    </blockquote>
+  </div>
+  <div class="foot"><span><b>Soul Shades</b> · Press Kit · <span class="num">04 / 05</span></span><a href="https://soulshadesmusic.com/">soulshadesmusic.com</a></div>
+</section>
+
+<!-- 5 · Listen & contact -->
+<section class="page" style="--slice: 78%">
+  <p class="kicker">04 · Listen &amp; contact</p>
+  <h2 class="h">Hear it <em>first.</em></h2>
+  <div class="release">
+    <a href="https://soulshadesmusic.com/get-up"><img src="../../public/releases/get-up.jpg" alt="Get Up cover art" /></a>
+    <div>
+      <p class="kicker">New single</p>
+      <p class="title"><a href="https://soulshadesmusic.com/get-up">Get Up</a></p>
+      <p>The new release from Soul Shades. Follow the duo on Spotify or Apple Music to hear it the moment it drops.</p>
+      <p class="date num">Out Friday, December 18, 2026</p>
+      <p class="url"><a href="https://soulshadesmusic.com/get-up">soulshadesmusic.com/get-up</a></p>
+    </div>
+  </div>
+  <div class="links">
+    <a href="https://open.spotify.com/artist/2GES5fSFNcx25lv9RFcQjP"><span><b>Spotify</b><small>Soul Shades</small></span><span class="ext">↗</span></a>
+    <a href="https://music.apple.com/us/artist/soul-shades/1783698611"><span><b>Apple Music</b><small>Soul Shades</small></span><span class="ext">↗</span></a>
+    <a href="https://www.youtube.com/@soulshadesmusic"><span><b>YouTube</b><small>@soulshadesmusic</small></span><span class="ext">↗</span></a>
+    <a href="https://www.tiktok.com/@soulshadesmusic"><span><b>TikTok</b><small>@soulshadesmusic</small></span><span class="ext">↗</span></a>
+    <a href="https://www.instagram.com/soulshadesmusic/"><span><b>Instagram</b><small>@soulshadesmusic</small></span><span class="ext">↗</span></a>
+    <a href="https://soulshadesmusic.bandcamp.com/"><span><b>Bandcamp</b><small>soulshadesmusic.bandcamp.com</small></span><span class="ext">↗</span></a>
+  </div>
+  <div class="contact push">
+    <div>
+      <h3>Press &amp; general</h3>
+      <a href="mailto:hello@soulshadesmusic.com">hello@soulshadesmusic.com</a>
+      <p>Interviews, premieres, playlists and print-resolution photos.</p>
+    </div>
+    <div>
+      <h3>Bookings</h3>
+      <a href="mailto:bookings@soulshadesmusic.com">bookings@soulshadesmusic.com</a>
+      <p>Clubs, weddings, private parties and corporate events. Reply within 24–48 hours.</p>
+    </div>
+  </div>
+  <div class="signoff">
+    <a href="https://soulshadesmusic.com/"><img src="../../public/press/soul-shades-logo-horizontal-for-dark-backgrounds.png" alt="Soul Shades" /></a>
+    <p>Photos, logos and bios at <a href="https://soulshadesmusic.com/epk">soulshadesmusic.com/epk</a></p>
+  </div>
+  <div class="foot"><span><b>Soul Shades</b> · Press Kit · <span class="num">05 / 05</span></span><a href="https://soulshadesmusic.com/">soulshadesmusic.com</a></div>
+</section>
+
+</body>
+</html>

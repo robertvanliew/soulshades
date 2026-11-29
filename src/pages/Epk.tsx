@@ -2,6 +2,18 @@ import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
 import { BookingDialogProvider, useBookingDialog } from '../components/BookingDialog';
 import { responsive } from '../lib/img';
+import { DownloadIcon, ExternalIcon } from '../components/icons';
+
+/* The printable press kit. Source: brand/epk/epk.html, printed to this path;
+   the preview is page 1 of the same render. Update KIT when it is rebuilt. */
+const KIT = {
+  href: '/press/soul-shades-press-kit.pdf',
+  file: 'Soul-Shades-Press-Kit.pdf',
+  cover: '/press/soul-shades-press-kit-cover.webp',
+  pages: 5,
+  size: '4.1 MB',
+  updated: 'November 29, 2026',
+};
 
 /* /epk: the electronic press kit. One page a planner, venue or journalist can
    take everything from: bios to quote, fast facts, photos and logos to
@@ -116,8 +128,8 @@ function Body() {
             page is free to use when writing about or promoting Soul Shades.
           </p>
           <div className="sp-actions">
-            <a href="#photos" className="ss-hero-btn">Photos &amp; logos</a>
-            <button type="button" className="ss-hero-btn ss-hero-btn--ghost" aria-haspopup="dialog" onClick={book}>Booking inquiry</button>
+            <a href={KIT.href} download={KIT.file} className="ss-hero-btn"><DownloadIcon /> Download press kit</a>
+            <a href="#photos" className="ss-hero-btn ss-hero-btn--ghost">Photos &amp; logos</a>
           </div>
         </div>
         <div className="sp-hero-photo">
@@ -184,6 +196,29 @@ function Body() {
         </ul>
       </section>
 
+      <section className="sp-block epk-kit" id="press-kit" aria-labelledby="epk-kit">
+        <a className="epk-kit-doc" href={KIT.href} target="_blank" rel="noopener" aria-label="Open the press kit PDF in a new tab">
+          <img src={KIT.cover} alt="Cover of the Soul Shades press kit: the Get Up painting with the single’s title in gold" width={612} height={792} loading="lazy" decoding="async" />
+        </a>
+        <div className="epk-kit-text">
+          <h2 id="epk-kit" className="sp-h2">The press kit, in one file</h2>
+          <p>
+            Everything on this page as a five-page PDF in the colours of the new single: bios, highlights, recent
+            events, client quotes and contacts. Every link inside it opens.
+          </p>
+          <dl className="epk-kit-meta">
+            <div><dt>Format</dt><dd>PDF</dd></div>
+            <div><dt>Pages</dt><dd>{KIT.pages}</dd></div>
+            <div><dt>Size</dt><dd>{KIT.size}</dd></div>
+            <div><dt>Updated</dt><dd>{KIT.updated}</dd></div>
+          </dl>
+          <div className="sp-actions">
+            <a href={KIT.href} download={KIT.file} className="ss-hero-btn"><DownloadIcon /> Download PDF</a>
+            <a href={KIT.href} target="_blank" rel="noopener" className="ss-hero-btn ss-hero-btn--ghost">Open in a new tab <ExternalIcon /></a>
+          </div>
+        </div>
+      </section>
+
       <section className="sp-block" id="photos" aria-labelledby="epk-photos">
         <h2 id="epk-photos" className="sp-h2">Press photos</h2>
         <p className="sp-note epk-note">Web resolution. For print-resolution files, email <a href="mailto:hello@soulshadesmusic.com">hello@soulshadesmusic.com</a>.</p>
@@ -223,6 +258,10 @@ function Body() {
       <section className="sp-block" aria-labelledby="epk-events">
         <h2 id="epk-events" className="sp-h2">Recent events</h2>
         <ul className="epk-list">
+          <li>
+            <a href="https://djdxmusic.com/venues/hutong-nyc" target="_blank" rel="noopener"><strong>Private event</strong> <span aria-hidden="true">↗</span></a>
+            <span>Hutong NYC, Bloomberg Tower · November 21, 2026 · DJ set with live violin</span>
+          </li>
           <li>
             <a href="/events/contentsquare-cx-circle-nyc"><strong>Contentsquare CX Circle NYC</strong></a>
             <span>The Glasshouse, Hell’s Kitchen · October 13, 2026 · 1,000+ guests</span>

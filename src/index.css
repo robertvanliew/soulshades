@@ -6864,6 +6864,43 @@ html { scrollbar-width: auto; scrollbar-color: #8A6240 #0f0b07; }
 .epk-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text-1); text-decoration: none; font-size: 15px; transition: border-color 160ms ease, background 160ms ease; }
 .epk-links a:hover { border-color: var(--gold); background: rgba(198,160,122,0.08); }
 .epk .sp-cta p { margin-top: 10px; line-height: 1.8; color: var(--text-2); }
+
+/* The downloadable PDF: its real cover, with two sheets fanned behind it so
+   it reads as a document, next to what is in it and the two ways to get it. */
+.epk-kit { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 64px; align-items: center; }
+.epk-kit-doc { position: relative; display: block; width: 100%; max-width: 300px; isolation: isolate; border-radius: 6px; transition: transform 320ms var(--ease-out); }
+.epk-kit-doc::before, .epk-kit-doc::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 6px;
+  background: #182770; border: 1px solid rgba(246,207,122,0.18);
+  transition: transform 320ms var(--ease-out);
+}
+.epk-kit-doc::before { transform: translate(14px, 10px) rotate(3deg); background: #121f5f; }
+.epk-kit-doc::after { transform: translate(7px, 5px) rotate(1.5deg); }
+.epk-kit-doc img {
+  display: block; width: 100%; height: auto; border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.35), 0 22px 48px -12px rgba(0,0,0,0.65);
+}
+@media (hover: hover) and (pointer: fine) {
+  .epk-kit-doc:hover { transform: translateY(-4px); }
+  .epk-kit-doc:hover::before { transform: translate(22px, 14px) rotate(5deg); }
+  .epk-kit-doc:hover::after { transform: translate(11px, 7px) rotate(2.5deg); }
+}
+.epk-kit-doc:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+.epk-kit-text > p { max-width: 54ch; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.7; color: rgba(244,244,245,0.78); }
+.epk-kit-meta { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 0 32px; margin-top: 24px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.epk-kit-meta dt { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); }
+.epk-kit-meta dd { margin-top: 4px; font-size: 15px; color: var(--text-1); font-variant-numeric: tabular-nums; }
+.epk-kit .sp-actions { margin-top: 24px; }
+.sp-actions .ss-hero-btn svg { flex: none; }
+.ss-hero-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .epk-kit-doc, .epk-kit-doc::before, .epk-kit-doc::after { transition: none; }
+}
+@media (max-width: 900px) {
+  .epk-kit { grid-template-columns: 1fr; gap: 40px; }
+  .epk-kit-doc { max-width: 220px; }
+  .epk-kit-meta { grid-template-columns: repeat(2, auto); row-gap: 14px; }
+}
 @media (max-width: 900px) {
   .epk-stats { grid-template-columns: 1fr 1fr; }
   .epk-photos, .epk-logos { grid-template-columns: 1fr 1fr; }

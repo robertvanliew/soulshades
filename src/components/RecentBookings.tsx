@@ -26,6 +26,9 @@ type Media = {
 type Gig = {
   id: string;
   href: string;
+  /** Link label; set for write-ups that live on another site. */
+  hrefLabel?: string;
+  external?: boolean;
   date: string;
   title: string;
   venue: string;
@@ -37,6 +40,53 @@ type Gig = {
 };
 
 const GIGS: Gig[] = [
+  // Hutong, November 21, 2026. Facts from djdxmusic src/data/venues.ts and
+  // showcase.ts: private event, Bloomberg Tower, Julie on violin confirmed by
+  // the owner. The client is not named (no permission). The full photo and
+  // video set lives on DJ DX's Hutong venue page, so this links there.
+  {
+    id: 'hutong',
+    href: 'https://djdxmusic.com/venues/hutong-nyc',
+    hrefLabel: 'Every photo and clip on djdxmusic.com',
+    external: true,
+    date: 'November 21, 2026',
+    title: 'Private Event',
+    venue: 'Hutong NYC',
+    sub: 'Julie Schatz on live violin over DJ DX’s set at a private event inside Bloomberg Tower. Speeches on the mic first, then a dance floor that filled the room in front of the bar.',
+    specs: [
+      ['Event', 'Private event'],
+      ['Venue', 'Hutong, Bloomberg Tower, 731 Lexington Avenue'],
+      ['Area', 'Midtown Manhattan'],
+      ['Set', 'DJ set with live violin'],
+    ],
+    viewerLabel: 'Private event at Hutong NYC: photos and video',
+    shots: [
+      {
+        kind: 'video',
+        src: '/videos/hutong-nyc-violin-over-the-dj-set.mp4',
+        poster: '/hutong-nyc-violin-over-the-dj-set-poster.jpg',
+        alt: 'Julie Schatz on live violin over the DJ set beside the booth at Hutong NYC',
+        cap: 'Julie Schatz over the set',
+        lazyVideo: true,
+      },
+      {
+        kind: 'img',
+        src: '/hutong-nyc-dj-booth-private-event.jpg',
+        alt: 'The Soul Shades DJ booth at Hutong NYC, lit up by the tall windows, with speakers and keyboard',
+        cap: 'The booth by the windows',
+        width: 1200,
+        height: 1600,
+      },
+      {
+        kind: 'video',
+        src: '/videos/hutong-nyc-dance-floor-opens.mp4',
+        poster: '/hutong-nyc-dance-floor-opens-poster.jpg',
+        alt: 'The dance floor filling up at a private event at Hutong NYC',
+        cap: 'The dance floor opens',
+        lazyVideo: true,
+      },
+    ],
+  },
   {
     id: 'contentsquare',
     href: '/events/contentsquare-cx-circle-nyc',
@@ -167,7 +217,7 @@ export default function RecentBookings() {
       <div className="ss-section-label">Recent Bookings</div>
       <h2 className="ss-section-title" id="bookings-title">Where We’ve <span>Played</span></h2>
       <p className="ss-section-sub">
-        Two recent corporate events in Manhattan. Select any photo or video to see it full screen.
+        Three recent events in Manhattan, from a private event at Hutong to a 1,000-guest conference reception. Select any photo or video to see it full screen.
       </p>
 
       {GIGS.map(g => (
@@ -179,7 +229,9 @@ export default function RecentBookings() {
                 {g.title} <span>at {g.venue}</span>
               </h3>
               <p className="gig-sub">{g.sub}</p>
-              <a href={g.href} className="gig-cta-link gig-more">Read the full event write-up →</a>
+              {g.external
+                ? <a href={g.href} className="gig-cta-link gig-more" target="_blank" rel="noopener">{g.hrefLabel} <span aria-hidden="true">↗</span></a>
+                : <a href={g.href} className="gig-cta-link gig-more">{g.hrefLabel ?? 'Read the full event write-up'} →</a>}
             </div>
             <dl className="gig-specs">
               {g.specs.map(([k, v]) => (

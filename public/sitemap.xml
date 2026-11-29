@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://soulshadesmusic.com/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <image:image>
       <image:loc>https://soulshadesmusic.com/og-image.jpg</image:loc>
     </image:image>
@@ -16,10 +16,13 @@
     <image:image>
       <image:loc>https://soulshadesmusic.com/glasshouse-dj-dx-contentsquare-nyc.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/hutong-nyc-dj-booth-private-event.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://soulshadesmusic.com/dj-violin-duo-nyc</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://soulshadesmusic.com/wedding-dj-violin-duo-nyc</loc>
@@ -30,7 +33,7 @@
   </url>
   <url>
     <loc>https://soulshadesmusic.com/epk</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <image:image>
       <image:loc>https://soulshadesmusic.com/ss-hero.jpg</image:loc>
     </image:image>
@@ -68,7 +71,7 @@
   </url>
   <url>
     <loc>https://soulshadesmusic.com/privacy</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://soulshadesmusic.com/terms</loc>
