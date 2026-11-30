@@ -7,7 +7,16 @@ import { useId, useRef, useState } from 'react';
 
 type Status = 'idle' | 'sending' | 'done' | 'error';
 
-export default function NewsletterSignup({ id = 'newsletter' }: { id?: string }) {
+type Copy = { label?: string; title?: string; sub?: string; button?: string; done?: string };
+
+export default function NewsletterSignup({
+  id = 'newsletter',
+  label = 'Mailing List',
+  title = 'Hear new music first',
+  sub = 'New releases, mixes and show dates, straight from DJ DX and Julie.',
+  button = 'Join the list',
+  done = 'You’re on the list. Thank you for listening.',
+}: { id?: string } & Copy) {
   const uid = useId();
   const shownAt = useRef(Date.now());
   const [status, setStatus] = useState<Status>('idle');
@@ -42,13 +51,13 @@ export default function NewsletterSignup({ id = 'newsletter' }: { id?: string })
   return (
     <section id={id} className="ss-section nl" aria-labelledby={`${uid}-h`}>
       <div className="nl-text">
-        <p className="ss-section-label">Mailing List</p>
-        <h2 id={`${uid}-h`} className="nl-title">Hear new music first</h2>
-        <p className="nl-sub">New releases, mixes and show dates, straight from DJ DX and Julie.</p>
+        <p className="ss-section-label">{label}</p>
+        <h2 id={`${uid}-h`} className="nl-title">{title}</h2>
+        <p className="nl-sub">{sub}</p>
       </div>
 
       {status === 'done' ? (
-        <p className="nl-done" role="status">You’re on the list. Thank you for listening.</p>
+        <p className="nl-done" role="status">{done}</p>
       ) : (
         <form className="nl-form" onSubmit={submit}>
           <div className="nl-fields">
@@ -64,7 +73,7 @@ export default function NewsletterSignup({ id = 'newsletter' }: { id?: string })
               Website <input name="website" type="text" tabIndex={-1} autoComplete="off" />
             </label>
             <button type="submit" className="ss-hero-btn nl-btn" disabled={status === 'sending'}>
-              {status === 'sending' ? 'Joining…' : 'Join the list'}
+              {status === 'sending' ? 'Joining…' : button}
             </button>
           </div>
           <p className="nl-fine">

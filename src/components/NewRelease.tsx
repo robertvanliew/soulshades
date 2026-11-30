@@ -13,6 +13,11 @@ const MOTION_MP4 = '/releases/get-up-motion.mp4';
 const RELEASE = new Date('2026-12-18T00:00:00-05:00');
 const SPOTIFY = 'https://open.spotify.com/artist/2GES5fSFNcx25lv9RFcQjP';
 const APPLE = 'https://music.apple.com/us/artist/soul-shades/1783698611';
+/* Toolost pre-save page: one link that offers Spotify pre-save, Apple Music
+   pre-add and the other stores. Before release it is the main button and
+   Follow drops to secondary; on release day the buttons go back to the
+   artist profiles until the track links are in. */
+export const PRESAVE = 'https://too.fm/wjy0w4';
 
 function useCountdown(target: Date) {
   const [now, setNow] = useState(() => Date.now());
@@ -132,7 +137,7 @@ export default function NewRelease({ asPage = false }: { asPage?: boolean }) {
         <p className="nr-sub">
           {out
             ? 'The new Soul Shades release is out now on every platform.'
-            : 'The new Soul Shades release. Follow on Spotify or Apple Music to hear it the moment it drops.'}
+            : 'The new Soul Shades release. Pre-save it on Spotify or pre-add it on Apple Music and it lands in your library the moment it drops.'}
         </p>
 
         {!out && (
@@ -142,14 +147,28 @@ export default function NewRelease({ asPage = false }: { asPage?: boolean }) {
             <div><dt>Minutes</dt><dd>{String(minutes).padStart(2, '0')}</dd></div>
           </dl>
         )}
+        {!out && <p className="nr-count-note">Counting down to 12:00 AM Eastern, Friday, December 18.</p>}
 
         <div className="nr-actions">
-          <a className="ss-hero-btn" href={SPOTIFY} target="_blank" rel="noopener noreferrer">
-            <SpotifyIcon /> {out ? 'Listen on Spotify' : 'Follow on Spotify'}
-          </a>
-          <a className="ss-hero-btn ss-hero-btn--ghost" href={APPLE} target="_blank" rel="noopener noreferrer">
-            <AppleMusicIcon /> Apple Music
-          </a>
+          {!out && PRESAVE ? (
+            <>
+              <a className="ss-hero-btn" href={PRESAVE} target="_blank" rel="noopener noreferrer">
+                <SpotifyIcon /> Pre-save Get Up
+              </a>
+              <a className="ss-hero-btn ss-hero-btn--ghost" href={SPOTIFY} target="_blank" rel="noopener noreferrer">
+                <SpotifyIcon /> Follow on Spotify
+              </a>
+            </>
+          ) : (
+            <>
+              <a className="ss-hero-btn" href={SPOTIFY} target="_blank" rel="noopener noreferrer">
+                <SpotifyIcon /> {out ? 'Listen on Spotify' : 'Follow on Spotify'}
+              </a>
+              <a className="ss-hero-btn ss-hero-btn--ghost" href={APPLE} target="_blank" rel="noopener noreferrer">
+                <AppleMusicIcon /> Apple Music
+              </a>
+            </>
+          )}
         </div>
         {!asPage && <a className="nr-more" href="/get-up">About the release →</a>}
       </Reveal>
