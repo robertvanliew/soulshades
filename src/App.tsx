@@ -4,6 +4,7 @@ import BookingForm from './components/BookingForm';
 import SiteNav from './components/SiteNav';
 import Hero from './components/Hero';
 import StreamStrip from './components/StreamStrip';
+import FullSet from './components/FullSet';
 import NewsletterSignup from './components/NewsletterSignup';
 import About from './components/About';
 import FAQ from './components/FAQ';
@@ -277,6 +278,9 @@ export default function App() {
 
         {/* ── VIDEO SLIDER ── */}
         <VideoSlider />
+
+        {/* ── FULL LIVE SET ── */}
+        <FullSet />
 
         {/* ── FOLLOW & STREAM ── */}
         <StreamStrip />
