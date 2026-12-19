@@ -571,8 +571,8 @@ const FACTS = [
   'They play DJ sets with live violin, keys and vocals: Deep House, Afro House, Jazz, R&B, Hip-Hop and Reggaeton.',
   'Soul Shades Music is also the booking home for both artists, so the duo, DJ DX or Julie Schatz can be booked through one inquiry.',
   'Area: New York, New Jersey and Connecticut; worldwide by arrangement.',
-  '14 releases, more than 10 million views across TikTok and Instagram; a blend featured by the label Ninja Tune. New release "Get Up" out December 18, 2026.',
-  'Recent clients: Contentsquare (CX Circle NYC, The Glasshouse, 1,000+ guests, Oct 13 2026) and NautaDutilh New York P.C. (620 Loft & Garden, Rockefeller Center, 175 guests, June 2026).',
+  '14 releases, more than 10 million views across TikTok and Instagram; a blend featured by the label Ninja Tune. New release "Get Up" is out now (December 18, 2026): https://soulshadesmusic.com/get-up',
+  'Recent clients: Baron Capital (holiday party, Charles Engelhard Court, The Metropolitan Museum of Art, Dec 16 2026), Contentsquare (CX Circle NYC, The Glasshouse, 1,000+ guests, Oct 13 2026) and NautaDutilh New York P.C. (620 Loft & Garden, Rockefeller Center, 175 guests, June 2026).',
   'Booking: reply within 24-48 hours with availability, a recommended format and a written quote; confirmed by a signed performance agreement. COI and W-9 available on request.',
   'Website: https://soulshadesmusic.com/  Booking email: bookings@soulshadesmusic.com',
   'Duo page: https://soulshadesmusic.com/dj-violin-duo-nyc  Corporate page: https://soulshadesmusic.com/corporate-event-entertainment-nyc',
@@ -628,6 +628,7 @@ function buildMcpServer(ip: string) {
     inputSchema: {},
     annotations: { readOnlyHint: true, openWorldHint: false },
   }, async () => mcpText([
+    'Baron Capital holiday party | Charles Engelhard Court, The Metropolitan Museum of Art, 1000 Fifth Ave | December 16, 2026 | DJ set with live violin | https://soulshadesmusic.com/events/live-violin-the-met-engelhard-court',
     'Contentsquare CX Circle NYC | The Glasshouse, 660 12th Ave, Hell\'s Kitchen | October 13, 2026 | 1,000+ guests | evening reception, 5-7 pm',
     'NautaDutilh New York P.C. reception | 620 Loft & Garden, Rockefeller Center | June 2026 | 175 guests | DJ set with live violin',
     '"The music was just perfect and the vibe was great. I love the uniqueness of keyboard and violin together with DJing." (Sue Krebs, NautaDutilh New York P.C.)',

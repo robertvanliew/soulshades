@@ -4182,17 +4182,18 @@ html { scroll-padding-top: 92px; }
     padding: 0;
   }
 
-  /* Portrait keeps its own half; both faces stay clear of the type. */
+  /* The photo keeps its own half; both people stay clear of the type. */
   .ss-hero-bg {
     inset: 0 0 0 auto;
     width: 62%;
-    object-position: 50% 42%;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 34%);
-            mask-image: linear-gradient(to right, transparent 0%, #000 34%);
+    object-position: 12% 50%;
+    /* Eased stops: a straight fade leaves a visible edge in the bright sky. */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.06) 8%, rgba(0,0,0,0.24) 18%, rgba(0,0,0,0.54) 30%, rgba(0,0,0,0.82) 43%, rgba(0,0,0,0.96) 54%, #000 64%);
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.06) 8%, rgba(0,0,0,0.24) 18%, rgba(0,0,0,0.54) 30%, rgba(0,0,0,0.82) 43%, rgba(0,0,0,0.96) 54%, #000 64%);
   }
   .ss-hero-overlay {
     background:
-      linear-gradient(to right, #0a0805 0%, #0a0805 30%, rgba(10,8,5,0) 62%),
+      linear-gradient(to right, #0a0805 0%, #0a0805 34%, rgba(10,8,5,0.55) 44%, rgba(10,8,5,0.16) 56%, rgba(10,8,5,0) 70%),
       linear-gradient(to bottom, rgba(10,8,5,0.55) 0%, rgba(10,8,5,0) 22%, rgba(10,8,5,0) 58%, #0a0805 96%);
   }
 
@@ -4571,12 +4572,12 @@ html { scroll-padding-top: 92px; }
     display: block;
     width: 100%;
     height: min(125vw, 78svh);
-    object-position: 50% 60%;
+    object-position: 36% 50%;
   }
   .ss-hero-overlay {
     bottom: auto;
     height: min(125vw, 78svh);
-    background: linear-gradient(to bottom, rgba(10,8,5,0.5) 0%, rgba(10,8,5,0) 24%, rgba(10,8,5,0) 52%, #0a0805 100%);
+    background: linear-gradient(to bottom, rgba(10,8,5,0.5) 0%, rgba(10,8,5,0) 24%, rgba(10,8,5,0) 48%, rgba(10,8,5,0.6) 74%, #0a0805 100%);
   }
   .ss-hero-content {
     position: relative;
@@ -4615,6 +4616,11 @@ html { scroll-padding-top: 92px; }
 /* Section labels pick up the tan; everything else stays neutral. */
 .ss-page .ss-section-label,
 .ss-page .sec-label { color: var(--gold); }
+
+/* Small laptops: the photo box is narrower, so shift to keep the groom in. */
+@media (min-width: 901px) and (max-width: 1240px) {
+  .ss-hero-bg { object-position: 34% 50%; }
+}
 
 /* Hero: the numbers moved to their own section, so the hero is shorter. */
 @media (min-width: 901px) {
@@ -6118,76 +6124,6 @@ button.short-poster { font: inherit; }
 /* Touch: the badge is always shown, since there's no hover. */
 @media (hover: none) {
   .cb-shot::after, .cb-hero-shot::after { opacity: 1; transform: none; }
-}
-
-.lb-overlay { position: fixed; inset: 0; z-index: 1300; background: rgba(8,6,4,0.94); }
-.lb-panel {
-  position: fixed;
-  inset: 0;
-  z-index: 1301;
-  display: grid;
-  place-items: center;
-  padding: 64px 84px 40px;
-}
-.lb-panel:focus { outline: none; }
-.lb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.lb-figure { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; max-height: 100%; }
-.lb-media {
-  display: block;
-  max-width: min(1200px, 100%);
-  max-height: calc(100svh - 170px);
-  width: auto;
-  height: auto;
-  border-radius: 12px;
-  object-fit: contain;
-  background: #000;
-  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
-}
-.lb-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  width: 100%;
-  max-width: 900px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--text-2);
-}
-.lb-count { flex: none; font-variant-numeric: tabular-nums; color: var(--text-3); }
-.lb-nav, .lb-close {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid rgba(243,236,227,0.2);
-  border-radius: 50%;
-  background: rgba(20,14,9,0.7);
-  color: #F3ECE3;
-  cursor: pointer;
-  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
-}
-.lb-nav { top: 50%; transform: translateY(-50%); }
-.lb-nav--prev { left: 20px; }
-.lb-nav--next { right: 20px; }
-.lb-close { top: 18px; right: 20px; }
-.lb-nav:hover, .lb-close:hover { background: var(--gold); border-color: var(--gold); color: #0a0a0a; }
-.lb-nav:active { transform: translateY(-50%) scale(0.95); }
-.lb-close:active { transform: scale(0.95); }
-.lb-nav:focus-visible, .lb-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-@keyframes lb-in { from { opacity: 0; } }
-@keyframes lb-out { to { opacity: 0; } }
-.lb-overlay[data-state="open"], .lb-panel[data-state="open"] { animation: lb-in 200ms var(--ease-out); }
-.lb-overlay[data-state="closed"], .lb-panel[data-state="closed"] { animation: lb-out 150ms var(--ease-out); }
-.lb-media { animation: lb-in 250ms var(--ease-out); }
-@media (max-width: 700px) {
-  .lb-panel { padding: 70px 12px 24px; }
-  .lb-media { max-height: calc(100svh - 190px); border-radius: 10px; }
-  .lb-nav { top: auto; bottom: 18px; transform: none; width: 44px; height: 44px; }
-  .lb-nav:active { transform: scale(0.95); }
-  .lb-nav--prev { left: calc(50% - 56px); }
-  .lb-nav--next { right: calc(50% - 56px); }
-  .lb-caption { padding: 0 4px 60px; font-size: 13px; }
 }
 
 /* ── Page scrollbar: visible, in the brand's brown ─────────────────── */

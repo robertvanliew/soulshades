@@ -1,22 +1,30 @@
+import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
-import NewRelease, { PRESAVE, RELEASE_URL, releaseJsonLd } from '../components/NewRelease';
+import NewRelease, { ALL_STORES, LISTEN, RELEASE_URL, releaseJsonLd } from '../components/NewRelease';
 import NewsletterSignup from '../components/NewsletterSignup';
+import { trackEvent } from '../lib/analytics';
 import { webp } from '../lib/img';
 
-/* /get-up: the release page for "Get Up". Facts are the confirmed ones:
-   title, artists and credits, date (Friday, December 18, 2026), length,
-   genre, label, the teaser and the visualizer premiere. The countdown block
-   switches itself to "Out now" on release day; the pre-save button appears
-   once its link is pasted into NewRelease.tsx. Track links, lyrics and the
-   vinyl link go in only once they are real. */
+/* /get-up: the release page for "Get Up", out since Friday, December 18, 2026.
+   Listening links live in NewRelease.tsx. Lyrics and the vinyl link go in only
+   once they are real. */
 
 const SITE = 'https://soulshadesmusic.com';
-const TITLE = 'Get Up by Soul Shades | Out Friday, December 18, 2026';
-const DESCRIPTION = 'Get Up is the new song from Soul Shades: a soul house duet sung by Julie Schatz and DJ DX. Out Friday, December 18, 2026. Watch the teaser and get a reminder when it drops.';
+const TITLE = 'Get Up by Soul Shades | Out Now: Listen and Watch';
+const DESCRIPTION = 'Get Up, the soul house duet by Soul Shades, is out now. Play it on Spotify, Apple Music and every major service, and watch the official visualizer.';
 
-const TEASER = { id: 'Bu575Z1D1o8', title: 'Soul Shades - Get Up (Official Teaser)' };
-const PREMIERE = 'https://youtu.be/XkOtFeycGAY';
+const VIDEOS = [
+  { id: 'XkOtFeycGAY', title: 'Soul Shades - Get Up (Official Visualizer)', description: 'The official visualizer for Get Up by Soul Shades, a soul house duet sung by Julie Schatz and DJ DX.', uploadDate: '2026-12-18T09:00:09-08:00', duration: 'PT3M3S' },
+  { id: 'Bu575Z1D1o8', title: 'Soul Shades - Get Up (Official Teaser)', description: 'A short teaser for Get Up, the Soul Shades single released December 18, 2026.', uploadDate: '2026-11-30T12:53:24-08:00', duration: 'PT36S' },
+];
+const VISUALIZER = VIDEOS[0];
+const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+
+const SERVICES: [string, string][] = [
+  ['Spotify', LISTEN.spotify], ['Apple Music', LISTEN.apple], ['YouTube Music', LISTEN.youtubeMusic],
+  ['Amazon Music', LISTEN.amazon], ['Tidal', LISTEN.tidal], ['SoundCloud', LISTEN.soundcloud], ['All services', ALL_STORES],
+];
 
 const FOLLOW: [string, string][] = [
   ['Spotify', 'https://open.spotify.com/artist/2GES5fSFNcx25lv9RFcQjP'],
@@ -29,9 +37,9 @@ const FOLLOW: [string, string][] = [
 
 const FAQS: { q: string; a: React.ReactNode; text: string }[] = [
   {
-    q: 'When does Get Up come out?',
-    text: 'Get Up is out on Friday, December 18, 2026, on Spotify, Apple Music and the other streaming platforms. Pre-save it on Spotify or pre-add it on Apple Music and it will be in your library the day it drops.',
-    a: <>Get Up is out on Friday, December 18, 2026, on Spotify, Apple Music and the other streaming platforms. <a href={PRESAVE} target="_blank" rel="noopener noreferrer">Pre-save it on Spotify or pre-add it on Apple Music</a> and it will be in your library the day it drops.</>,
+    q: 'When did Get Up come out?',
+    text: 'Get Up came out on Friday, December 18, 2026, on Soul Shades Music.',
+    a: <>Get Up came out on Friday, December 18, 2026, on Soul Shades Music.</>,
   },
   {
     q: 'What genre is Get Up?',
@@ -45,13 +53,13 @@ const FAQS: { q: string; a: React.ReactNode; text: string }[] = [
   },
   {
     q: 'Where can I listen to Get Up?',
-    text: 'From December 18, on Spotify, Apple Music, YouTube and the other streaming platforms. Until then, the teaser is on YouTube and on this page.',
-    a: <>From December 18, on Spotify, Apple Music, YouTube and the other streaming platforms. Until then, the teaser is on YouTube and <a href="#teaser">on this page</a>.</>,
+    text: 'On Spotify, Apple Music, YouTube Music, Amazon Music, Tidal and SoundCloud. The links are on this page.',
+    a: <>On Spotify, Apple Music, YouTube Music, Amazon Music, Tidal and SoundCloud. <a href="#listen">The links are on this page</a>.</>,
   },
   {
     q: 'Is there a video for Get Up?',
-    text: 'Yes. The official teaser is on YouTube now, and the official visualizer premieres on the Soul Shades YouTube channel, where you can set a reminder.',
-    a: <>Yes. The official teaser is on YouTube now, and the official visualizer premieres on the Soul Shades YouTube channel, where you can <a href={PREMIERE} target="_blank" rel="noopener noreferrer">set a reminder</a>.</>,
+    text: 'Yes. The official visualizer is on the Soul Shades YouTube channel and on this page.',
+    a: <>Yes. The official visualizer is on <a href={watchUrl(VISUALIZER.id)} target="_blank" rel="noopener noreferrer">the Soul Shades YouTube channel</a> and <a href="#watch">on this page</a>.</>,
   },
   {
     q: 'Who is Soul Shades?',
@@ -59,6 +67,23 @@ const FAQS: { q: string; a: React.ReactNode; text: string }[] = [
     a: <>Soul Shades is a New York duo: DJ DX and Julie Schatz, formed in 2024. They write and release music together, including <cite>“Beyond Your Mind,”</cite> <cite>“Wait For Me”</cite> and <cite>“Buzz In London,”</cite> and play it live at events. <a href="/">More about the duo</a>.</>,
   },
 ];
+
+/** Spotify's player loads on tap, so its scripts and cookies wait for the visitor. */
+function SpotifyPlayer() {
+  const [on, setOn] = useState(false);
+  if (on) {
+    return <iframe className="gu-spotify" title="Get Up by Soul Shades on Spotify" src={`${LISTEN.spotify.replace('.com/', '.com/embed/')}?theme=0`} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" />;
+  }
+  return (
+    <button type="button" className="fullset-card" onClick={() => { setOn(true); trackEvent('getup_play', { service: 'spotify' }); }}>
+      <span className="fullset-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></span>
+      <span className="fullset-text">
+        <span className="fullset-name">Play Get Up here</span>
+        <span className="fullset-sub">Opens the Spotify player on this page. 3 minutes and 3 seconds.</span>
+      </span>
+    </button>
+  );
+}
 
 function Body() {
   const sameAs = FOLLOW.map(([, href]) => href);
@@ -69,7 +94,6 @@ function Body() {
         ...releaseJsonLd,
         '@context': undefined,
         description: DESCRIPTION,
-        duration: 'PT3M3S',
         genre: ['Soul house', 'Deep house'],
         recordLabel: 'Soul Shades Music',
         byArtist: {
@@ -83,13 +107,17 @@ function Body() {
             { '@type': 'Person', name: 'Julie Schatz', url: 'https://julieschatzmusic.com/' },
           ],
         },
-        subjectOf: {
+        subjectOf: VIDEOS.map(v => ({
           '@type': 'VideoObject',
-          name: TEASER.title,
-          url: `https://www.youtube.com/watch?v=${TEASER.id}`,
-          embedUrl: `https://www.youtube-nocookie.com/embed/${TEASER.id}`,
-          thumbnailUrl: `https://i.ytimg.com/vi/${TEASER.id}/hqdefault.jpg`,
-        },
+          name: v.title,
+          description: v.description,
+          uploadDate: v.uploadDate,
+          duration: v.duration,
+          url: watchUrl(v.id),
+          embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+          thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+          creator: { '@id': `${SITE}/#soulshades` },
+        })),
       },
       {
         '@type': 'WebPage',
@@ -149,18 +177,23 @@ function Body() {
 
       <NewRelease asPage />
 
-      <section className="sp-block gu-teaser" id="teaser" aria-labelledby="gu-teaser-h">
-        <div className="gu-head">
-          <h2 id="gu-teaser-h" className="sp-h2">Watch the teaser</h2>
-          <a className="gu-remind" href={PREMIERE} target="_blank" rel="noopener noreferrer">
-            Set a reminder for the visualizer premiere <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+      <section className="sp-block" id="listen" aria-labelledby="gu-listen-h">
+        <h2 id="gu-listen-h" className="sp-h2">Listen</h2>
+        <SpotifyPlayer />
+        <ul className="epk-links gu-services">
+          {SERVICES.map(([name, href]) => (
+            <li key={name}><a href={href} target="_blank" rel="noopener noreferrer">{name} <span aria-hidden="true">↗</span></a></li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="sp-block" id="watch" aria-labelledby="gu-watch-h">
+        <h2 id="gu-watch-h" className="sp-h2">Watch the visualizer</h2>
         <div className="gu-video">
           <div className="ss-video-ratio">
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${TEASER.id}?rel=0`}
-              title={TEASER.title}
+              src={`https://www.youtube-nocookie.com/embed/${VISUALIZER.id}?rel=0`}
+              title={VISUALIZER.title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
               loading="lazy"
@@ -172,7 +205,7 @@ function Body() {
       <section className="sp-block" aria-labelledby="gu-track-h">
         <h2 id="gu-track-h" className="sp-h2">The track</h2>
         <dl className="sp-facts gu-facts">
-          <div><dt>Release</dt><dd>Friday, December 18, 2026</dd></div>
+          <div><dt>Released</dt><dd>Friday, December 18, 2026</dd></div>
           <div><dt>Length</dt><dd>3:03</dd></div>
           <div><dt>Genre</dt><dd>Soul house, deep house</dd></div>
           <div><dt>Label</dt><dd>Soul Shades Music</dd></div>
@@ -183,12 +216,12 @@ function Body() {
       </section>
 
       <NewsletterSignup
-        id="get-up-reminder"
-        label="Release reminder"
-        title="Tell me when it drops"
-        sub="One email on December 18 with the links to Get Up, then the occasional note about new music from Soul Shades."
-        button="Remind me"
-        done="You’re on the list. We’ll email you the day Get Up is out."
+        id="get-up-list"
+        label="New music by email"
+        title="Hear the next one first"
+        sub="The occasional note about new music from Soul Shades. Nothing else."
+        button="Sign me up"
+        done="You’re on the list. We’ll write when there’s new music."
       />
 
       <section className="sp-block" aria-labelledby="gu-faq-h">

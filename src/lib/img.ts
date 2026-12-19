@@ -1,7 +1,7 @@
 import manifest from '../data/images.json';
 
 /* Responsive images. Every photo in public/ has WebP copies at about 640 px
-   and 1280 px wide, each under 100 KB (made by brand/make-webp.py; widths are
+   and 1280 px wide (made by scripts/make-media.mjs; widths are
    in src/data/images.json). Pages ask for the original path and get the
    WebP versions, so the large originals only serve old links and share
    previews.
@@ -15,6 +15,11 @@ const M = manifest as unknown as Record<string, Entry[]>;
 export function webp(src: string): string {
   const e = M[src];
   return e ? e[e.length - 1][0] : src;
+}
+
+/** The smallest WebP copy: thumbnails and blurred placeholders. */
+export function small(src: string): string {
+  return M[src]?.[0][0] ?? src;
 }
 
 /** src, srcSet and sizes for an <img>. */

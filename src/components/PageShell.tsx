@@ -30,6 +30,8 @@ export default function PageShell({ children }: { children: ReactNode }) {
           <a href="/corporate-event-entertainment-nyc">Corporate events</a>
           <a href="/get-up">Get Up, the new release</a>
           <a href="/epk">Press kit</a>
+          <a href="/events/live-violin-the-met-engelhard-court">Live violin at The Met</a>
+          <a href="/media-license">Photo licensing</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           {TRACKING_CONFIGURED && <button type="button" onClick={openCookieSettings}>Cookie settings</button>}

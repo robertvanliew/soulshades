@@ -3,7 +3,10 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://soulshadesmusic.com/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-engelhard-court-holiday-reception.jpg</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://soulshadesmusic.com/og-image.jpg</image:loc>
     </image:image>
@@ -33,7 +36,7 @@
   </url>
   <url>
     <loc>https://soulshadesmusic.com/epk</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <image:image>
       <image:loc>https://soulshadesmusic.com/ss-hero.jpg</image:loc>
     </image:image>
@@ -43,31 +46,60 @@
   </url>
   <url>
     <loc>https://soulshadesmusic.com/corporate-event-entertainment-nyc</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <image:image>
       <image:loc>https://soulshadesmusic.com/glasshouse-event-space-hudson-nyc.jpg</image:loc>
     </image:image>
   </url>
   <url>
+    <loc>https://soulshadesmusic.com/events/live-violin-the-met-engelhard-court</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-engelhard-court-holiday-reception.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-live-violin-engelhard-court.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-soul-shades-booth-tiffany-loggia.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-engelhard-court-diana-holiday-party.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-dj-dx-engelhard-court.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-christmas-tree-2026.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-fifth-avenue-at-night.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://soulshadesmusic.com/events/contentsquare-cx-circle-nyc</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <image:image>
       <image:loc>https://soulshadesmusic.com/glasshouse-dj-dx-contentsquare-nyc.jpg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://soulshadesmusic.com/events/nautadutilh-620-loft-garden</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <image:image>
       <image:loc>https://soulshadesmusic.com/nautadutilh-group-photo-cathedral-nyc.jpg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://soulshadesmusic.com/get-up</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <image:image>
       <image:loc>https://soulshadesmusic.com/releases/get-up.jpg</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://soulshadesmusic.com/media-license</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://soulshadesmusic.com/privacy</loc>

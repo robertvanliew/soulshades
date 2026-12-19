@@ -8,6 +8,7 @@ import { CartProvider } from './components/CartContext';
 import { PlayerProvider } from './components/PlayerContext';
 import { initAnalytics, trackPageView } from './lib/analytics';
 import './index.css';
+import './media.css';
 
 // Every page is saved as real HTML at build time (scripts/prerender.mjs) for
 // crawlers and link previews that don't run JavaScript. Once the app is

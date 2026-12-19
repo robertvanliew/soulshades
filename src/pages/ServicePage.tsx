@@ -46,6 +46,15 @@ type PageData = {
 
 const EVENTS: Event[] = [
   {
+    title: 'Holiday Party',
+    venue: 'The Met',
+    meta: 'December 16, 2026',
+    img: '/met-museum-engelhard-court-holiday-reception.jpg',
+    alt: 'Guests at a holiday party in the Charles Engelhard Court at The Met, between the gilded Diana and the Branch Bank facade',
+    specs: [['Client', 'Baron Capital'], ['Venue', 'Charles Engelhard Court, The Metropolitan Museum of Art'], ['Set', 'DJ set with live violin']],
+    href: '/events/live-violin-the-met-engelhard-court',
+  },
+  {
     title: 'Contentsquare CX Circle NYC',
     venue: 'The Glasshouse',
     meta: 'October 13, 2026',
@@ -195,7 +204,7 @@ const CORPORATE: PageData = {
   lead: (
     <>
       Soul Shades provides live music for corporate events in New York: a DJ set with live violin, keys and
-      vocals, played by DJ DX and Julie Schatz. Recent clients include Contentsquare, with more than 1,000 guests
+      vocals, played by DJ DX and Julie Schatz. Recent clients include Baron Capital, at The Met; Contentsquare, with more than 1,000 guests
       at The Glasshouse, and NautaDutilh New York P.C., with 175 guests at 620 Loft &amp; Garden in Rockefeller
       Center. Corporate bookings start at $1,200 for a solo musician and $3,500 for the duo.
     </>
@@ -275,7 +284,7 @@ const CORPORATE: PageData = {
   ],
   related: [
     { href: '/dj-violin-duo-nyc', label: 'The DJ + live violin duo', note: 'How the duo works, and what it costs' },
-    { href: '/#recent-booking', label: 'Where we’ve played', note: 'Photos and video from both events' },
+    { href: '/#recent-booking', label: 'Where we’ve played', note: 'Photos and video from recent events' },
     { href: '/#services', label: 'Every format and price', note: 'The duo, DJ DX and Julie Schatz' },
   ],
 };

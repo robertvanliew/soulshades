@@ -1,27 +1,14 @@
-import LightboxGroup from './LightboxGroup';
+import { MediaGroup, MediaTile } from './MediaViewer';
 import Reveal from './Reveal';
 import { useBookingDialog } from './BookingDialog';
-import { responsive, webp } from '../lib/img';
+import type { MediaSlug } from '../data/media';
 
 /* "Where We've Played": each event is a short case study a planner can scan —
    who the client was, where, how many guests, what we played — followed by
    captioned photos and video. Clients are named with their OK (see
    djdx-website-new src/data/events.ts).
 
-   `alt` describes the picture for screen readers and becomes the caption in
-   the full-screen viewer; `cap` is the short label printed on the tile. */
-
-type Media = {
-  kind: 'img' | 'video';
-  src: string;
-  poster?: string;
-  alt: string;
-  cap: string;
-  width?: number;
-  height?: number;
-  /** Don't fetch the clip until it's needed (large files above the fold of nothing). */
-  lazyVideo?: boolean;
-};
+   The photos and clips themselves are described in src/data/media.ts. */
 
 type Gig = {
   id: string;
@@ -35,11 +22,30 @@ type Gig = {
   sub: string;
   specs: [string, string][];
   viewerLabel: string;
-  banner?: Media;
-  shots: Media[];
+  banner?: MediaSlug;
+  shots: MediaSlug[];
 };
 
 const GIGS: Gig[] = [
+  // The Met, December 16, 2026. Baron Capital agreed to be named, never linked.
+  {
+    id: 'met',
+    href: '/events/live-violin-the-met-engelhard-court',
+    hrefLabel: 'See the night and a guide to the room',
+    date: 'December 16, 2026',
+    title: 'Holiday Party',
+    venue: 'The Met',
+    sub: 'Julie Schatz walked the Charles Engelhard Court with her violin, between the sculpture and the reflecting pool, while DJ DX ran the music from under the Tiffany loggia.',
+    specs: [
+      ['Client', 'Baron Capital'],
+      ['Venue', 'The Metropolitan Museum of Art, American Wing'],
+      ['Area', 'Fifth Avenue, Manhattan'],
+      ['Set', 'DJ set with live violin'],
+    ],
+    viewerLabel: 'Holiday party at The Met: photos and video',
+    banner: 'the-met-engelhard-court-reception',
+    shots: ['live-violin-in-the-court', 'booth-and-tiffany-windows', 'violin-by-the-reflecting-pool'],
+  },
   // Hutong, November 21, 2026. Facts from djdxmusic src/data/venues.ts and
   // showcase.ts: private event, Bloomberg Tower, Julie on violin confirmed by
   // the owner. The client is not named (no permission). The full photo and
@@ -60,32 +66,7 @@ const GIGS: Gig[] = [
       ['Set', 'DJ set with live violin'],
     ],
     viewerLabel: 'Private event at Hutong NYC: photos and video',
-    shots: [
-      {
-        kind: 'video',
-        src: '/videos/hutong-nyc-violin-over-the-dj-set.mp4',
-        poster: '/hutong-nyc-violin-over-the-dj-set-poster.jpg',
-        alt: 'Julie Schatz on live violin over the DJ set beside the booth at Hutong NYC',
-        cap: 'Julie Schatz over the set',
-        lazyVideo: true,
-      },
-      {
-        kind: 'img',
-        src: '/hutong-nyc-dj-booth-private-event.jpg',
-        alt: 'The Soul Shades DJ booth at Hutong NYC, lit up by the tall windows, with speakers and keyboard',
-        cap: 'The booth by the windows',
-        width: 1200,
-        height: 1600,
-      },
-      {
-        kind: 'video',
-        src: '/videos/hutong-nyc-dance-floor-opens.mp4',
-        poster: '/hutong-nyc-dance-floor-opens-poster.jpg',
-        alt: 'The dance floor filling up at a private event at Hutong NYC',
-        cap: 'The dance floor opens',
-        lazyVideo: true,
-      },
-    ],
+    shots: ['hutong-violin-over-the-set', 'hutong-booth', 'hutong-dance-floor'],
   },
   {
     id: 'contentsquare',
@@ -101,32 +82,7 @@ const GIGS: Gig[] = [
       ['Set', 'Evening reception, 5 to 7 pm'],
     ],
     viewerLabel: 'Contentsquare CX Circle at The Glasshouse: photos and video',
-    shots: [
-      {
-        kind: 'video',
-        src: '/videos/glasshouse-contentsquare-nyc.mp4',
-        poster: '/glasshouse-contentsquare-poster.jpg',
-        alt: 'DJ DX at the decks during Contentsquare CX Circle NYC 2026 at The Glasshouse, Hudson River at sunset behind',
-        cap: 'On the floor during the reception',
-        lazyVideo: true,
-      },
-      {
-        kind: 'img',
-        src: '/glasshouse-event-space-hudson-nyc.jpg',
-        alt: 'The Glasshouse event space at 660 12th Avenue, Hell’s Kitchen, with floor-to-ceiling windows onto the Hudson',
-        cap: 'The Glasshouse, 660 12th Avenue',
-        width: 1200,
-        height: 1600,
-      },
-      {
-        kind: 'img',
-        src: '/glasshouse-dj-booth-setup-nyc.jpg',
-        alt: 'The Soul Shades DJ booth set up at The Glasshouse for Contentsquare CX Circle NYC 2026',
-        cap: 'The Soul Shades booth',
-        width: 1200,
-        height: 1600,
-      },
-    ],
+    shots: ['cx-circle-reception', 'the-glasshouse-nyc', 'glasshouse-booth'],
   },
   {
     id: 'nautadutilh',
@@ -144,70 +100,10 @@ const GIGS: Gig[] = [
     viewerLabel: 'NautaDutilh reception at 620 Loft & Garden: photos and video',
     // Every photo is shown at (or very near) its own shape: the panorama as a
     // wide banner, the three portrait shots as tiles.
-    banner: {
-      kind: 'img',
-      src: '/nautadutilh-group-photo-cathedral-nyc.jpg',
-      alt: 'NautaDutilh guests posing for a group photo on the 620 Loft & Garden rooftop in front of St. Patrick’s Cathedral',
-      cap: 'The firm’s group photo, St. Patrick’s Cathedral behind',
-      width: 1920,
-      height: 960,
-    },
-    shots: [
-      {
-        kind: 'img',
-        src: '/nautadutilh-violin-skyline-nyc.jpg',
-        alt: 'Julie Schatz on violin with the Manhattan skyline and St. Patrick’s Cathedral, 620 Loft & Garden rooftop, NYC',
-        cap: 'Julie Schatz, live violin',
-        width: 1600,
-        height: 2133,
-      },
-      {
-        kind: 'img',
-        src: '/nautadutilh-dj-dx-620-loft-garden-nyc.jpg',
-        alt: 'DJ DX at the NautaDutilh corporate reception, 620 Loft & Garden rooftop, NYC, with St. Patrick’s Cathedral in the background',
-        cap: 'DJ DX at the booth',
-        width: 1600,
-        height: 2133,
-      },
-      {
-        kind: 'video',
-        src: '/videos/nautadutilh-rooftop-night-nyc.mp4',
-        poster: '/nautadutilh-rooftop-night-poster.jpg',
-        alt: 'Soul Shades rooftop setup at night, Manhattan skyline, NautaDutilh reception at 620 Loft & Garden',
-        cap: 'After dark on the rooftop',
-      },
-    ],
+    banner: 'nautadutilh-group-photo',
+    shots: ['rooftop-violin', 'rooftop-dj-dx', 'rooftop-after-dark'],
   },
 ];
-
-const PlayGlyph = () => (
-  <svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 1l7 4-7 4z" /></svg>
-);
-
-function Shot({ m, className, delay, duration }: { m: Media; className: string; delay?: number; duration?: number }) {
-  return (
-    <Reveal className={className} delay={delay} duration={duration}>
-      <button type="button" className="lb-hit" aria-label={`View full screen: ${m.cap}`} />
-      {m.kind === 'video' ? (
-        <video
-          data-lb
-          src={m.src}
-          poster={m.poster && webp(m.poster)}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload={m.lazyVideo ? 'none' : undefined}
-          aria-label={m.alt}
-        />
-      ) : (
-        <img data-lb {...responsive(m.src, className === 'cb-hero-shot' ? '(min-width: 1200px) 1136px, 100vw' : '(min-width: 901px) 33vw, 100vw')} alt={m.alt} width={m.width} height={m.height} loading="lazy" decoding="async" />
-      )}
-      {m.kind === 'video' && <span className="shot-badge"><PlayGlyph /> Video</span>}
-      <span className="shot-cap" aria-hidden="true">{m.cap}</span>
-    </Reveal>
-  );
-}
 
 export default function RecentBookings() {
   const openBooking = useBookingDialog();
@@ -217,7 +113,7 @@ export default function RecentBookings() {
       <div className="ss-section-label">Recent Bookings</div>
       <h2 className="ss-section-title" id="bookings-title">Where We’ve <span>Played</span></h2>
       <p className="ss-section-sub">
-        Three recent events in Manhattan, from a private event at Hutong to a 1,000-guest conference reception. Select any photo or video to see it full screen.
+        Four recent events in Manhattan, from a sculpture court at The Met to a 1,000-guest conference reception. Open any photo or video to see where it was taken and what’s in it.
       </p>
 
       {GIGS.map(g => (
@@ -240,14 +136,14 @@ export default function RecentBookings() {
             </dl>
           </header>
 
-          <LightboxGroup label={g.viewerLabel}>
-            {g.banner && <Shot m={g.banner} className="cb-hero-shot" duration={0.9} />}
+          <MediaGroup label={g.viewerLabel} slugs={g.banner ? [g.banner, ...g.shots] : g.shots}>
+            {g.banner && <MediaTile slug={g.banner} className="cb-hero-shot" sizes="(min-width: 1200px) 1136px, 100vw" duration={0.9} />}
             <div className={`cb-gallery${g.banner ? '' : ' gig-gallery'}`}>
-              {g.shots.map((m, i) => (
-                <Shot key={m.src} m={m} className="cb-shot" delay={0.1 * (i + 1)} />
+              {g.shots.map((s, i) => (
+                <MediaTile key={s} slug={s} className="cb-shot" sizes="(min-width: 901px) 33vw, 100vw" delay={0.1 * (i + 1)} />
               ))}
             </div>
-          </LightboxGroup>
+          </MediaGroup>
         </article>
       ))}
 

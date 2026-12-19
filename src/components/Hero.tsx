@@ -6,7 +6,7 @@ const GENRES = ['Deep House', 'Jazz', 'Afro House', 'R&B', 'Hip-Hop', 'Reggaeton
 export default function Hero() {
   return (
     <header className="ss-hero">
-      <img {...responsive('/ss-hero.jpg', '(min-width: 901px) 62vw, 100vw')} alt="" className="ss-hero-bg" aria-hidden="true" fetchPriority="high" />
+      <img {...responsive('/home-hero-lakeside.jpg', '(min-width: 901px) 90vw, 190vw')} alt="" className="ss-hero-bg" aria-hidden="true" fetchPriority="high" />
       <div className="ss-hero-overlay" aria-hidden="true" />
       <div className="ss-hero-orb ss-hero-orb--1" aria-hidden="true" />
       <div className="ss-hero-orb ss-hero-orb--2" aria-hidden="true" />
@@ -31,7 +31,7 @@ export default function Hero() {
         <div className="ss-hero-cta-row">
           <a href="#ss-booking" className="ss-hero-btn">Book Soul Shades</a>
           <a href="#new-release" className="ss-hero-btn ss-hero-btn--ghost">
-            <SpotifyIcon /> New release: Get Up
+            <SpotifyIcon /> Out now: Get Up
           </a>
         </div>
 

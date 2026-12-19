@@ -28,8 +28,8 @@ const FAQS = [
     a: 'Deep house, Afro house, jazz, R&B, hip-hop and reggaeton — originals such as “Beyond Your Mind” and “Wait For Me,” plus blends that pair records from different genres.',
   },
   {
-    q: 'When does “Get Up” come out?',
-    a: '“Get Up,” the new Soul Shades release, comes out on Friday, December 18, 2026, on Spotify, Apple Music and the other major platforms.',
+    q: 'Is “Get Up” out yet?',
+    a: 'Yes. “Get Up,” the new Soul Shades release, came out on Friday, December 18, 2026, and is on Spotify, Apple Music and the other major platforms.',
   },
   {
     q: 'Where can I listen to Soul Shades?',

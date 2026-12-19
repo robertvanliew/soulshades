@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
 import { BookingDialogProvider, useBookingDialog } from '../components/BookingDialog';
+import { MediaGroup, MediaTile } from '../components/MediaViewer';
+import { ENTRIES, EVENTS, mediaSchema, type EventId, type MediaSlug } from '../data/media';
 import { responsive, webp } from '../lib/img';
 
 /* One page per recent event: what the event was, the room, how the set ran,
@@ -13,13 +15,11 @@ import { responsive, webp } from '../lib/img';
 const SITE = 'https://soulshadesmusic.com';
 
 type Fact = [label: string, value: string];
-type Media =
-  | { kind: 'img'; src: string; alt: string; cap: string; wide?: boolean }
-  | { kind: 'video'; src: string; poster: string; alt: string; cap: string };
 type Quote = { text: string; name: string; org: string };
 
 type Study = {
   path: string;
+  published: string;
   title: string;
   description: string;
   crumb: string;
@@ -28,17 +28,14 @@ type Study = {
   hero: { src: string; alt: string; position?: string };
   facts: Fact[];
   sections: { h: string; body: ReactNode }[];
-  gallery: Media[];
+  gallery: MediaSlug[];
   quotes: Quote[];
   event: {
-    name: string;
-    startDate: string;
-    endDate?: string;
+    id: EventId;
     organizer: string;
     place: string;
     street: string;
     postalCode: string;
-    guests: number;
     image: string;
   };
   related: { href: string; label: string; note: string }[];
@@ -46,6 +43,7 @@ type Study = {
 
 const CONTENTSQUARE: Study = {
   path: '/events/contentsquare-cx-circle-nyc',
+  published: '2026-11-15',
   title: 'Contentsquare CX Circle NYC at The Glasshouse | Soul Shades',
   description: 'Soul Shades played the evening reception of Contentsquare’s CX Circle NYC at The Glasshouse: DJ plus live violin for 1,000+ guests, October 13, 2026.',
   crumb: 'Contentsquare CX Circle NYC',
@@ -94,32 +92,26 @@ const CONTENTSQUARE: Study = {
       ),
     },
   ],
-  gallery: [
-    { kind: 'video', src: '/videos/glasshouse-contentsquare-nyc.mp4', poster: '/glasshouse-contentsquare-poster.jpg', alt: 'DJ DX at the decks during Contentsquare CX Circle NYC 2026 at The Glasshouse, Hudson River at sunset behind', cap: 'On the floor during the reception' },
-    { kind: 'img', src: '/glasshouse-event-space-hudson-nyc.jpg', alt: 'The Glasshouse event space at 660 12th Avenue, Hell’s Kitchen, with floor-to-ceiling windows onto the Hudson', cap: 'The Glasshouse, 660 12th Avenue' },
-    { kind: 'img', src: '/glasshouse-dj-booth-setup-nyc.jpg', alt: 'The Soul Shades DJ booth set up at The Glasshouse for Contentsquare CX Circle NYC 2026', cap: 'The Soul Shades booth before doors' },
-  ],
+  gallery: ['cx-circle-reception', 'the-glasshouse-nyc', 'glasshouse-booth'],
   quotes: [],
   event: {
-    name: 'Contentsquare CX Circle NYC 2026 reception with Soul Shades',
-    startDate: '2026-10-13T17:00:00-04:00',
-    endDate: '2026-10-13T19:00:00-04:00',
+    id: 'contentsquare',
     organizer: 'Contentsquare',
     place: 'The Glasshouse',
     street: '660 12th Ave',
     postalCode: '10019',
-    guests: 1000,
     image: '/glasshouse-dj-dx-contentsquare-nyc.jpg',
   },
   related: [
+    { href: '/events/live-violin-the-met-engelhard-court', label: 'Live violin at The Met', note: 'A holiday party in the Engelhard Court' },
     { href: '/events/nautadutilh-620-loft-garden', label: 'NautaDutilh at 620 Loft & Garden', note: 'A 175-guest rooftop reception' },
     { href: '/corporate-event-entertainment-nyc', label: 'Corporate event entertainment', note: 'Formats, prices and how booking works' },
-    { href: '/dj-violin-duo-nyc', label: 'The DJ + live violin duo', note: 'How the duo works' },
   ],
 };
 
 const NAUTADUTILH: Study = {
   path: '/events/nautadutilh-620-loft-garden',
+  published: '2026-11-15',
   title: 'NautaDutilh Reception at 620 Loft & Garden | Soul Shades',
   description: 'Soul Shades played a 175-guest NautaDutilh reception on the 620 Loft & Garden rooftop at Rockefeller Center: DJ with live violin, June 2, 2026.',
   crumb: 'NautaDutilh Reception',
@@ -131,7 +123,7 @@ const NAUTADUTILH: Study = {
       Julie Schatz layered live violin and keys on top, from cocktail hour through the after-party.
     </>
   ),
-  hero: { src: '/nautadutilh-julie-violin-cathedral-nyc.jpg', alt: 'Julie Schatz playing violin on the 620 Loft & Garden rooftop with St. Patrick’s Cathedral behind', position: '50% 35%' },
+  hero: { src: '/nautadutilh-julie-violin-cathedral-nyc.jpg', alt: 'Julie Schatz playing violin on the 620 Loft & Garden rooftop with St. Patrick’s Cathedral behind', position: '74% 35%' },
   facts: [['Client', 'NautaDutilh New York P.C.'], ['Date', 'June 2, 2026'], ['Guests', '175'], ['Set', 'DJ set with live violin and keys']],
   sections: [
     {
@@ -167,12 +159,7 @@ const NAUTADUTILH: Study = {
       ),
     },
   ],
-  gallery: [
-    { kind: 'img', src: '/nautadutilh-group-photo-cathedral-nyc.jpg', alt: 'NautaDutilh guests posing for a group photo on the 620 Loft & Garden rooftop in front of St. Patrick’s Cathedral', cap: 'The firm’s group photo, St. Patrick’s Cathedral behind', wide: true },
-    { kind: 'img', src: '/nautadutilh-violin-skyline-nyc.jpg', alt: 'Julie Schatz on violin with the Manhattan skyline and St. Patrick’s Cathedral, 620 Loft & Garden rooftop', cap: 'Julie Schatz, live violin' },
-    { kind: 'img', src: '/nautadutilh-dj-dx-620-loft-garden-nyc.jpg', alt: 'DJ DX at the NautaDutilh reception, 620 Loft & Garden rooftop, with St. Patrick’s Cathedral in the background', cap: 'DJ DX at the booth' },
-    { kind: 'video', src: '/videos/nautadutilh-rooftop-night-nyc.mp4', poster: '/nautadutilh-rooftop-night-poster.jpg', alt: 'Soul Shades rooftop setup at night, Manhattan skyline, NautaDutilh reception at 620 Loft & Garden', cap: 'After dark on the rooftop' },
-  ],
+  gallery: ['nautadutilh-group-photo', 'rooftop-violin', 'rooftop-dj-dx', 'rooftop-after-dark'],
   quotes: [
     {
       text: 'The music was just perfect and the vibe was great. I love the uniqueness of keyboard and violin together with DJing — I don’t think there are a lot of DJs who come with this built into the duo.',
@@ -186,19 +173,17 @@ const NAUTADUTILH: Study = {
     },
   ],
   event: {
-    name: 'NautaDutilh reception with Soul Shades at 620 Loft & Garden',
-    startDate: '2026-06-02',
+    id: 'nautadutilh',
     organizer: 'NautaDutilh New York P.C.',
     place: '620 Loft & Garden',
     street: '620 5th Ave',
     postalCode: '10020',
-    guests: 175,
     image: '/nautadutilh-group-photo-cathedral-nyc.jpg',
   },
   related: [
+    { href: '/events/live-violin-the-met-engelhard-court', label: 'Live violin at The Met', note: 'A holiday party in the Engelhard Court' },
     { href: '/events/contentsquare-cx-circle-nyc', label: 'Contentsquare CX Circle NYC', note: '1,000+ guests at The Glasshouse' },
     { href: '/corporate-event-entertainment-nyc', label: 'Corporate event entertainment', note: 'Formats, prices and how booking works' },
-    { href: '/dj-violin-duo-nyc', label: 'The DJ + live violin duo', note: 'How the duo works' },
   ],
 };
 
@@ -217,29 +202,31 @@ function Body({ d }: { d: Study }) {
         name: d.title,
         description: d.description,
         isPartOf: { '@id': `${SITE}/#website` },
-        about: { '@id': `${url}#event` },
+        mainEntity: { '@id': `${url}#article` },
         primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${d.event.image}` },
         breadcrumb: { '@id': `${url}#breadcrumb` },
       },
+      // These were private or invitation-only, so no Event markup: Google keeps
+      // event results for events the public can book.
       {
-        '@type': 'Event',
-        '@id': `${url}#event`,
-        name: d.event.name,
-        startDate: d.event.startDate,
-        ...(d.event.endDate ? { endDate: d.event.endDate } : {}),
-        eventStatus: 'https://schema.org/EventScheduled',
-        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-        maximumAttendeeCapacity: d.event.guests,
-        image: `${SITE}${d.event.image}`,
+        '@type': 'Article',
+        '@id': `${url}#article`,
+        headline: d.title.split(' | ')[0],
         description: d.description,
-        organizer: { '@type': 'Organization', name: d.event.organizer },
-        performer: { '@id': `${SITE}/#soulshades` },
-        location: {
+        datePublished: d.published,
+        dateModified: '2026-12-18',
+        image: `${SITE}${d.event.image}`,
+        mainEntityOfPage: { '@id': `${url}#webpage` },
+        author: { '@id': `${SITE}/#soulshades`, '@type': 'MusicGroup', name: 'Soul Shades', url: `${SITE}/` },
+        publisher: { '@id': `${SITE}/#soulshades` },
+        about: {
           '@type': 'Place',
           name: d.event.place,
           address: { '@type': 'PostalAddress', streetAddress: d.event.street, addressLocality: 'New York', addressRegion: 'NY', postalCode: d.event.postalCode, addressCountry: 'US' },
         },
+        mentions: [{ '@type': 'Organization', name: d.event.organizer }, ...EVENTS[d.event.id].entries.map(id => ENTRIES[id].schema)],
       },
+      ...d.gallery.map(s => mediaSchema(s, url)).filter(Boolean),
       {
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,
@@ -308,20 +295,14 @@ function Body({ d }: { d: Study }) {
 
       <section className="sp-block" id="photos" aria-labelledby="cs-photos">
         <h2 id="cs-photos" className="sp-h2">Photos and video</h2>
-        <div className="cs-gallery">
-          {d.gallery.map(m => (
-            <figure key={m.src} className={`cs-shot${m.kind === 'img' && m.wide ? ' cs-shot--wide' : ''}`}>
-              {m.kind === 'video' ? (
-                <video controls playsInline muted preload="none" poster={webp(m.poster)} aria-label={m.alt}>
-                  <source src={m.src} type="video/mp4" />
-                </video>
-              ) : (
-                <img {...responsive(m.src, m.wide ? '(min-width: 901px) 1136px, 100vw' : '(min-width: 901px) 370px, 100vw')} alt={m.alt} loading="lazy" decoding="async" />
-              )}
-              <figcaption>{m.cap}</figcaption>
-            </figure>
-          ))}
-        </div>
+        <p className="sp-note">Open any picture for where it was taken, what’s in it and how to use it.</p>
+        <MediaGroup slugs={d.gallery} label={`${d.crumb}: photos and video`}>
+          <div className="cs-gallery">
+            {d.gallery.map(s => (
+              <MediaTile key={s} slug={s} className={s === 'nautadutilh-group-photo' ? 'cb-hero-shot cs-wide' : 'cb-shot'} sizes={s === 'nautadutilh-group-photo' ? '(min-width: 901px) 1136px, 100vw' : '(min-width: 901px) 370px, 100vw'} />
+            ))}
+          </div>
+        </MediaGroup>
       </section>
 
       {d.quotes.length > 0 && (

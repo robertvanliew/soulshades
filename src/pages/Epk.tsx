@@ -174,11 +174,12 @@ function Body() {
           </p>
           <p>
             The duo has 14 releases and more than 10 million views across TikTok and Instagram. Their new release,{' '}
-            <cite>“Get Up,”</cite> is out on Friday, December 18, 2026.
+            <cite>“Get Up,”</cite> came out on December 18, 2026.
           </p>
           <p>
             On stage, Soul Shades plays clubs, weddings, private parties and corporate events across New York, New
-            Jersey and Connecticut, and further afield by arrangement. Recent dates include Contentsquare’s CX Circle
+            Jersey and Connecticut, and further afield by arrangement. Recent dates include Baron Capital’s holiday party in the
+            Charles Engelhard Court at The Met in December 2026, Contentsquare’s CX Circle
             NYC at The Glasshouse in October 2026, a reception for more than 1,000 guests, and a rooftop reception
             for the law firm NautaDutilh at 620 Loft &amp; Garden in Rockefeller Center. Their motto sums up the
             approach: blending genres, creating moods.
@@ -258,6 +259,10 @@ function Body() {
       <section className="sp-block" aria-labelledby="epk-events">
         <h2 id="epk-events" className="sp-h2">Recent events</h2>
         <ul className="epk-list">
+          <li>
+            <a href="/events/live-violin-the-met-engelhard-court"><strong>Baron Capital holiday party</strong></a>
+            <span>The Met, Charles Engelhard Court · December 16, 2026 · DJ set with live violin</span>
+          </li>
           <li>
             <a href="https://djdxmusic.com/venues/hutong-nyc" target="_blank" rel="noopener"><strong>Private event</strong> <span aria-hidden="true">↗</span></a>
             <span>Hutong NYC, Bloomberg Tower · November 21, 2026 · DJ set with live violin</span>

@@ -1,0 +1,353 @@
+import { creditLine, rightsSchema, SITE, type Holder } from '../lib/rights';
+
+/* Every event photo and video the viewer can open, with what is in it. One
+   record drives the tile, the full-screen viewer's info panel, the hotspots
+   and the structured data.
+
+   Rules: only confirmed facts. Artworks are named only where the museum's own
+   record confirms them; anything unidentified is left out. Hutong's client is
+   not named, and Baron Capital is named but never linked. */
+
+/* ── Things worth knowing about what's in the picture ── */
+export type Entry = {
+  id: string;
+  name: string;
+  /** Maker and date, or what kind of thing it is. */
+  meta: string;
+  note: string;
+  facts?: [string, string][];
+  links: { label: string; href: string }[];
+  schema: Record<string, unknown>;
+  /** A close-up from our own photo, for preview cards: focus in %, zoom. */
+  crop?: { src: string; x: number; y: number; zoom: number };
+};
+
+const MET = 'https://www.metmuseum.org/art/collection/search/';
+const WIKI = 'https://en.wikipedia.org/wiki/';
+const DATA = 'https://www.wikidata.org/wiki/';
+const WIDE = '/met-museum-engelhard-court-holiday-reception.jpg';
+const LOGGIA = '/met-museum-soul-shades-booth-tiffany-loggia.jpg';
+
+export const ENTRIES: Record<string, Entry> = {
+  diana: {
+    id: 'diana',
+    name: 'Diana',
+    meta: 'Augustus Saint-Gaudens, 1892–93, cast 1928',
+    note: 'A half-size version of the weathervane figure that once turned on top of Madison Square Garden. She stands in the middle of the court, and the party gathered under her bow.',
+    facts: [['Material', 'Gilt bronze'], ['Height', '8 ft 5¾ in (258.4 cm)'], ['Accession', '28.101, gallery 700']],
+    links: [{ label: 'The Met', href: `${MET}11998` }, { label: 'Wikipedia', href: `${WIKI}Diana_(Saint-Gaudens)` }],
+    schema: { '@type': 'Sculpture', name: 'Diana', creator: { '@type': 'Person', name: 'Augustus Saint-Gaudens', sameAs: `${DATA}Q770625` }, url: `${MET}11998`, sameAs: [`${DATA}Q83559834`, `${WIKI}Diana_(Saint-Gaudens)`] },
+    crop: { src: WIDE, x: 26, y: 30, zoom: 4.2 },
+  },
+  bank: {
+    id: 'bank',
+    name: 'The Branch Bank facade',
+    meta: 'Martin E. Thompson, 1824',
+    note: 'The front of a Wall Street bank, the Branch Bank of the United States, saved from demolition and rebuilt as one wall of the court. That is why the room feels like a city square with a glass roof.',
+    facts: [['From', 'Wall Street, New York'], ['Now', 'One wall of the Engelhard Court']],
+    links: [{ label: 'Wikipedia', href: `${WIKI}The_Met_Fifth_Avenue` }, { label: 'The architect', href: `${WIKI}Martin_E._Thompson` }],
+    schema: { '@type': 'CreativeWork', name: 'Facade of the Branch Bank of the United States', creator: { '@type': 'Person', name: 'Martin E. Thompson', sameAs: `${DATA}Q6775370` } },
+    crop: { src: WIDE, x: 34, y: 18, zoom: 2.2 },
+  },
+  loggia: {
+    id: 'loggia',
+    name: 'The Laurelton Hall loggia',
+    meta: 'Louis Comfort Tiffany, about 1905',
+    note: 'Four columns topped with glass and ceramic flowers, from the entrance of Tiffany’s own house on Long Island. The DJ booth stood just behind them.',
+    facts: [['Material', 'Limestone, ceramic and Favrile glass'], ['Size', '21 × 23 ft (640 × 701 cm)'], ['Accession', '1978.10.1, gallery 701']],
+    links: [{ label: 'The Met', href: `${MET}133` }, { label: 'Wikipedia', href: `${WIKI}Laurelton_Hall` }],
+    schema: { '@type': 'VisualArtwork', name: 'Architectural Elements from Laurelton Hall, Oyster Bay, New York', creator: { '@type': 'Person', name: 'Louis Comfort Tiffany', sameAs: `${DATA}Q312950` }, url: `${MET}133`, sameAs: `${DATA}Q116373632` },
+    crop: { src: LOGGIA, x: 34, y: 14, zoom: 3 },
+  },
+  window: {
+    id: 'window',
+    name: 'Garden Landscape',
+    meta: 'Agnes F. Northrop for Tiffany Studios, 1912',
+    note: 'A three-part stained glass window made for Linden Hall. It glows behind the booth in this picture, in the same gallery as the loggia.',
+    facts: [['Material', 'Leaded Favrile glass'], ['Accession', '2023.319a–r, gallery 701']],
+    links: [{ label: 'The Met', href: `${MET}899795` }, { label: 'The designer', href: `${WIKI}Agnes_Northrop` }],
+    schema: { '@type': 'VisualArtwork', name: 'Garden Landscape', creator: { '@type': 'Person', name: 'Agnes F. Northrop', sameAs: `${DATA}Q102156729` }, url: `${MET}899795` },
+    crop: { src: LOGGIA, x: 78, y: 41, zoom: 4 },
+  },
+  court: {
+    id: 'court',
+    name: 'Charles Engelhard Court',
+    meta: 'American Wing, The Metropolitan Museum of Art',
+    note: 'The glass-roofed sculpture court at the entrance to the American Wing, with a reflecting pool at one end and a bank facade at the other.',
+    facts: [['Address', '1000 Fifth Avenue, New York, NY 10028']],
+    links: [{ label: 'Wikipedia', href: `${WIKI}The_Met_Fifth_Avenue` }],
+    schema: { '@type': 'Place', name: 'Charles Engelhard Court' },
+    crop: { src: WIDE, x: 60, y: 40, zoom: 1.2 },
+  },
+  cathedral: {
+    id: 'cathedral',
+    name: 'St. Patrick’s Cathedral',
+    meta: 'Catholic cathedral, Fifth Avenue',
+    note: 'Directly across Fifth Avenue from Rockefeller Center, so it fills the view from the roof garden.',
+    links: [{ label: 'Wikipedia', href: `${WIKI}St._Patrick%27s_Cathedral_(Midtown_Manhattan)` }],
+    schema: { '@type': 'LandmarksOrHistoricalBuildings', name: 'St. Patrick’s Cathedral', sameAs: `${DATA}Q624556` },
+  },
+  rockefeller: {
+    id: 'rockefeller',
+    name: '620 Fifth Avenue',
+    meta: 'British Empire Building, Rockefeller Center, 1933',
+    note: 'A six-story Art Deco building designed by Raymond Hood. 620 Loft & Garden is on its roof.',
+    links: [{ label: 'Wikipedia', href: `${WIKI}British_Empire_Building` }],
+    schema: { '@type': 'LandmarksOrHistoricalBuildings', name: 'British Empire Building', sameAs: `${DATA}Q2925720` },
+  },
+  bloomberg: {
+    id: 'bloomberg',
+    name: '731 Lexington Avenue',
+    meta: 'Glass tower in Midtown, opened 2004',
+    note: 'Often called Bloomberg Tower, after the company headquartered there. Hutong is inside.',
+    links: [{ label: 'Wikipedia', href: `${WIKI}731_Lexington_Avenue` }],
+    schema: { '@type': 'LandmarksOrHistoricalBuildings', name: '731 Lexington Avenue', sameAs: `${DATA}Q875078` },
+  },
+  hellskitchen: {
+    id: 'hellskitchen',
+    name: 'Hell’s Kitchen',
+    meta: 'West Side of Midtown Manhattan',
+    note: 'The neighborhood runs to the Hudson River, which is the view behind the booth here.',
+    links: [{ label: 'Wikipedia', href: `${WIKI}Hell%27s_Kitchen,_Manhattan` }],
+    schema: { '@type': 'Place', name: 'Hell’s Kitchen, Manhattan', sameAs: `${DATA}Q840133` },
+  },
+};
+
+/* ── The people ── */
+export const PEOPLE = {
+  julie: { name: 'Julie Schatz', role: 'Live violin, keys and vocals', img: '/people/julie-schatz.webp', href: 'https://julieschatzmusic.com/', id: 'https://julieschatzmusic.com/#julie' },
+  djdx: { name: 'DJ DX', role: 'DJ, turntablist and producer', img: '/people/dj-dx.webp', href: 'https://djdxmusic.com/', id: 'https://djdxmusic.com/#djdx' },
+} as const;
+export type PersonId = keyof typeof PEOPLE;
+
+/* ── The events ── */
+export type EventInfo = {
+  name: string;
+  date: string;
+  /** ISO, as precise as it is known. */
+  iso: string;
+  place: string;
+  area: string;
+  story: string;
+  href: string;
+  hrefLabel: string;
+  external?: boolean;
+  entries: string[];
+};
+export const EVENTS = {
+  met: {
+    name: 'Baron Capital’s holiday party',
+    date: 'December 16, 2026',
+    iso: '2026-12-16',
+    place: 'Charles Engelhard Court, The Metropolitan Museum of Art',
+    area: '1000 Fifth Avenue, New York',
+    story: 'Julie Schatz played live violin among the guests and along the edge of the reflecting pool while DJ DX ran the music from a booth under the Tiffany loggia.',
+    href: '/events/live-violin-the-met-engelhard-court',
+    hrefLabel: 'Read about the night',
+    entries: ['court'],
+  },
+  hutong: {
+    name: 'Private event at Hutong NYC',
+    date: 'November 21, 2026',
+    iso: '2026-11-21',
+    place: 'Hutong NYC, Bloomberg Tower',
+    area: '731 Lexington Avenue, New York',
+    story: 'Julie Schatz on live violin over DJ DX’s set. Speeches on the mic first, then a dance floor that filled the room in front of the bar.',
+    href: 'https://djdxmusic.com/venues/hutong-nyc',
+    hrefLabel: 'Every photo and clip on djdxmusic.com',
+    external: true,
+    entries: ['bloomberg'],
+  },
+  contentsquare: {
+    name: 'Contentsquare CX Circle NYC',
+    date: 'October 13, 2026',
+    iso: '2026-10-13',
+    place: 'The Glasshouse',
+    area: '660 12th Avenue, New York',
+    story: 'The evening reception of Contentsquare’s customer-experience conference, 5 to 7 pm, for more than 1,000 guests.',
+    href: '/events/contentsquare-cx-circle-nyc',
+    hrefLabel: 'Read about the reception',
+    entries: ['hellskitchen'],
+  },
+  nautadutilh: {
+    name: 'NautaDutilh reception',
+    date: 'June 2, 2026',
+    iso: '2026-06-02',
+    place: '620 Loft & Garden, Rockefeller Center',
+    area: '620 Fifth Avenue, New York',
+    story: 'A 175-guest rooftop reception for the law firm, with live violin and keys over DJ DX’s set from cocktail hour through the after-party.',
+    href: '/events/nautadutilh-620-loft-garden',
+    hrefLabel: 'Read about the reception',
+    entries: ['cathedral', 'rockefeller'],
+  },
+} satisfies Record<string, EventInfo>;
+export type EventId = keyof typeof EVENTS;
+
+/* ── The photos and videos ── */
+export type Point = { x: number; y: number; entry?: string; person?: PersonId };
+export type Media = {
+  kind: 'img' | 'video';
+  src: string;
+  /** Video only: still frame, and a short silent loop for the tile. */
+  poster?: string;
+  preview?: string;
+  /** Video only: length in seconds, and when it went on the site. */
+  seconds?: number;
+  uploaded?: string;
+  w: number;
+  h: number;
+  /** What the picture shows, for people who can't see it. */
+  alt: string;
+  cap: string;
+  event: EventId;
+  people?: PersonId[];
+  /** Where things are in the frame, in % from the left and top. */
+  points?: Point[];
+  holder?: Holder;
+};
+
+export const MEDIA = {
+  'the-met-engelhard-court-reception': {
+    kind: 'img', src: WIDE, w: 1536, h: 864, event: 'met',
+    alt: 'Guests at a holiday party in the Charles Engelhard Court at The Met, between the gilded Diana and the Branch Bank facade',
+    cap: 'The holiday party under Diana',
+    points: [{ x: 26, y: 27, entry: 'diana' }, { x: 47, y: 22, entry: 'bank' }],
+  },
+  'live-violin-in-the-court': {
+    kind: 'video', src: '/videos/met-museum-live-violin-julie-schatz.mp4', preview: '/videos/met-museum-live-violin-julie-schatz-preview.mp4', poster: '/met-museum-live-violin-julie-schatz-poster.jpg', w: 720, h: 1280, seconds: 22, uploaded: '2026-12-18', event: 'met', people: ['julie'],
+    alt: 'Julie Schatz playing live violin beside the reflecting pool as guests talk behind her in the Engelhard Court at The Met',
+    cap: 'Julie Schatz, live violin',
+  },
+  'violin-by-the-reflecting-pool': {
+    kind: 'video', src: '/videos/met-museum-violin-by-the-reflecting-pool.mp4', preview: '/videos/met-museum-violin-by-the-reflecting-pool-preview.mp4', poster: '/met-museum-violin-by-the-reflecting-pool-poster.jpg', w: 720, h: 1280, seconds: 16, uploaded: '2026-12-18', event: 'met', people: ['julie'],
+    alt: 'Julie Schatz playing violin by the reflecting pool with the gilded Diana and the bank facade behind her at The Met',
+    cap: 'By the pool, with Diana behind',
+    points: [{ x: 24, y: 14, entry: 'diana' }, { x: 62, y: 10, entry: 'bank' }],
+  },
+  'from-the-violin-to-the-party': {
+    kind: 'video', src: '/videos/met-museum-violin-holiday-reception.mp4', preview: '/videos/met-museum-violin-holiday-reception-preview.mp4', poster: '/met-museum-violin-holiday-reception-poster.jpg', w: 720, h: 1280, seconds: 27, uploaded: '2026-12-18', event: 'met', people: ['julie'],
+    alt: 'The holiday party in the Engelhard Court at The Met, from Julie Schatz on violin across the room to the guests under Diana',
+    cap: 'From the violin to the party',
+  },
+  'the-booth-under-the-loggia': {
+    kind: 'video', src: '/videos/met-museum-dj-booth-tiffany-loggia.mp4', preview: '/videos/met-museum-dj-booth-tiffany-loggia-preview.mp4', poster: '/met-museum-dj-booth-tiffany-loggia-poster.jpg', w: 720, h: 1280, seconds: 28, uploaded: '2026-12-18', event: 'met', people: ['djdx'],
+    alt: 'Walking around the reflecting pool to DJ DX at the booth under the Tiffany loggia in the Engelhard Court at The Met',
+    cap: 'Around the pool to the booth',
+  },
+  'violin-facing-the-court': {
+    kind: 'img', src: '/met-museum-live-violin-engelhard-court.jpg', w: 1536, h: 2048, event: 'met', people: ['julie'],
+    alt: 'Julie Schatz seen from behind, playing violin toward the Engelhard Court at The Met, with the pool, sculpture and bank facade ahead of her',
+    cap: 'What Julie saw from the pool edge',
+    points: [{ x: 68, y: 52, person: 'julie' }, { x: 13, y: 26, entry: 'bank' }],
+  },
+  'booth-and-tiffany-windows': {
+    kind: 'img', src: LOGGIA, w: 1600, h: 2133, event: 'met', people: ['djdx'],
+    alt: 'DJ DX at a white booth behind the four flower-topped columns of the Tiffany loggia, stained glass windows glowing behind and the reflecting pool in front',
+    cap: 'The booth under the loggia',
+    points: [{ x: 34, y: 18, entry: 'loggia' }, { x: 78, y: 41, entry: 'window' }, { x: 45, y: 47, person: 'djdx' }],
+  },
+  'view-from-the-decks': {
+    kind: 'img', src: '/met-museum-engelhard-court-diana-holiday-party.jpg', w: 1536, h: 2048, event: 'met',
+    alt: 'The Engelhard Court seen over DJ DX’s laptop: reflecting pool, guests and the gilded Diana in front of the bank facade',
+    cap: 'The view from the decks',
+    points: [{ x: 26, y: 22, entry: 'diana' }, { x: 38, y: 13, entry: 'bank' }],
+  },
+  'dj-dx-at-the-met': {
+    kind: 'img', src: '/met-museum-dj-dx-engelhard-court.jpg', w: 1600, h: 2133, event: 'met', people: ['djdx'],
+    alt: 'DJ DX at the decks in the Charles Engelhard Court at The Metropolitan Museum of Art',
+    cap: 'DJ DX at the booth',
+  },
+  'the-met-christmas-tree': {
+    kind: 'img', src: '/met-museum-christmas-tree-2026.jpg', w: 1536, h: 2048, event: 'met',
+    alt: 'The Christmas tree and Nativity figures on view at The Met in December 2026',
+    cap: 'The museum’s tree, on the way in',
+  },
+  'the-met-at-night': {
+    kind: 'img', src: '/met-museum-fifth-avenue-at-night.jpg', w: 1600, h: 2133, event: 'met',
+    alt: 'The Fifth Avenue front of The Metropolitan Museum of Art lit up at night',
+    cap: 'The museum from Fifth Avenue',
+  },
+
+  'hutong-violin-over-the-set': {
+    kind: 'video', src: '/videos/hutong-nyc-violin-over-the-dj-set.mp4', poster: '/hutong-nyc-violin-over-the-dj-set-poster.jpg', w: 540, h: 960, seconds: 29, event: 'hutong', people: ['julie', 'djdx'],
+    alt: 'Julie Schatz on live violin over the DJ set beside the booth at Hutong NYC',
+    cap: 'Julie Schatz over the set',
+  },
+  'hutong-booth': {
+    kind: 'img', src: '/hutong-nyc-dj-booth-private-event.jpg', w: 1200, h: 1600, event: 'hutong',
+    alt: 'The Soul Shades DJ booth at Hutong NYC, lit up by the tall windows, with speakers and keyboard',
+    cap: 'The booth by the windows',
+  },
+  'hutong-dance-floor': {
+    kind: 'video', src: '/videos/hutong-nyc-dance-floor-opens.mp4', poster: '/hutong-nyc-dance-floor-opens-poster.jpg', w: 540, h: 960, seconds: 23, event: 'hutong',
+    alt: 'The dance floor filling up at a private event at Hutong NYC',
+    cap: 'The dance floor opens',
+  },
+
+  'cx-circle-reception': {
+    kind: 'video', src: '/videos/glasshouse-contentsquare-nyc.mp4', poster: '/glasshouse-contentsquare-poster.jpg', w: 540, h: 960, seconds: 36, event: 'contentsquare', people: ['djdx'], uploaded: '2026-11-13',
+    alt: 'DJ DX at the decks during Contentsquare CX Circle NYC 2026 at The Glasshouse, Hudson River at sunset behind',
+    cap: 'On the floor during the reception',
+  },
+  'the-glasshouse-nyc': {
+    kind: 'img', src: '/glasshouse-event-space-hudson-nyc.jpg', w: 1200, h: 1600, event: 'contentsquare',
+    alt: 'The Glasshouse event space at 660 12th Avenue, Hell’s Kitchen, with floor-to-ceiling windows onto the Hudson',
+    cap: 'The Glasshouse, 660 12th Avenue',
+  },
+  'glasshouse-booth': {
+    kind: 'img', src: '/glasshouse-dj-booth-setup-nyc.jpg', w: 1200, h: 1600, event: 'contentsquare',
+    alt: 'The Soul Shades DJ booth set up at The Glasshouse for Contentsquare CX Circle NYC 2026',
+    cap: 'The Soul Shades booth before doors',
+  },
+
+  'nautadutilh-group-photo': {
+    kind: 'img', src: '/nautadutilh-group-photo-cathedral-nyc.jpg', w: 1920, h: 960, event: 'nautadutilh',
+    alt: 'NautaDutilh guests posing for a group photo on the 620 Loft & Garden rooftop in front of St. Patrick’s Cathedral',
+    cap: 'The firm’s group photo, St. Patrick’s Cathedral behind',
+  },
+  'rooftop-violin': {
+    kind: 'img', src: '/nautadutilh-violin-skyline-nyc.jpg', w: 1600, h: 2133, event: 'nautadutilh', people: ['julie'],
+    alt: 'Julie Schatz on violin with the Manhattan skyline and St. Patrick’s Cathedral, 620 Loft & Garden rooftop',
+    cap: 'Julie Schatz, live violin',
+  },
+  'rooftop-dj-dx': {
+    kind: 'img', src: '/nautadutilh-dj-dx-620-loft-garden-nyc.jpg', w: 1600, h: 2133, event: 'nautadutilh', people: ['djdx'],
+    alt: 'DJ DX at the NautaDutilh reception, 620 Loft & Garden rooftop, with St. Patrick’s Cathedral in the background',
+    cap: 'DJ DX at the booth',
+  },
+  'rooftop-after-dark': {
+    kind: 'video', src: '/videos/nautadutilh-rooftop-night-nyc.mp4', poster: '/nautadutilh-rooftop-night-poster.jpg', w: 540, h: 960, seconds: 17, event: 'nautadutilh', uploaded: '2026-11-13',
+    alt: 'Soul Shades rooftop setup at night, Manhattan skyline, NautaDutilh reception at 620 Loft & Garden',
+    cap: 'After dark on the rooftop',
+  },
+} satisfies Record<string, Media>;
+export type MediaSlug = keyof typeof MEDIA;
+
+export const media = (slug: MediaSlug): Media => MEDIA[slug];
+export const eventOf = (m: Media): EventInfo => EVENTS[m.event];
+export const yearOf = (m: Media) => Number(EVENTS[m.event].iso.slice(0, 4));
+export const holderOf = (m: Media): Holder => m.holder ?? 'DJ DX';
+export const creditOf = (m: Media) => creditLine(holderOf(m));
+
+/** ImageObject or VideoObject for one item, with Google's licence fields. A
+    video only gets markup when its upload date is known: Google rejects it
+    otherwise. */
+export function mediaSchema(slug: MediaSlug, pageUrl: string): Record<string, unknown> | null {
+  const m = media(slug);
+  const ev = eventOf(m);
+  const shared = {
+    '@id': `${pageUrl}#${slug}`,
+    name: m.cap,
+    description: m.alt,
+    ...rightsSchema(holderOf(m), yearOf(m)),
+    contentLocation: { '@type': 'Place', name: ev.place, address: ev.area },
+  };
+  if (m.kind === 'img') {
+    return { '@type': 'ImageObject', ...shared, caption: m.alt, contentUrl: SITE + m.src, url: SITE + m.src, width: m.w, height: m.h, dateCreated: ev.iso };
+  }
+  if (!m.uploaded || !m.poster) return null;
+  return {
+    '@type': 'VideoObject', ...shared, contentUrl: SITE + m.src, thumbnailUrl: SITE + m.poster, uploadDate: `${m.uploaded}T12:00:00-05:00`,
+    width: m.w, height: m.h, ...(m.seconds ? { duration: `PT${m.seconds}S` } : {}),
+  };
+}
