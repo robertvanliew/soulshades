@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import App from './App';
+import { BookingDialogProvider } from './components/BookingDialog';
 import { Privacy, Terms } from './pages/Legal';
 import NotFound from './pages/NotFound';
 import ThankYou from './pages/ThankYou';
@@ -17,6 +18,7 @@ export const PRERENDER_PATHS = ['/', '/dj-violin-duo-nyc', '/wedding-dj-violin-d
 
 export default function AppRoutes() {
   return (
+    <BookingDialogProvider>
     <Routes>
       <Route path="/" element={<App />} />
       <Route path="/dj-violin-duo-nyc" element={<DuoPage />} />
@@ -33,5 +35,6 @@ export default function AppRoutes() {
       <Route path="/thank-you" element={<ThankYou />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </BookingDialogProvider>
   );
 }

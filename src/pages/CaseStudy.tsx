@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
-import { BookingDialogProvider, useBookingDialog } from '../components/BookingDialog';
+import { useBookingDialog } from '../components/BookingDialog';
 import { MediaGroup, MediaTile } from '../components/MediaViewer';
 import { ENTRIES, EVENTS, mediaSchema, type EventId, type MediaSlug } from '../data/media';
 import { responsive, webp } from '../lib/img';
@@ -338,9 +338,7 @@ function Body({ d }: { d: Study }) {
 
 const make = (d: Study) => function CaseStudyPage() {
   return (
-    <BookingDialogProvider>
-      <PageShell><Body d={d} /></PageShell>
-    </BookingDialogProvider>
+    <PageShell><Body d={d} /></PageShell>
   );
 };
 

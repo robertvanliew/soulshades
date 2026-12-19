@@ -19,8 +19,9 @@ const ArrowUpRight = () => (
   </svg>
 );
 
-/* Soul Shades Music as label and booking home. One act at a time: tabs on
-   the left, the act's services on the right as single clickable rows. Every
+/* Soul Shades Music as label and booking home. One act at a time, in one
+   container: a tab bar across the top, the act's photo on the left and its
+   services on the right as single clickable rows. Every
    row opens the same inquiry form with that service already chosen, so a
    lead never lands on the wrong site. */
 export default function Roster() {
@@ -50,7 +51,7 @@ export default function Roster() {
       </p>
 
       <Reveal className="roster-wrap" duration={0.9}>
-        <div className="roster-tabs" role="tablist" aria-label="Choose an act" aria-orientation="vertical">
+        <div className="roster-tabs" role="tablist" aria-label="Choose an act" >
           {ROSTER.map((a, n) => {
             const M = MARK[a.id];
             const on = n === active;
@@ -73,7 +74,6 @@ export default function Roster() {
               </button>
             );
           })}
-          <p className="roster-note">Every inquiry reaches both of us. We reply within 24–48 hours.</p>
         </div>
 
         <div className="roster-panel" role="tabpanel" id="roster-panel" aria-labelledby={`roster-tab-${act.id}`}>
@@ -87,14 +87,14 @@ export default function Roster() {
               transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
             >
               <div className="rp-photo">
-                <img {...responsive(act.photo.src, '(min-width: 901px) 340px, 100vw')} alt={act.photo.alt} loading="lazy" decoding="async" style={{ objectPosition: act.photo.focus }} />
-              </div>
-
-              <div className="rp-body">
+                <img {...responsive(act.photo.src, '(min-width: 901px) 560px, 100vw')} alt={act.photo.alt} loading="lazy" decoding="async" style={{ objectPosition: act.photo.focus }} />
                 <header className="rp-head">
                   <h3 className="rp-name"><Mark /></h3>
                   <p className="rp-tagline">{act.tagline}</p>
                 </header>
+              </div>
+
+              <div className="rp-body">
 
                 <ul className="rp-list">
                   {act.services.map(s => (
@@ -137,6 +137,7 @@ export default function Roster() {
                       </a>
                     )
                   )}
+                  <p className="roster-note">Every inquiry reaches both of us. We reply within 24–48 hours.</p>
                 </footer>
               </div>
             </motion.div>

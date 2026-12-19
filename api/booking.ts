@@ -541,6 +541,46 @@ export function leadEmail(o: {
   };
 }
 
+// ── Messages that aren't bookings ────────────────────────────────────────────
+// The short form in the pop-up (src/components/MessageForm.tsx; keep the topic
+// ids in step). Sent to the inbox whose address was clicked; replying goes to
+// the visitor. No confirmation email, so it can't be used to mail strangers.
+const HELLO = 'hello@soulshadesmusic.com';
+const TOPICS: Record<string, { label: string; to: string }> = {
+  general: { label: 'General question', to: HELLO },
+  press: { label: 'Press', to: HELLO },
+  license: { label: 'Photo or video license', to: BOOKINGS },
+  privacy: { label: 'Privacy or terms', to: HELLO },
+  order: { label: 'Music order', to: BOOKINGS },
+};
+
+export function validateMessage(b: Record<string, unknown>): FieldErrors {
+  const { name, email } = validate(b);
+  const e: FieldErrors = {};
+  if (name) e.name = name;
+  if (email) e.email = email;
+  const message = typeof b.message === 'string' ? b.message.trim() : '';
+  if (message.length < 10) e.message = 'Please tell us a little more.';
+  else if (message.length > LIMITS.message[1]) e.message = 'Please shorten your message.';
+  return e;
+}
+
+export function messageEmail(o: { topic: string; name: string; email: string; message: string; pageUrl: string }) {
+  const t = TOPICS[o.topic] ?? TOPICS.general;
+  const body = `
+    ${label(esc(t.label))}
+    <h1 class="h1" style="margin:0 0 6px;font-family:${SERIF};font-weight:400;font-size:30px;line-height:1.2;color:${C.ink};">${esc(o.name)}</h1>
+    <p style="margin:0 0 24px;font-size:15px;"><a href="mailto:${esc(o.email)}" style="color:${C.brown};">${esc(o.email)}</a></p>
+    <div style="border-left:3px solid ${C.tan};padding:6px 0 6px 18px;font-family:${SERIF};font-size:16.5px;line-height:1.7;color:${C.ink};">${esc(o.message).replace(/\n/g, '<br>')}</div>`;
+  const from = o.pageUrl || SITE;
+  return {
+    to: t.to,
+    subject: `${t.label}: ${o.name.slice(0, 60).replace(/[\r\n]+/g, ' ')}`,
+    html: shell({ title: t.label, preheader: esc(o.message.slice(0, 120)), body, footer: `Sent from ${esc(from)}. Reply to this email to answer ${esc(firstNameOf(o.name))}.` }),
+    text: `${t.label}\n\n${o.name}\n${o.email}\n\n${o.message}\n\nSent from ${from}`,
+  };
+}
+
 // ── MCP: booking tools for AI assistants ─────────────────────────────────────
 // https://soulshadesmusic.com/api/mcp (vercel.json rewrites it to this file
 // with ?p=mcp, so the tools reuse the form's validation, spam rules and lead
@@ -721,13 +761,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (rateLimited(ip)) return res.status(429).json({ error: 'Too many requests' });
 
-  const errors = validate(body);
+  const isMessage = body.kind === 'message';
+  const errors = isMessage ? validateMessage(body) : validate(body);
   if (Object.keys(errors).length) return res.status(400).json({ error: 'Invalid input', errors });
 
   const name = String(body.name).trim(), email = String(body.email).trim(), phone = String(body.phone).trim();
   const eventType = String(body.eventType), eventDate = String(body.eventDate);
   const start = String(body.eventStartTime), end = String(body.eventEndTime);
-  const location = String(body.location).trim(), message = String(body.message).trim();
+  const location = isMessage ? '' : String(body.location).trim(), message = String(body.message).trim();
 
   // Silent drops: honeypot filled, sent too fast, or obvious spam content.
   const elapsed = body.elapsedMs;
@@ -746,6 +787,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const ref = makeRef();
   // Only our own pages are shown as the source in the lead email.
   const pageUrl = typeof body.pageUrl === 'string' && /^https:\/\/(www\.)?soulshadesmusic\.com\//.test(body.pageUrl) ? body.pageUrl.slice(0, 200) : '';
+
+  if (isMessage) {
+    const m = messageEmail({ topic: String(body.topic), name, email, message, pageUrl });
+    try {
+      const sent = await resend.emails.send({ from: FROM, to: [m.to], replyTo: email, subject: m.subject, html: m.html, text: m.text });
+      if (sent.error) throw sent.error;
+      return res.status(200).json({ success: true });
+    } catch (err) {
+      console.error('Message email error:', err);
+      return res.status(500).json({ error: 'Failed to send message' });
+    }
+  }
 
   try {
     const lead = leadEmail({ ref, kind, serviceId, name, email, phone, eventType, eventDate, start, end, location, message, pageUrl });

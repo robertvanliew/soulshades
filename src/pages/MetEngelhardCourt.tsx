@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
-import { BookingDialogProvider, useBookingDialog } from '../components/BookingDialog';
+import { useBookingDialog } from '../components/BookingDialog';
 import Entry, { useEntryCard } from '../components/Entry';
 import { LoopVideo, MediaGroup, MediaTile, useOpenMedia } from '../components/MediaViewer';
+import MetRecord from '../components/MetRecord';
 import { responsive, webp } from '../lib/img';
 import { SITE } from '../lib/rights';
 import { ENTRIES, media, mediaSchema, PEOPLE, type MediaSlug, type Point } from '../data/media';
@@ -122,7 +123,7 @@ function Plate({ slug, from, flip }: { slug: MediaSlug; from: number; flip?: boo
       <figure>
         <div className="met-plate-frame">
           <button type="button" className="lb-hit" aria-haspopup="dialog" aria-label={`View full screen: ${m.cap}`} onClick={e => open(slug, e.currentTarget.parentElement?.querySelector<HTMLElement>('[data-tile]'))} />
-          <img data-tile={slug} {...responsive(m.src, '(min-width: 901px) 560px, 100vw')} alt={m.alt} width={m.w} height={m.h} loading="lazy" decoding="async" />
+          <img data-tile={slug} {...responsive(m.src, '(min-width: 901px) 620px, 100vw')} alt={m.alt} width={m.w} height={m.h} loading="lazy" decoding="async" />
           {m.points?.map((p, i) => (
             <span key={i} className="met-num" data-on={on === i || undefined} style={{ left: `${p.x}%`, top: `${p.y}%` }} aria-hidden="true">{from + i}</span>
           ))}
@@ -145,7 +146,6 @@ function Plate({ slug, from, flip }: { slug: MediaSlug; from: number; flip?: boo
                     : 'Running the music from a white booth between the columns, with the pool between him and the party.'}
                   {p.entry && <Cite ids={CITE[p.entry]} />}
                 </p>
-                {en?.facts && <dl className="met-facts">{en.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
                 <p className="met-links">
                   {en ? en.links.map(l => <a key={l.href} href={l.href} target="_blank" rel="noopener">{l.label}</a>) : <a href={who!.href} target="_blank" rel="noopener">{who!.href.replace(/https:\/\/|\/$/g, '')}</a>}
                 </p>
@@ -305,11 +305,7 @@ function Body() {
           <a href="https://djdxmusic.com/venues/the-met-engelhard-court" target="_blank" rel="noopener"><strong>The same night from the booth</strong><span>DJ DX’s own account, on djdxmusic.com</span></a>
         </nav>
 
-        <section className="met-sources" aria-labelledby="met-src">
-          <h2 id="met-src">Sources</h2>
-          <ol>{SOURCES.map((s, i) => <li key={s.id} id={`source-${i + 1}`}><a href={s.href} target="_blank" rel="noopener">{s.text}</a></li>)}</ol>
-          <p>Event details are first-hand. Photos and video © 2026 DJ DX. <a href="/media-license">How to license them</a>. The museum, the client and the artists shown are not endorsing Soul Shades.</p>
-        </section>
+        <MetRecord sources={SOURCES} />
       </MediaGroup>
     </article>
   );
@@ -329,8 +325,6 @@ function MediaBox({ slug }: { slug: MediaSlug }) {
 
 export default function MetEngelhardCourtPage() {
   return (
-    <BookingDialogProvider>
-      <PageShell><Body /></PageShell>
-    </BookingDialogProvider>
+    <PageShell><Body /></PageShell>
   );
 }

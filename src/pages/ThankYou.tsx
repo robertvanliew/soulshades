@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { MailLink } from '../components/BookingDialog';
 import PageShell from '../components/PageShell';
 
 /* Where Stripe sends buyers after paying. The download links arrive by email
@@ -22,7 +23,7 @@ export default function ThankYou() {
         </p>
         <p className="notfound-text" style={{ marginTop: 14 }}>
           Nothing after ten minutes? Check your spam folder, then email{' '}
-          <a href="mailto:bookings@soulshadesmusic.com" style={{ color: 'var(--gold2)' }}>bookings@soulshadesmusic.com</a>{' '}
+          <MailLink topic="order" className="gig-cta-link" />{' '}
           and we’ll send fresh links.
         </p>
         <div className="notfound-actions">

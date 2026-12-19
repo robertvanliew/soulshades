@@ -1,11 +1,9 @@
-import { useId, useRef, useState } from 'react';
+import { useId } from 'react';
+import { useNewsletter } from '../lib/useNewsletter';
 
-/* Mailing-list sign-up (posts to api/subscribe.ts). Email is the only
+/* Mailing-list sign-up (posts through lib/useNewsletter). Email is the only
    required field; first name is optional so emails can say hello by name.
-   The hidden "website" field is a honeypot for bots, and the time since the
-   form appeared is sent so instant bot posts can be dropped quietly. */
-
-type Status = 'idle' | 'sending' | 'done' | 'error';
+   The hidden "website" field is a honeypot for bots. */
 
 type Copy = { label?: string; title?: string; sub?: string; button?: string; done?: string };
 
@@ -18,35 +16,7 @@ export default function NewsletterSignup({
   done = 'You’re on the list. Thank you for listening.',
 }: { id?: string } & Copy) {
   const uid = useId();
-  const shownAt = useRef(Date.now());
-  const [status, setStatus] = useState<Status>('idle');
-  const [message, setMessage] = useState('');
-
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (status === 'sending') return;
-    const form = new FormData(e.currentTarget);
-    setStatus('sending');
-    setMessage('');
-    try {
-      const r = await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: form.get('email'),
-          firstName: form.get('firstName'),
-          honeypot: form.get('website'),
-          elapsedMs: Date.now() - shownAt.current,
-        }),
-      });
-      const data = await r.json().catch(() => ({})) as { message?: string };
-      if (!r.ok) throw new Error(data.message || 'Something went wrong. Please try again in a moment.');
-      setStatus('done');
-    } catch (err) {
-      setStatus('error');
-      setMessage(err instanceof Error && err.message !== 'Failed to fetch' ? err.message : 'Something went wrong. Please try again in a moment.');
-    }
-  }
+  const { status, message, submit } = useNewsletter();
 
   return (
     <section id={id} className="ss-section nl" aria-labelledby={`${uid}-h`}>

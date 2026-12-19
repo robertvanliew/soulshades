@@ -8,7 +8,7 @@ import FullSet from './components/FullSet';
 import NewsletterSignup from './components/NewsletterSignup';
 import About from './components/About';
 import FAQ from './components/FAQ';
-import { BookingDialogProvider, EmailButton } from './components/BookingDialog';
+import { MailLink } from './components/BookingDialog';
 import NewRelease from './components/NewRelease';
 import Proof from './components/Proof';
 import Roster from './components/Roster';
@@ -20,6 +20,7 @@ import MusicStore from './components/MusicStore';
 import ViralMomentsSection from './components/ViralMomentsSection';
 import { defaultCatalog, fetchCatalog, type Track } from './catalog';
 import { responsive } from './lib/img';
+import { useScrollReveal } from './lib/useScrollReveal';
 
 /* ── Merch — fulfilled by Creator-Spring, linked out rather than carted ── */
 const MERCH_STORE = 'https://my-store-101bc91.creator-spring.com';
@@ -134,6 +135,7 @@ function VideoSlider() {
 }
 
 export default function App() {
+  useScrollReveal();
   // Start from the built-in catalog so the store is never an empty list while
   // the saved order/visibility loads; the fetched version replaces it.
   const [allTracks, setAllTracks] = useState<Track[]>(() => [...defaultCatalog].sort((a, b) => a.order - b.order));
@@ -154,7 +156,6 @@ export default function App() {
   const catalog = allTracks.filter(t => t.visible);
 
   return (
-    <BookingDialogProvider>
     <div className="ss-page">
       <Helmet>
         <title>{SEO.title}</title>
@@ -309,7 +310,7 @@ export default function App() {
               <li><span>Area</span>New York, New Jersey and Connecticut. Available worldwide.</li>
               <li><span>Reply</span>Within 24–48 hours, with a written quote</li>
             </ul>
-            <EmailButton className="book-email" />
+            <MailLink className="email-btn book-email" />
           </Reveal>
           <Reveal className="book-form" delay={0.1}>
             <BookingForm />
@@ -321,6 +322,5 @@ export default function App() {
       <SiteFooter />
 
     </div>
-    </BookingDialogProvider>
   );
 }

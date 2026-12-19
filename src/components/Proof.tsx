@@ -1,5 +1,6 @@
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import CountUp from './CountUp';
 import Reveal from './Reveal';
 import { responsive } from '../lib/img';
 
@@ -14,24 +15,23 @@ const LongArrow = ({ flip = false }: { flip?: boolean }) => (
   </svg>
 );
 
-type Stat = { num: string; label: string; size: 'sm' | 'md' | 'lg'; href?: string; external?: boolean };
+type Stat = { num: string; label: string; href?: string; external?: boolean };
 const STATS: Stat[] = [
-  { num: '10M+', label: 'Views across TikTok & Instagram', href: 'https://www.tiktok.com/@soulshadesmusic', external: true, size: 'lg' },
-  { num: '14', label: 'Releases', href: '#catalog', size: 'sm' },
-  { num: '1,000+', label: 'Guests at Contentsquare CX Circle', href: '#recent-booking', size: 'sm' },
-  { num: 'Ninja Tune', label: 'Featured Remix', size: 'md' },
+  { num: '10M+', label: 'Views across TikTok & Instagram', href: 'https://www.tiktok.com/@soulshadesmusic', external: true },
+  { num: '14', label: 'Releases', href: '#catalog' },
+  { num: '1,000+', label: 'Guests at Contentsquare CX Circle', href: '#recent-booking' },
+  { num: 'Ninja Tune', label: 'Featured Remix' },
 ];
 
 /* Scroll-linked entrance, matched to the recognize.com recording: the cards
    start spread apart and faint, then rise and slide inward together as the
    grid scrolls up, locking into the cluster. Top row first, bottom row
-   after. dx/dy are where each card starts relative to its resting place;
-   baseX is the resting horizontal offset of the staggered bottom-left card. */
+   after. dx/dy are where each card starts relative to its resting place. */
 const MOVE = [
-  { dx: -56, dy: 70,  baseX: 0,   start: 0.0,  end: 0.5 },
-  { dx: 56,  dy: 50,  baseX: 0,   start: 0.04, end: 0.55 },
-  { dx: -64, dy: 150, baseX: -36, start: 0.18, end: 0.85 },
-  { dx: 64,  dy: 170, baseX: 0,   start: 0.24, end: 0.92 },
+  { dx: -56, dy: 70,  start: 0.0,  end: 0.5 },
+  { dx: 56,  dy: 50,  start: 0.04, end: 0.55 },
+  { dx: -64, dy: 150, start: 0.18, end: 0.85 },
+  { dx: 64,  dy: 170, start: 0.24, end: 0.92 },
 ];
 
 const WIDE = '(min-width: 901px)';
@@ -40,33 +40,33 @@ const subscribeWide = (cb: () => void) => {
   mq.addEventListener('change', cb);
   return () => mq.removeEventListener('change', cb);
 };
-/** The offset cluster (and its sideways travel) only exists on wide screens. */
+/** Cards travel further sideways on wide screens. */
 const useWide = () => useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => true);
 
 function StatCard({ s, n, progress, still }: { s: Stat; n: number; progress: MotionValue<number>; still: boolean }) {
   const wide = useWide();
-  const m = wide ? MOVE[n] : { ...MOVE[n], dx: MOVE[n].dx * 0.5, baseX: 0 };
+  const m = wide ? MOVE[n] : { ...MOVE[n], dx: MOVE[n].dx * 0.5 };
   const t = useTransform(progress, [m.start, m.end], [0, 1], { clamp: true });
   const transform = useTransform(t, v => {
     const e = 1 - Math.pow(1 - v, 3); // ease-out cubic: fast start, soft landing
-    return `translate(${m.baseX + m.dx * (1 - e)}px, ${m.dy * (1 - e)}px) scale(${0.96 + 0.04 * e})`;
+    return `translate(${m.dx * (1 - e)}px, ${m.dy * (1 - e)}px) scale(${0.96 + 0.04 * e})`;
   });
   const opacity = useTransform(t, [0, 0.55], [0, 1]);
   const inner = (
     <>
       {s.href && <span className="proof-arrow"><ArrowUpRight /></span>}
-      <span className="proof-num">{s.num}</span>
+      <CountUp className="proof-num" value={s.num} />
       <span className="proof-label">{s.label}</span>
     </>
   );
   return (
-    <motion.div className={`proof-cell proof-cell--${n + 1}`} style={still ? (m.baseX ? { transform: `translateX(${m.baseX}px)` } : undefined) : { transform, opacity }}>
+    <motion.div className="proof-cell" style={still ? undefined : { transform, opacity }}>
       {s.href ? (
-        <a className={`proof-card proof-card--${s.size}`} href={s.href} {...(s.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        <a className="proof-card" href={s.href} {...(s.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
           {inner}
         </a>
       ) : (
-        <div className={`proof-card proof-card--${s.size}`}>{inner}</div>
+        <div className="proof-card">{inner}</div>
       )}
     </motion.div>
   );
@@ -91,7 +91,7 @@ const QUOTES = [
   },
 ];
 
-/* The light section: numbers in offset cards, then a client quote card with
+/* The light section: numbers in a two-by-two grid, then a client quote card with
    the event photo set into a curved corner. Layout after recognize.com. */
 export default function Proof() {
   const [i, setI] = useState(0);

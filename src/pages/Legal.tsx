@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { MailLink } from '../components/BookingDialog';
 import PageShell from '../components/PageShell';
 
 /* Privacy Policy and Terms. Written to describe what this site actually
@@ -13,7 +14,7 @@ const CONTACT = 'hello@soulshadesmusic.com';
 const UPDATED = 'November 13, 2026';
 const SITE = 'https://soulshadesmusic.com';
 
-const Mail = () => <a href={`mailto:${CONTACT}`}>{CONTACT}</a>;
+const Mail = () => <MailLink to={CONTACT} topic="privacy" />;
 const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
 );

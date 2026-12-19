@@ -230,7 +230,7 @@ export const MEDIA = {
     cap: 'From the violin to the party',
   },
   'the-booth-under-the-loggia': {
-    kind: 'video', src: '/videos/met-museum-dj-booth-tiffany-loggia.mp4', preview: '/videos/met-museum-dj-booth-tiffany-loggia-preview.mp4', poster: '/met-museum-dj-booth-tiffany-loggia-poster.jpg', w: 720, h: 1280, seconds: 28, uploaded: '2026-12-18', event: 'met', people: ['djdx'],
+    kind: 'video', src: '/videos/met-museum-dj-booth-tiffany-loggia.mp4', preview: '/videos/met-museum-dj-booth-tiffany-loggia-preview.mp4', poster: '/met-museum-dj-booth-tiffany-loggia-poster.jpg', w: 1080, h: 1920, seconds: 28, uploaded: '2026-12-18', event: 'met', people: ['djdx'],
     alt: 'Walking around the reflecting pool to DJ DX at the booth under the Tiffany loggia in the Engelhard Court at The Met',
     cap: 'Around the pool to the booth',
   },
@@ -241,7 +241,7 @@ export const MEDIA = {
     points: [{ x: 68, y: 52, person: 'julie' }, { x: 13, y: 26, entry: 'bank' }],
   },
   'booth-and-tiffany-windows': {
-    kind: 'img', src: LOGGIA, w: 1600, h: 2133, event: 'met', people: ['djdx'],
+    kind: 'img', src: LOGGIA, w: 2400, h: 3200, event: 'met', people: ['djdx'],
     alt: 'DJ DX at a white booth behind the four flower-topped columns of the Tiffany loggia, stained glass windows glowing behind and the reflecting pool in front',
     cap: 'The booth under the loggia',
     points: [{ x: 34, y: 18, entry: 'loggia' }, { x: 78, y: 41, entry: 'window' }, { x: 45, y: 47, person: 'djdx' }],
@@ -253,7 +253,7 @@ export const MEDIA = {
     points: [{ x: 26, y: 22, entry: 'diana' }, { x: 38, y: 13, entry: 'bank' }],
   },
   'dj-dx-at-the-met': {
-    kind: 'img', src: '/met-museum-dj-dx-engelhard-court.jpg', w: 1600, h: 2133, event: 'met', people: ['djdx'],
+    kind: 'img', src: '/met-museum-dj-dx-engelhard-court.jpg', w: 2400, h: 3200, event: 'met', people: ['djdx'],
     alt: 'DJ DX at the decks in the Charles Engelhard Court at The Metropolitan Museum of Art',
     cap: 'DJ DX at the booth',
   },
@@ -263,13 +263,13 @@ export const MEDIA = {
     cap: 'The museum’s tree, on the way in',
   },
   'the-met-at-night': {
-    kind: 'img', src: '/met-museum-fifth-avenue-at-night.jpg', w: 1600, h: 2133, event: 'met',
+    kind: 'img', src: '/met-museum-fifth-avenue-at-night.jpg', w: 2400, h: 3200, event: 'met',
     alt: 'The Fifth Avenue front of The Metropolitan Museum of Art lit up at night',
     cap: 'The museum from Fifth Avenue',
   },
 
   'hutong-violin-over-the-set': {
-    kind: 'video', src: '/videos/hutong-nyc-violin-over-the-dj-set.mp4', poster: '/hutong-nyc-violin-over-the-dj-set-poster.jpg', w: 540, h: 960, seconds: 29, event: 'hutong', people: ['julie', 'djdx'],
+    kind: 'video', src: '/videos/hutong-nyc-violin-over-the-dj-set.mp4', preview: '/videos/hutong-nyc-violin-over-the-dj-set-preview.mp4', poster: '/hutong-nyc-violin-over-the-dj-set-poster.jpg', w: 720, h: 1280, seconds: 29, event: 'hutong', people: ['julie', 'djdx'],
     alt: 'Julie Schatz on live violin over the DJ set beside the booth at Hutong NYC',
     cap: 'Julie Schatz over the set',
   },
@@ -279,13 +279,13 @@ export const MEDIA = {
     cap: 'The booth by the windows',
   },
   'hutong-dance-floor': {
-    kind: 'video', src: '/videos/hutong-nyc-dance-floor-opens.mp4', poster: '/hutong-nyc-dance-floor-opens-poster.jpg', w: 540, h: 960, seconds: 23, event: 'hutong',
+    kind: 'video', src: '/videos/hutong-nyc-dance-floor-opens.mp4', preview: '/videos/hutong-nyc-dance-floor-opens-preview.mp4', poster: '/hutong-nyc-dance-floor-opens-poster.jpg', w: 720, h: 1280, seconds: 23, event: 'hutong',
     alt: 'The dance floor filling up at a private event at Hutong NYC',
     cap: 'The dance floor opens',
   },
 
   'cx-circle-reception': {
-    kind: 'video', src: '/videos/glasshouse-contentsquare-nyc.mp4', poster: '/glasshouse-contentsquare-poster.jpg', w: 540, h: 960, seconds: 36, event: 'contentsquare', people: ['djdx'], uploaded: '2026-11-13',
+    kind: 'video', src: '/videos/glasshouse-contentsquare-nyc.mp4', preview: '/videos/glasshouse-contentsquare-nyc-preview.mp4', poster: '/glasshouse-contentsquare-poster.jpg', w: 720, h: 1280, seconds: 36, event: 'contentsquare', people: ['djdx'], uploaded: '2026-11-13',
     alt: 'DJ DX at the decks during Contentsquare CX Circle NYC 2026 at The Glasshouse, Hudson River at sunset behind',
     cap: 'On the floor during the reception',
   },

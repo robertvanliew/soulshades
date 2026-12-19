@@ -1,87 +1,129 @@
-import { EmailButton } from './BookingDialog';
+import { MailLink } from './BookingDialog';
+import { useId } from 'react';
 import { TRACKING_CONFIGURED, openCookieSettings } from '../lib/analytics';
+import { useNewsletter } from '../lib/useNewsletter';
+import { AppleMusicIcon, BandcampIcon, InstagramIcon, SoundcloudIcon, SpotifyIcon, ThreadsIcon, TikTokIcon, XIcon, YouTubeIcon } from './icons';
 
-const Out = () => <span className="footer-out" aria-hidden="true">↗</span>;
+/* The one footer, on every page. Laid out the way a museum does it: the mark
+   and how to reach us on the left, three plain link columns and the mailing
+   list on the right. Links are absolute so it works from any page. */
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
-/* Four columns on one grid: who we are, the page, the roster (with each
-   member's own site), and where to follow. The bottom bar carries the
-   copyright, the site credit and one last way to book. */
-export default function SiteFooter({ email = 'bookings@soulshadesmusic.com', bookLabel = 'Book Soul Shades', bookHref = '#ss-booking' }: { email?: string; bookLabel?: string; bookHref?: string }) {
+const SOCIAL = [
+  ['Instagram', 'https://www.instagram.com/soulshadesmusic/', InstagramIcon],
+  ['TikTok', 'https://www.tiktok.com/@soulshadesmusic', TikTokIcon],
+  ['YouTube', 'https://www.youtube.com/@soulshadesmusic', YouTubeIcon],
+  ['Spotify', 'https://open.spotify.com/artist/2GES5fSFNcx25lv9RFcQjP', SpotifyIcon],
+  ['Apple Music', 'https://music.apple.com/us/artist/soul-shades/1783698611', AppleMusicIcon],
+  ['SoundCloud', 'https://soundcloud.com/soulshadesmusic', SoundcloudIcon],
+  ['Bandcamp', 'https://soulshadesmusic.bandcamp.com/', BandcampIcon],
+  ['Threads', 'https://www.threads.net/@soulshadesmusic', ThreadsIcon],
+  ['X', 'https://x.com/soulshadesmusic', XIcon],
+] as const;
+
+const COLUMNS: { title: string; links: [label: string, href: string][] }[] = [
+  { title: 'Book', links: [
+    ['DJ + live violin duo', '/dj-violin-duo-nyc'],
+    ['Weddings', '/wedding-dj-violin-duo-nyc'],
+    ['Corporate events', '/corporate-event-entertainment-nyc'],
+    ['Formats & pricing', '/#services'],
+    ['Check your date', '/#ss-booking'],
+  ] },
+  { title: 'Listen', links: [
+    ['Get Up, the new release', '/get-up'],
+    ['Full live set', '/#listen'],
+    ['Music store', '/#catalog'],
+    ['Videos', '/#videos'],
+    ['Merch', '/#merch'],
+  ] },
+  { title: 'About', links: [
+    ['About Soul Shades', '/#about'],
+    ['Where we’ve played', '/#recent-booking'],
+    ['Live violin at The Met', '/events/live-violin-the-met-engelhard-court'],
+    ['Press kit', '/epk'],
+    ['Photo licensing', '/media-license'],
+  ] },
+];
+
+function FooterSignup() {
+  const id = useId();
+  const { status, message, submit } = useNewsletter();
   return (
-    <footer className="footer">
-      <div className="footer-inner">
+    <div className="sf-mail">
+      <p className="sf-mail-title" id={`${id}-t`}>Hear new music first.</p>
+      {status === 'done' ? (
+        <p role="status">You’re on the list. Thank you for listening.</p>
+      ) : (
+        <>
+          <p>Releases, mixes and show dates from DJ DX and Julie. Unsubscribe any time. <a href="/privacy#use">Privacy</a></p>
+          <form onSubmit={submit} aria-labelledby={`${id}-t`}>
+            <input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="Enter your email address" aria-label="Email address" />
+            <label className="nl-hp" aria-hidden="true">Website <input name="website" type="text" tabIndex={-1} autoComplete="off" /></label>
+            <button type="submit" disabled={status === 'sending'} aria-label={status === 'sending' ? 'Joining' : 'Join the mailing list'}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" /></svg>
+            </button>
+          </form>
+          {status === 'error' && <p className="sf-mail-error" role="alert">{message}</p>}
+        </>
+      )}
+    </div>
+  );
+}
 
-        <div className="footer-main">
+export default function SiteFooter() {
+  return (
+    <footer className="sf">
+      <div className="sf-in">
+        <div className="sf-top">
+          <a href="/" className="sf-mark" aria-label="Soul Shades, home"><span aria-hidden="true">Soul</span><span aria-hidden="true">Shades</span></a>
 
-          <div className="footer-brand-col">
-            <div className="footer-brand-name">
-              <span className="footer-brand-soul">Soul</span>
-              <span className="footer-brand-shades">Shades</span>
+          <div className="sf-reach">
+            <div>
+              <p className="sf-h">Soul Shades</p>
+              <p>DJ DX and Julie Schatz</p>
+              <p>New York City</p>
+              <p>Also New Jersey, Connecticut and worldwide</p>
             </div>
-            <div className="footer-tagline">Blending genres, creating moods.</div>
-            <p className="footer-brand-bio">
-              The label and booking home of DJ DX and Julie Schatz. Weddings, corporate events and private
-              celebrations in New York, New Jersey, Connecticut and worldwide.
-            </p>
-            <EmailButton className="footer-email">{email}</EmailButton>
+            <div>
+              <p className="sf-h">Bookings</p>
+              <p><MailLink /></p>
+              <p>Reply within 24–48 hours</p>
+            </div>
+            <div>
+              <p className="sf-h">Artist sites</p>
+              <p><a href="https://djdxmusic.com/" {...ext}>djdxmusic.com</a></p>
+              <p><a href="https://julieschatzmusic.com/" {...ext}>julieschatzmusic.com</a></p>
+            </div>
           </div>
 
-          <nav className="footer-nav-col" aria-label="On this page">
-            <span className="footer-nav-heading">Explore</span>
-            <a href="/#new-release" className="footer-nav-link">New Release</a>
-            <a href="/#about" className="footer-nav-link">About</a>
-            <a href="/#recent-booking" className="footer-nav-link">Where We’ve Played</a>
-            <a href="/#catalog" className="footer-nav-link">Music Store</a>
-            <a href="/#merch" className="footer-nav-link">Merch</a>
-            <a href="/#videos" className="footer-nav-link">Videos</a>
-            <a href="/#faq" className="footer-nav-link">FAQ</a>
-            <a href="/#newsletter" className="footer-nav-link">Mailing List</a>
-            <a href="/epk" className="footer-nav-link">Press Kit</a>
-          </nav>
+          <div className="sf-side">
+            <div className="sf-cols">
+              {COLUMNS.map(c => (
+                <nav key={c.title} aria-label={c.title}>
+                  <p className="sf-h">{c.title}</p>
+                  <ul>{c.links.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+                </nav>
+              ))}
+            </div>
+            <FooterSignup />
+          </div>
 
-          <nav className="footer-nav-col" aria-label="Roster and booking">
-            <span className="footer-nav-heading">Roster</span>
-            <a href="/dj-violin-duo-nyc" className="footer-nav-link">DJ + live violin duo</a>
-            <a href="/wedding-dj-violin-duo-nyc" className="footer-nav-link">Weddings</a>
-            <a href="/corporate-event-entertainment-nyc" className="footer-nav-link">Corporate events</a>
-            <a href="https://djdxmusic.com/" {...ext} className="footer-nav-link">DJ DX <Out /></a>
-            <a href="https://julieschatzmusic.com/" {...ext} className="footer-nav-link">Julie Schatz <Out /></a>
-            <a href="/#services" className="footer-nav-link">Formats &amp; pricing</a>
-            <a href="/#ss-booking" className="footer-nav-link">Booking inquiry</a>
-          </nav>
-
-          <nav className="footer-nav-col" aria-label="Follow Soul Shades">
-            <span className="footer-nav-heading">Follow</span>
-            <a href="https://open.spotify.com/artist/2GES5fSFNcx25lv9RFcQjP" {...ext} className="footer-nav-link">Spotify</a>
-            <a href="https://music.apple.com/us/artist/soul-shades/1783698611" {...ext} className="footer-nav-link">Apple Music</a>
-            <a href="https://www.youtube.com/@soulshadesmusic" {...ext} className="footer-nav-link">YouTube</a>
-            <a href="https://www.instagram.com/soulshadesmusic/" {...ext} className="footer-nav-link">Instagram</a>
-            <a href="https://www.tiktok.com/@soulshadesmusic" {...ext} className="footer-nav-link">TikTok</a>
-            <a href="https://soundcloud.com/soulshadesmusic" {...ext} className="footer-nav-link">SoundCloud</a>
-            <a href="https://soulshadesmusic.bandcamp.com/" {...ext} className="footer-nav-link">Bandcamp</a>
-            <a href="https://www.threads.net/@soulshadesmusic" {...ext} className="footer-nav-link">Threads</a>
-            <a href="https://x.com/soulshadesmusic" {...ext} className="footer-nav-link">X</a>
-          </nav>
-
+          <ul className="sf-social" aria-label="Follow Soul Shades">
+            {SOCIAL.map(([name, href, Icon]) => <li key={name}><a href={href} {...ext} aria-label={name} title={name}><Icon /></a></li>)}
+          </ul>
         </div>
 
-        <div className="footer-bottom">
-          <p className="footer-copy">
-            © {new Date().getFullYear()} Soul Shades Music. All rights reserved.
-          </p>
-          <nav className="footer-legal" aria-label="Legal">
+        <div className="sf-legal">
+          <p>© {new Date().getFullYear()} Soul Shades Music. All rights reserved.</p>
+          <nav aria-label="Legal">
             <a href="/privacy">Privacy</a>
             <a href="/terms">Terms</a>
             {TRACKING_CONFIGURED && <button type="button" onClick={openCookieSettings}>Cookie settings</button>}
+            <MailLink to="hello@soulshadesmusic.com" topic="general" />
           </nav>
-          <a href={bookHref} className="footer-book-cta">{bookLabel} <span aria-hidden="true">→</span></a>
+          <a className="sf-credit" href="https://robertvanliew.com/" {...ext}>Design, development &amp; SEO by Robert Van Liew</a>
         </div>
-
-        <p className="footer-credit">
-          <a href="https://robertvanliew.com/" {...ext}>Design, development &amp; SEO by Robert Van Liew</a>
-        </p>
       </div>
     </footer>
   );

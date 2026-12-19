@@ -1,28 +1,37 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import BookingForm from './BookingForm';
+import MessageForm, { TOPICS, type Topic } from './MessageForm';
 
 export const BOOKING_EMAIL = 'bookings@soulshadesmusic.com';
 
-const Ctx = createContext<(service?: string) => void>(() => {});
+type View = { mode: 'booking'; service: string } | { mode: 'message'; topic: Topic; message: string };
+type Ctx = { book: (service?: string) => void; write: (topic: Topic, message?: string) => void };
+const Ctx = createContext<Ctx>({ book: () => {}, write: () => {} });
 
-/** Opens the booking form in a pop-up from anywhere on the page. */
-export const useBookingDialog = () => useContext(Ctx);
+/** Opens the booking form in a pop-up from anywhere on the site. */
+export const useBookingDialog = () => useContext(Ctx).book;
 
+/* Wraps every route (src/routes.tsx), so any page can open the pop-up. */
 export function BookingDialogProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const [service, setService] = useState('');
+  const [view, setView] = useState<View>({ mode: 'booking', service: '' });
   // The openers aren't Radix triggers, so remember which one was used and
-  // hand focus back to it on close — keyboard users keep their place.
+  // hand focus back to it on close: keyboard users keep their place.
   const opener = useRef<HTMLElement | null>(null);
-  const show = useCallback((serviceId?: string) => {
+  const show = useCallback((v: View) => {
     opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    setService(typeof serviceId === 'string' ? serviceId : '');
+    setView(v);
     setOpen(true);
   }, []);
+  const [ctx] = useState<Ctx>(() => ({
+    book: service => show({ mode: 'booking', service: typeof service === 'string' ? service : '' }),
+    write: (topic, message = '') => show({ mode: 'message', topic, message }),
+  }));
+  const booking = view.mode === 'booking';
 
   return (
-    <Ctx.Provider value={show}>
+    <Ctx.Provider value={ctx}>
       {children}
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Portal>
@@ -39,18 +48,23 @@ export function BookingDialogProvider({ children }: { children: ReactNode }) {
           >
             <div className="bd-head">
               <div>
-                <Dialog.Title className="bd-title">Book Soul Shades</Dialog.Title>
+                <Dialog.Title className="bd-title">{booking ? 'Book Soul Shades' : TOPICS[view.topic].title}</Dialog.Title>
                 <Dialog.Description id="bd-desc" className="bd-desc">
-                  Tell us about your event. We reply within 24–48 hours.
+                  {booking ? 'Tell us about your event. We reply within 24–48 hours.' : TOPICS[view.topic].desc}
                 </Dialog.Description>
+                <button type="button" className="bd-switch" onClick={() => setView(booking ? { mode: 'message', topic: 'general', message: '' } : { mode: 'booking', service: '' })}>
+                  {booking ? 'Not about an event? Send a message' : 'Planning an event? Use the booking form'}
+                </button>
               </div>
-              <Dialog.Close className="bd-close" aria-label="Close booking form">
+              <Dialog.Close className="bd-close" aria-label="Close form">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                   <line x1="5" y1="5" x2="19" y2="19" /><line x1="19" y1="5" x2="5" y2="19" />
                 </svg>
               </Dialog.Close>
             </div>
-            <BookingForm autoFocus key={service || 'any'} initialService={service} />
+            {booking
+              ? <BookingForm autoFocus key={view.service || 'any'} initialService={view.service} />
+              : <MessageForm key={view.topic} topic={view.topic} initialMessage={view.message} />}
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
@@ -58,18 +72,25 @@ export function BookingDialogProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** Shows the email address, but opens the booking form instead of a mail app. */
-export function EmailButton({ className, children }: { className?: string; children?: ReactNode }) {
-  const open = useBookingDialog();
+/** An email address that opens the form. It stays a real mailto link, so it
+    still works before the page's script loads and can be copied or opened in
+    a mail app with a modifier key. No topic means the booking form. */
+export function MailLink({ to = BOOKING_EMAIL, topic, message, className, children }: { to?: string; topic?: Topic; message?: string; className?: string; children?: ReactNode }) {
+  const { book, write } = useContext(Ctx);
+  const query = topic && message ? `?subject=${encodeURIComponent(TOPICS[topic].label)}&body=${encodeURIComponent(message)}` : '';
   return (
-    <button
-      type="button"
-      className={`email-btn${className ? ` ${className}` : ''}`}
-      onClick={(e) => { e.currentTarget.focus(); open(); }}
+    <a
+      href={`mailto:${to}${query}`}
+      className={className}
       aria-haspopup="dialog"
-      aria-label={`Contact Soul Shades at ${BOOKING_EMAIL} — opens the booking form`}
+      onClick={e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        e.currentTarget.focus();
+        if (topic) write(topic, message); else book();
+      }}
     >
-      {children ?? BOOKING_EMAIL}
-    </button>
+      {children ?? to}
+    </a>
   );
 }

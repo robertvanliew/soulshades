@@ -16,3 +16,9 @@ Get Up Album cover/
 Skills/
 _AGENTS.md
 .superpowers/
+
+# Notes saved by the local arrange tool (dev/arrange.js)
+.arrange/
+
+# Finished work waiting on approval; never committed.
+.held/

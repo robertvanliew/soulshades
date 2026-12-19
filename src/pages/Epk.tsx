@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
-import { BookingDialogProvider, useBookingDialog } from '../components/BookingDialog';
+import { MailLink, useBookingDialog } from '../components/BookingDialog';
 import { responsive } from '../lib/img';
 import { DownloadIcon, ExternalIcon } from '../components/icons';
 
@@ -222,7 +222,7 @@ function Body() {
 
       <section className="sp-block" id="photos" aria-labelledby="epk-photos">
         <h2 id="epk-photos" className="sp-h2">Press photos</h2>
-        <p className="sp-note epk-note">Web resolution. For print-resolution files, email <a href="mailto:hello@soulshadesmusic.com">hello@soulshadesmusic.com</a>.</p>
+        <p className="sp-note epk-note">Web resolution. For print-resolution files, email <MailLink to="hello@soulshadesmusic.com" topic="press" />.</p>
         <ul className="epk-photos">
           {PHOTOS.map(p => (
             <li key={p.src}>
@@ -319,8 +319,8 @@ function Body() {
         <div>
           <h2>Contact</h2>
           <p>
-            Bookings: <a href="mailto:bookings@soulshadesmusic.com" className="gig-cta-link">bookings@soulshadesmusic.com</a><br />
-            Press and everything else: <a href="mailto:hello@soulshadesmusic.com" className="gig-cta-link">hello@soulshadesmusic.com</a>
+            Bookings: <MailLink className="gig-cta-link" /><br />
+            Press and everything else: <MailLink to="hello@soulshadesmusic.com" topic="press" className="gig-cta-link" />
           </p>
         </div>
         <button type="button" className="ss-hero-btn" aria-haspopup="dialog" onClick={book}>Booking inquiry</button>
@@ -331,8 +331,6 @@ function Body() {
 
 export default function EpkPage() {
   return (
-    <BookingDialogProvider>
-      <PageShell><Body /></PageShell>
-    </BookingDialogProvider>
+    <PageShell><Body /></PageShell>
   );
 }

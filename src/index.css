@@ -3,6 +3,8 @@
 
 /* ─── TOKENS ───────────────────────────────────────── */
 :root {
+  /* Content width of every page: wider on big desktop screens. */
+  --wrap: 1136px;
   --black:   #0a0805;
   --dark:    #0a0805;
   --panel:   #1a1a1a;
@@ -910,205 +912,6 @@ section { padding: 120px 40px; }
 }
 
 
-/* ─── FOOTER ───────────────────────────────────────── */
-.footer {
-  border-top: 1px solid rgba(255,255,255,0.06);
-  padding: 80px 40px 0;
-  background: var(--black);
-}
-
-.footer-inner {
-  max-width: 1160px;
-  margin: 0 auto;
-}
-
-.footer-main {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1.4fr 1fr 1fr 1fr;
-  gap: 40px;
-  padding-bottom: 64px;
-}
-
-.footer-brand-col {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-/* Same lockup as the nav and hero: always uppercase, white SOUL + gold
-   SHADES. Wraps to two lines in the narrow footer column, which is fine —
-   the casing and colour stay constant. */
-.footer-brand-name {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.28em;
-  font-family: var(--font-display, 'Bebas Neue', sans-serif);
-  font-size: 3.1rem;
-  line-height: 0.92;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-
-.footer-brand-soul { color: #f2f2f2; }
-
-.footer-brand-shades {
-  background: linear-gradient(135deg, #E2C8AA 0%, #C6A07A 50%, #8A6240 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.footer-tagline {
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  color: rgba(242,242,242,0.22);
-}
-
-.footer-brand-bio {
-  font-family: 'Barlow', sans-serif;
-  font-size: 0.85rem;
-  line-height: 1.65;
-  color: rgba(242,242,242,0.38);
-  max-width: 280px;
-  margin-top: 4px;
-}
-
-.footer-email {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--gold);
-  text-decoration: none;
-  opacity: 0.7;
-  transition: opacity 0.2s;
-  margin-top: 4px;
-}
-.footer-email:hover { opacity: 1; }
-
-.footer-nav-col {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.footer-nav-heading {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.42em;
-  text-transform: uppercase;
-  color: rgba(242,242,242,0.2);
-  margin-bottom: 6px;
-}
-
-.footer-nav-link {
-  font-family: 'Barlow', sans-serif;
-  font-size: 0.88rem;
-  font-weight: 400;
-  color: rgba(242,242,242,0.42);
-  text-decoration: none;
-  transition: color 0.2s;
-  line-height: 1;
-}
-.footer-nav-link:hover { color: var(--white); }
-
-.footer-divider {
-  height: 1px;
-  background: rgba(255,255,255,0.06);
-  margin-bottom: 28px;
-}
-
-.footer-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  padding-bottom: 36px;
-  gap: 16px;
-}
-
-.footer-legal-links {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.footer-legal-link {
-  font-family: 'Barlow', sans-serif;
-  font-size: 12px;
-  color: rgba(255,255,255,0.4);
-  text-decoration: none;
-  letter-spacing: 0.03em;
-  transition: color 0.2s;
-}
-
-.footer-legal-link:hover {
-  color: var(--gold);
-}
-
-.footer-legal-sep {
-  color: rgba(255,255,255,0.2);
-  font-size: 12px;
-}
-
-.footer-copy {
-  font-family: 'Barlow', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 300;
-  color: rgba(242,242,242,0.18);
-  letter-spacing: 0.04em;
-}
-
-.footer-designer-credit {
-  border-top: 1px solid rgba(255,255,255,0.04);
-  padding: 18px 0 6px;
-  text-align: center;
-}
-.footer-designer-link {
-  display: inline-block;
-  font-family: 'Barlow', sans-serif;
-  font-size: 0.7rem;
-  font-weight: 300;
-  letter-spacing: 0.08em;
-  color: rgba(242,242,242,0.22);
-  text-decoration: none;
-  transition: color 0.25s ease;
-}
-.footer-designer-link:hover {
-  color: var(--gold);
-}
-
-.footer-book-cta {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold);
-  text-decoration: none;
-  opacity: 0.65;
-  transition: opacity 0.2s;
-}
-.footer-book-cta:hover { opacity: 1; }
-
-@media (max-width: 1100px) {
-  .footer-main { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
-}
-@media (max-width: 900px) {
-  .footer-main { grid-template-columns: 1fr 1fr; gap: 48px; }
-  .footer-brand-col { grid-column: 1 / -1; }
-}
-@media (max-width: 520px) {
-  .footer { padding: 56px 20px 0; }
-  .footer-main { grid-template-columns: 1fr; gap: 36px; }
-  .footer-brand-col { grid-column: auto; }
-  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
-}
-
-
 /* ─── SCROLL REVEAL ──────────────────────────────────────
    .sr elements are hidden by JS inline style on mount,
    then revealed when they enter the viewport.
@@ -1591,8 +1394,6 @@ section { padding: 120px 40px; }
   .press-header-row { align-items: flex-start; flex-direction: column; gap: 16px; }
   .partners-strip { gap: 0; }
   .partner-item { padding: 16px 28px; }
-  .footer-top { flex-direction: column; }
-  .footer-socials { align-items: flex-start; }
   .catalog-grid { grid-template-columns: 1fr; }
 }
 
@@ -2642,7 +2443,7 @@ section { padding: 120px 40px; }
 @keyframes ss-ticker { from { transform: translateX(0); } to { transform: translateX(-33.333%); } }
 
 /* ── Main ── */
-.ss-main { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+.ss-main { max-width: calc(var(--wrap) + 64px); margin: 0 auto; padding: 0 32px; }
 .ss-section { padding: 100px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
 .ss-section:last-child { border-bottom: none; }
 .ss-section-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
@@ -4084,11 +3885,9 @@ html { scroll-padding-top: 92px; }
    alone — shouting the name mid-sentence hurts readability. */
 .sec-title,
 .bb-track-artists,
-.ss-merch-name,
-.footer-brand-mark { text-transform: uppercase; }
+.ss-merch-name { text-transform: uppercase; }
 
 /* The gold half of the wordmark, reused outside the nav/hero/footer. */
-.footer-brand-mark { color: var(--gold); font-weight: 700; }
 
 /* ═══════════════════════════════════════════════════════════════════
    HERO WORDMARK — static extrusion, no motion.
@@ -4174,7 +3973,7 @@ html { scroll-padding-top: 92px; }
 /* ── 3. Desktop hero ── */
 @media (min-width: 901px) {
   .ss-hero {
-    --hero-gutter: max(32px, calc((100vw - 1136px) / 2));
+    --hero-gutter: max(32px, calc((100vw - var(--wrap)) / 2));
     min-height: max(100vh, 760px);
     margin-top: 0;
     align-items: center;
@@ -4185,15 +3984,15 @@ html { scroll-padding-top: 92px; }
   /* The photo keeps its own half; both people stay clear of the type. */
   .ss-hero-bg {
     inset: 0 0 0 auto;
-    width: 62%;
-    object-position: 12% 50%;
+    width: 52%;
+    object-position: 50% 14%;
     /* Eased stops: a straight fade leaves a visible edge in the bright sky. */
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.06) 8%, rgba(0,0,0,0.24) 18%, rgba(0,0,0,0.54) 30%, rgba(0,0,0,0.82) 43%, rgba(0,0,0,0.96) 54%, #000 64%);
-            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.06) 8%, rgba(0,0,0,0.24) 18%, rgba(0,0,0,0.54) 30%, rgba(0,0,0,0.82) 43%, rgba(0,0,0,0.96) 54%, #000 64%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.06) 4%, rgba(0,0,0,0.26) 10%, rgba(0,0,0,0.58) 17%, rgba(0,0,0,0.86) 24%, #000 32%);
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.06) 4%, rgba(0,0,0,0.26) 10%, rgba(0,0,0,0.58) 17%, rgba(0,0,0,0.86) 24%, #000 32%);
   }
   .ss-hero-overlay {
     background:
-      linear-gradient(to right, #0a0805 0%, #0a0805 34%, rgba(10,8,5,0.55) 44%, rgba(10,8,5,0.16) 56%, rgba(10,8,5,0) 70%),
+      linear-gradient(to right, #0a0805 0%, #0a0805 36%, rgba(10,8,5,0.4) 45%, rgba(10,8,5,0) 56%),
       linear-gradient(to bottom, rgba(10,8,5,0.55) 0%, rgba(10,8,5,0) 22%, rgba(10,8,5,0) 58%, #0a0805 96%);
   }
 
@@ -4301,7 +4100,7 @@ html { scroll-padding-top: 92px; }
 .ss-page .nav { border-bottom-color: var(--line); }
 @media (min-width: 901px) {
   /* Logo and links sit on the same column edges as the page content. */
-  .ss-page .nav { padding: 14px max(32px, calc((100vw - 1136px) / 2)); }
+  .ss-page .nav { padding: 14px max(32px, calc((100vw - var(--wrap)) / 2)); }
 }
 .ss-page .nav-links a:not(.nav-book):not(.nav-stream-btn) {
   font-family: var(--font-body);
@@ -4553,8 +4352,6 @@ html { scroll-padding-top: 92px; }
 .ss-page .ss-vslider-dot--active { background: var(--text-1); }
 
 /* ── Footer ── */
-.ss-page .footer-email { color: var(--text-2); opacity: 1; }
-.ss-page .footer-email:hover { color: var(--text-1); }
 
 /* ── Phone and tablet ──────────────────────────────────────────────
    Sections carried their own 20px side padding on top of the column's,
@@ -4564,19 +4361,21 @@ html { scroll-padding-top: 92px; }
 
   /* Hero: the portrait gets the top of the screen to itself and the type
      starts below the faces, instead of being printed across them. */
-  .ss-hero { display: block; min-height: 0; padding: 0; }
+  /* The photo starts below the fixed nav, so no head is hidden by it. */
+  .ss-hero { display: block; min-height: 0; padding: 72px 0 0; }
   .ss-hero-bg {
     position: relative;
     inset: auto;
     top: 0;
     display: block;
     width: 100%;
-    height: min(125vw, 78svh);
-    object-position: 36% 50%;
+    height: min(136vw, 78svh);
+    object-position: 50% 4%;
   }
   .ss-hero-overlay {
+    top: 72px;
     bottom: auto;
-    height: min(125vw, 78svh);
+    height: min(136vw, 78svh);
     background: linear-gradient(to bottom, rgba(10,8,5,0.5) 0%, rgba(10,8,5,0) 24%, rgba(10,8,5,0) 48%, rgba(10,8,5,0.6) 74%, #0a0805 100%);
   }
   .ss-hero-content {
@@ -4616,11 +4415,6 @@ html { scroll-padding-top: 92px; }
 /* Section labels pick up the tan; everything else stays neutral. */
 .ss-page .ss-section-label,
 .ss-page .sec-label { color: var(--gold); }
-
-/* Small laptops: the photo box is narrower, so shift to keep the groom in. */
-@media (min-width: 901px) and (max-width: 1240px) {
-  .ss-hero-bg { object-position: 34% 50%; }
-}
 
 /* Hero: the numbers moved to their own section, so the hero is shorter. */
 @media (min-width: 901px) {
@@ -4740,18 +4534,18 @@ html { scroll-padding-top: 92px; }
 /* ── Light section: numbers + client quotes ─────────────────────── */
 .proof {
   margin-inline: calc(50% - 50vw);
-  padding: 120px max(32px, calc((100vw - 1136px) / 2));
+  padding: 120px max(32px, calc((100vw - var(--wrap)) / 2));
   background: var(--cream);
   color: var(--ink);
 }
-.proof-inner { max-width: 1136px; margin: 0 auto; }
+.proof-inner { max-width: var(--wrap); margin: 0 auto; }
 .proof-numbers {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: 48px;
   align-items: start;
 }
-.proof-head { padding-top: 88px; }
+.proof-head { align-self: center; }
 .proof-tick {
   display: block;
   width: 14px;
@@ -4769,16 +4563,11 @@ html { scroll-padding-top: 92px; }
   color: var(--ink);
 }
 
-/* Offset grid: the cards sit off a strict grid on purpose. */
 .proof-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
-.proof-cell--1 { grid-column: 1 / 5;  margin-top: 64px; }
-.proof-cell--2 { grid-column: 5 / 13; }
-.proof-cell--3 { grid-column: 1 / 6;  transform: translateX(-36px); }
-.proof-cell--4 { grid-column: 6 / 11; }
 .proof-cell { display: flex; }
 
 .proof-card {
@@ -4786,35 +4575,29 @@ html { scroll-padding-top: 92px; }
   flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 170px;
-  padding: 32px 24px;
+  justify-content: flex-end;
+  gap: 14px;
+  min-height: 230px;
+  padding: 28px 32px 30px;
   border: 1.5px solid var(--brown-line);
   border-radius: 16px;
   background: var(--cream-card);
   color: var(--ink);
-  text-align: center;
   text-decoration: none;
   transition: background-color 0.35s var(--ease-soft), border-color 0.35s var(--ease-soft), transform 0.35s var(--ease-soft);
 }
-.proof-card--lg { min-height: 210px; }
 .proof-num {
   font-family: var(--font-body);
-  font-size: clamp(40px, 4.4vw, 62px);
+  font-size: clamp(34px, 4.6vw, 76px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.035em;
 }
-.proof-card--md .proof-num { font-size: clamp(30px, 3vw, 42px); }
 .proof-label {
-  max-width: 24ch;
-  font-size: 12px;
+  max-width: 30ch;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.45;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 .proof-arrow {
@@ -4891,10 +4674,7 @@ a.proof-card:active { transform: scale(0.98); }
   .proof-numbers { grid-template-columns: 1fr; gap: 28px; }
   .proof-head { padding-top: 0; }
   .proof-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .proof-cell--1, .proof-cell--2, .proof-cell--3, .proof-cell--4 { grid-column: auto; margin-top: 0; transform: none; }
-  .proof-cell--2 { order: -1; grid-column: 1 / -1; }
-  .proof-cell--4 { grid-column: 1 / -1; }
-  .proof-card, .proof-card--lg { min-height: 150px; padding: 28px 16px; }
+  .proof-card { min-height: 150px; padding: 20px 16px; }
   .quote-card { grid-template-columns: 1fr; margin-top: 64px; }
   .quote-body { padding: 32px 24px 28px; }
   .quote-stage { min-height: 0; }
@@ -4954,7 +4734,7 @@ a.proof-card:active { transform: scale(0.98); }
 /* ── Booking: brown container with one sweeping corner ───────────── */
 .book {
   margin-top: 24px;
-  padding: 128px max(32px, calc((100vw - 1136px) / 2)) 120px;
+  padding: 128px max(32px, calc((100vw - var(--wrap)) / 2)) 120px;
   border-top-left-radius: 200px;
   background:
     radial-gradient(70% 80% at 100% 0%, rgba(198,160,122,0.14), transparent 60%),
@@ -4964,7 +4744,7 @@ a.proof-card:active { transform: scale(0.98); }
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 72px;
-  max-width: 1136px;
+  max-width: var(--wrap);
   margin: 0 auto;
 }
 .book-title {
@@ -5012,7 +4792,6 @@ a.proof-card:active { transform: scale(0.98); }
 .book .form-field input,
 .book .form-field select,
 .book .form-field textarea { border-bottom-color: rgba(255,255,255,0.16); }
-.ss-page .footer { border-top: 0; }
 
 @media (max-width: 900px) {
   .book { padding: 88px 20px 72px; border-top-left-radius: 72px; }
@@ -5174,8 +4953,6 @@ a.proof-card:active { transform: scale(0.98); }
   text-align: left;
   cursor: pointer;
 }
-.ss-page .footer-email { color: var(--text-2); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
-.ss-page .footer-email:hover { color: var(--text-1); }
 
 /* ── Booking pop-up ──────────────────────────────────────────────── */
 .bd-overlay {
@@ -5247,28 +5024,18 @@ a.proof-card:active { transform: scale(0.98); }
 /* ── Readability pass ────────────────────────────────────────────────
    Form labels and footer headings were 9–10px condensed caps at 0.35–0.42em
    tracking and ~20–35% opacity: below AA contrast and hard to read. */
-.form-field label,
-.ss-page .footer-nav-heading,
-.ss-page .footer-tagline {
+.form-field label {
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.14em;
   color: var(--text-3);
 }
-.ss-page .footer-brand-bio { font-family: var(--font-body); color: var(--text-2); }
-.ss-page .footer-nav-link { font-family: var(--font-body); color: var(--text-2); }
-.ss-page .footer-nav-link:hover { color: var(--text-1); }
-.ss-page .footer-copy { color: var(--text-3); }
 .bd-panel { font-family: var(--font-body); }
 .bd-panel .form-submit { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; border: 0; background: var(--gold); color: #0a0a0a; cursor: pointer; }
 .bd-panel .form-submit:hover { background: var(--gold2); }
 
 /* Footer content sits on the same column edges as the rest of the page. */
-@media (min-width: 901px) {
-  .ss-page .footer { padding: 80px max(32px, calc((100vw - 1136px) / 2)) 0; }
-  .ss-page .footer-inner { max-width: 1136px; }
-}
 
 /* Stacked form rows on phones use the same 20px rhythm as the rest of the form. */
 @media (max-width: 900px) {
@@ -5602,28 +5369,7 @@ a.proof-card:active { transform: scale(0.98); }
 .proof-cell { will-change: transform, opacity; }
 
 /* ── Recent bookings: one block per gig ──────────────────────────── */
-.gig + .gig { margin-top: 88px; padding-top: 72px; border-top: 1px solid var(--line); }
-.gig-head { margin-bottom: 28px; }
 .gig-meta { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
-.gig-title {
-  margin: 12px 0 14px;
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-size: clamp(30px, 3.4vw, 46px);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
-  color: var(--text-1);
-}
-.gig-title span { font-style: italic; color: var(--gold2); }
-.gig-sub {
-  max-width: 64ch;
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 18px;
-  line-height: 1.7;
-  color: rgba(244,244,245,0.74);
-}
-.gig-gallery .cb-shot video,
-.gig-gallery .cb-shot img { object-position: 50% 45%; }
 
 /* ── Shorts: the whole poster is a link now ──────────────────────── */
 a.short-poster { text-decoration: none; }
@@ -5722,11 +5468,7 @@ a.short-poster { text-decoration: none; }
 
 /* NautaDutilh banner: re-cut from the original phone photo (IMG_8988) so
    the guests show head to toe; shown at its own 2:1 shape. */
-.ss-page .gig .cb-hero-shot { aspect-ratio: 2 / 1; }
-.ss-page .gig .cb-hero-shot img { object-position: 50% 50%; }
 @media (max-width: 900px) {
-  .ss-page .gig .cb-hero-shot { aspect-ratio: 4 / 3; }
-  .ss-page .gig .cb-hero-shot img { object-position: 64% 50%; }
 }
 
 
@@ -5938,155 +5680,6 @@ button.short-poster { font: inherit; }
   .member-link:hover .member-site { background: var(--gold); border-color: var(--gold); color: #0a0a0a; }
 }
 
-/* ── Book the Roster (label & bookings) ──────────────────────────────
-   Tabs on the left (one act at a time), the act's services on the right as
-   single clickable rows on hairlines. One primary action per panel. */
-.roster-wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-  gap: 20px;
-  align-items: stretch;
-}
-.roster-tabs { display: flex; flex-direction: column; gap: 10px; }
-.roster-tab {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  width: 100%;
-  padding: 22px 22px 20px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--card-bg);
-  color: var(--text-1);
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.3s var(--ease-soft), background-color 0.3s var(--ease-soft);
-}
-.roster-tab .rt-name { font-size: 26px; line-height: 1; }
-.roster-tab .rt-name .wm-dx, .roster-tab .rt-name .wm-js { font-size: 0.74em; }
-.roster-tab .rt-meta { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); }
-.roster-tab.is-active {
-  border-color: rgba(198,160,122,0.55);
-  background:
-    radial-gradient(100% 120% at 0% 0%, rgba(198,160,122,0.14), transparent 60%),
-    var(--card-bg);
-}
-.roster-tab.is-active .rt-meta { color: var(--gold); }
-.roster-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) {
-  .roster-tab:not(.is-active):hover { border-color: var(--line-strong); }
-}
-.roster-note { margin-top: auto; padding: 14px 4px 0; font-size: 13px; line-height: 1.55; color: var(--text-3); }
-
-.roster-panel {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--card-bg);
-}
-.rp-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  height: 100%;
-}
-.rp-photo { position: relative; min-height: 100%; }
-.rp-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.rp-photo::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 60%, rgba(14,10,7,0.55) 100%);
-}
-.rp-body { display: flex; flex-direction: column; padding: 34px 36px 30px; }
-.rp-head { padding-bottom: 20px; }
-.rp-name { font-size: 40px; line-height: 1; color: var(--text-1); }
-.rp-name .wm-dx, .rp-name .wm-js { font-size: 0.72em; }
-.rp-tagline { margin-top: 10px; font-size: 15px; color: var(--text-2); }
-
-.rp-list { list-style: none; border-top: 1px solid var(--line); }
-.rp-list li { border-bottom: 1px solid var(--line); }
-.rp-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  width: 100%;
-  padding: 16px 4px;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.rp-row-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.rp-row-title { font-size: 16px; font-weight: 600; color: var(--text-1); transition: color 0.2s var(--ease-out); }
-.rp-row-blurb { font-size: 13.5px; line-height: 1.5; color: var(--text-3); }
-.rp-row-side { display: flex; align-items: center; gap: 14px; flex: none; }
-.rp-row-price { font-size: 13px; font-weight: 500; color: var(--gold); white-space: nowrap; }
-.rp-row-arrow {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  color: var(--text-2);
-  transition: background-color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft), color 0.25s var(--ease-soft), transform 0.25s var(--ease-soft);
-}
-.rp-row:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 10px; }
-.rp-row:active .rp-row-arrow { transform: scale(0.94); }
-@media (hover: hover) and (pointer: fine) {
-  .rp-row:hover .rp-row-title { color: var(--gold2); }
-  .rp-row:hover .rp-row-arrow { border-color: var(--gold); background: var(--gold); color: #0a0a0a; transform: translateX(2px); }
-}
-
-.rp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: auto; padding-top: 26px; }
-.rp-cta {
-  min-height: 46px;
-  padding: 0 26px;
-  border: 0;
-  border-radius: var(--r-pill);
-  background: var(--gold);
-  color: #0a0a0a;
-  font: 600 14px/1 var(--font-body);
-  cursor: pointer;
-  transition: background-color 0.2s var(--ease-out);
-}
-.rp-cta:hover { background: var(--gold2); }
-.rp-cta:active { transform: scale(0.97); }
-.rp-site { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); text-decoration: none; transition: color 0.2s var(--ease-out); }
-.rp-site:hover { color: var(--gold2); }
-
-@media (max-width: 1100px) {
-  .roster-wrap { grid-template-columns: 1fr; }
-  .roster-tabs { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
-  .roster-tabs::-webkit-scrollbar { display: none; }
-  .roster-tab { flex: 1 0 200px; padding: 16px 18px; }
-  .roster-tab .rt-name { font-size: 22px; }
-  .roster-note { display: none; }
-}
-@media (max-width: 760px) {
-  .rp-inner { grid-template-columns: 1fr; }
-  .rp-photo { min-height: 0; aspect-ratio: 16 / 10; }
-  .rp-photo::after { background: linear-gradient(180deg, transparent 55%, rgba(14,10,7,0.6) 100%); }
-  .rp-body { padding: 24px 20px 22px; }
-  .rp-name { font-size: 32px; }
-  .rp-row { align-items: flex-start; gap: 12px; }
-  .rp-row-side { flex-direction: column; align-items: flex-end; gap: 8px; }
-  .roster-tab { flex-basis: 150px; }
-  .roster-tab .rt-name { font-size: 19px; }
-}
-@media (max-width: 760px) {
-  /* All three acts visible at once on phones, no sideways swipe. */
-  .roster-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; overflow: visible; }
-  .roster-tab { padding: 14px 12px 12px; border-radius: 14px; gap: 6px; }
-  .roster-tab .rt-name { font-size: 17px; line-height: 1.05; }
-  .roster-tab .rt-name .wm { white-space: normal; }
-  .roster-tab .rt-meta { font-size: 10px; letter-spacing: 0.1em; }
-}
-
 /* ── Event photo/video viewer ─────────────────────────────────────── */
 .lb-hit {
   position: absolute;
@@ -6272,80 +5865,6 @@ html { scrollbar-width: auto; scrollbar-color: #8A6240 #0f0b07; }
   .about-facts .facts-list dd { font-size: 15px; }
 }
 
-/* ── Finish pass: footer, booking copy, form type ──────────────────
-   Footer: four columns that fill the grid (brand, page, roster, follow)
-   and a single bottom bar. The old layout left the right half empty and
-   set the site credit on its own line in a fallback font. */
-.ss-page .footer-main {
-  grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
-  gap: 48px;
-  padding-bottom: 72px;
-}
-.ss-page .footer-brand-name { flex-wrap: nowrap; font-size: 3.4rem; }
-.ss-page .footer-brand-bio { max-width: 34ch; font-size: 15px; line-height: 1.65; }
-.ss-page .footer-nav-col { gap: 13px; }
-.ss-page .footer-nav-heading { margin-bottom: 8px; color: var(--gold); }
-.ss-page .footer-nav-link { font-size: 15px; line-height: 1.3; width: fit-content; transition: color 160ms ease; }
-.footer-out { display: inline-block; margin-left: 2px; font-size: 0.85em; color: var(--text-3); transition: transform 160ms ease, color 160ms ease; }
-@media (hover: hover) {
-  .footer-nav-link:hover .footer-out { color: var(--gold); transform: translate(1px, -1px); }
-}
-.ss-page .footer-nav-link:focus-visible,
-.ss-page .footer-designer-link:focus-visible,
-.ss-page .footer-book-cta:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
-
-.ss-page .footer-bottom {
-  padding: 26px 0 34px;
-  border-top: 1px solid var(--line);
-}
-.ss-page .footer-copy {
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--text-3);
-}
-.footer-sep { margin: 0 10px; }
-.ss-page .footer-designer-link {
-  display: inline;
-  font: inherit;
-  letter-spacing: 0;
-  color: var(--text-3);
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 4px;
-}
-.ss-page .footer-designer-link:hover { color: var(--text-1); }
-.ss-page .footer-book-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  color: var(--gold);
-  opacity: 1;
-  transition: color 160ms ease;
-}
-.ss-page .footer-book-cta span { transition: transform 160ms ease; }
-@media (hover: hover) {
-  .ss-page .footer-book-cta:hover { color: var(--gold2); }
-  .ss-page .footer-book-cta:hover span { transform: translateX(3px); }
-}
-@media (max-width: 1000px) {
-  .ss-page .footer-main { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
-  .ss-page .footer-brand-col { grid-column: 1 / -1; }
-}
-@media (max-width: 560px) {
-  .ss-page .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; padding-bottom: 48px; }
-  .ss-page .footer-brand-name { font-size: 2.9rem; }
-  .ss-page .footer-bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .footer-sep { display: none; }
-  .ss-page .footer-designer-link { display: block; margin-top: 6px; width: fit-content; }
-}
-
 /* Form fields were asking for a font the site never loads, so browsers fell
    back to Arial. They now use the site's own text face. */
 .booking-form .form-field input,
@@ -6367,18 +5886,6 @@ html { scrollbar-width: auto; scrollbar-color: #8A6240 #0f0b07; }
    Each event opens with the story on the left and a spec list on the right
    (client, venue, guests, set), then captioned photos and video. A closing
    band turns the proof into a next step. */
-.gig { margin-top: 56px; }
-.gig + .gig { margin-top: 96px; padding-top: 80px; }
-.gig-head {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 64px;
-  align-items: end;
-  margin-bottom: 40px;
-}
-.gig-title { margin: 16px 0 16px; font-size: clamp(32px, 3.8vw, 52px); line-height: 1.04; text-wrap: balance; }
-.gig-title span { display: block; }
-.gig-sub { max-width: 54ch; }
 
 .gig-specs { border-bottom: 1px solid var(--line); }
 .gig-specs > div {
@@ -6392,10 +5899,6 @@ html { scrollbar-width: auto; scrollbar-color: #8A6240 #0f0b07; }
 .gig-specs dd { font-size: 15px; line-height: 1.5; color: var(--text-1); }
 
 /* Tiles: one radius and border for banner and tiles, a caption on each. */
-.ss-page .gig .cb-hero-shot,
-.ss-page .gig .cb-shot { border-radius: 18px; border-color: var(--line); }
-.ss-page .gig .cb-hero-shot { margin-bottom: 16px; }
-.ss-page .gig .cb-shot:hover { transform: none; }
 .shot-cap {
   position: absolute;
   inset: auto 0 0;
@@ -6463,9 +5966,6 @@ html { scrollbar-width: auto; scrollbar-color: #8A6240 #0f0b07; }
 .gig-cta .ss-hero-btn { flex: none; border: 0; cursor: pointer; padding-inline: 30px; }
 
 @media (max-width: 900px) {
-  .gig { margin-top: 40px; }
-  .gig + .gig { margin-top: 64px; padding-top: 56px; }
-  .gig-head { grid-template-columns: 1fr; gap: 28px; margin-bottom: 28px; }
   .gig-cta { flex-direction: column; align-items: stretch; gap: 24px; margin-top: 56px; padding: 28px 22px; }
   .gig-cta .ss-hero-btn { width: 100%; justify-content: center; }
   .shot-cap { padding: 44px 16px 14px; }
@@ -6494,7 +5994,7 @@ html { scrollbar-width: auto; scrollbar-color: #8A6240 #0f0b07; }
 .skip-link:focus { top: 12px; }
 .page-top {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  padding: 18px max(20px, calc((100vw - 1136px) / 2));
+  padding: 18px max(20px, calc((100vw - var(--wrap)) / 2));
   border-bottom: 1px solid var(--line);
 }
 .page-top-links { display: flex; align-items: center; gap: 24px; font-size: 14px; }
@@ -6502,22 +6002,8 @@ html { scrollbar-width: auto; scrollbar-color: #8A6240 #0f0b07; }
 .page-top-links a:hover { color: var(--text-1); }
 .page-top-links .page-top-book { padding: 9px 18px; border-radius: 999px; background: var(--gold); color: #0a0a0a; font-weight: 600; }
 .page-top-links .page-top-book:hover { background: var(--gold2); color: #0a0a0a; }
-.page-main { flex: 1; padding: 72px max(20px, calc((100vw - 1136px) / 2)) 96px; }
-.page-foot {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px;
-  padding: 24px max(20px, calc((100vw - 1136px) / 2)) 32px;
-  border-top: 1px solid var(--line);
-  font-size: 13px; color: var(--text-3);
-}
-.page-foot nav, .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
-.page-foot a, .page-foot button, .footer-legal a, .footer-legal button {
-  padding: 0; border: 0; background: none; cursor: pointer;
-  font: inherit; font-size: 13px; color: var(--text-3);
-  text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px;
-  transition: color 160ms ease;
-}
-.page-foot a:hover, .page-foot button:hover, .footer-legal a:hover, .footer-legal button:hover { color: var(--text-1); }
-.page-shell a:focus-visible, .page-shell button:focus-visible, .footer-legal a:focus-visible, .footer-legal button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
+.page-main { flex: 1; padding: 72px max(20px, calc((100vw - var(--wrap)) / 2)) 96px; }
+.page-shell a:focus-visible, .page-shell button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
 .route-loading { min-height: 100vh; background: var(--black); }
 
 /* Legal pages: a readable column with a contents list beside it. */
@@ -6561,10 +6047,6 @@ html { scrollbar-width: auto; scrollbar-color: #8A6240 #0f0b07; }
   .notfound-actions .ss-hero-btn { width: 100%; justify-content: center; }
 }
 
-/* Footer: legal links sit between the copyright and the booking link. */
-.ss-page .footer-bottom { gap: 14px 28px; }
-.ss-page .footer-bottom .footer-copy { margin-right: auto; }
-
 /* ── Cookie notice: a corner card, never a wall ──────────────────── */
 .cookie {
   position: fixed;
@@ -6601,7 +6083,7 @@ html { scrollbar-width: auto; scrollbar-color: #8A6240 #0f0b07; }
 }
 
 /* ── Service landing pages (/dj-violin-duo-nyc, /corporate-event-entertainment-nyc) ── */
-.sp { max-width: 1136px; margin: 0 auto; }
+.sp { max-width: var(--wrap); margin: 0 auto; }
 .sp-crumbs { display: flex; gap: 10px; margin-bottom: 32px; font-size: 13px; color: var(--text-3); }
 .sp-crumbs a { color: var(--text-2); text-decoration: none; }
 .sp-crumbs a:hover { color: var(--text-1); }
@@ -6717,13 +6199,6 @@ html { scrollbar-width: auto; scrollbar-color: #8A6240 #0f0b07; }
 
 .gig-cta-link { color: var(--gold2); text-decoration: underline; text-decoration-color: rgba(198,160,122,0.45); text-underline-offset: 4px; white-space: nowrap; }
 
-/* Site credit: its own row under everything else in both footers. */
-.footer-credit { width: 100%; margin: 0; padding: 14px 0 22px; border-top: 1px solid var(--line); text-align: center; font-size: 12.5px; color: var(--text-3); }
-.footer-credit a { color: var(--text-3); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; transition: color 160ms ease; }
-.footer-credit a:hover { color: var(--text-1); }
-.footer-credit a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
-.page-foot .footer-credit { order: 99; padding-bottom: 0; }
-
 /* Event write-ups (/events/…) */
 .cs-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .cs-shot { margin: 0; }
@@ -6734,7 +6209,6 @@ html { scrollbar-width: auto; scrollbar-color: #8A6240 #0f0b07; }
 .sp-event-link { color: inherit; text-decoration: none; }
 .sp-event-link:hover span { text-decoration: underline; text-underline-offset: 4px; }
 .sp-event-more { display: inline-block; margin: 4px 0 18px; font-size: 14px; }
-.gig-more { display: inline-block; margin-top: 14px; font-size: 14px; }
 .nr-more { display: inline-block; margin-top: 18px; font-size: 14px; color: var(--gold2); text-decoration: underline; text-decoration-color: rgba(198,160,122,0.45); text-underline-offset: 4px; }
 .gu .nr { margin-bottom: 0; }
 .nr-count-note { margin: -12px 0 24px; font-size: 13px; color: var(--text-3); }

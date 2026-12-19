@@ -130,7 +130,7 @@
 
 /* ── Live violin at The Met ── */
 /* The site-wide section padding doesn't apply inside these pages. */
-.met section:not(.gig-cta, .met-sources), .ml section { padding: 0 !important; }
+.met section:not(.gig-cta), .ml section { padding: 0 !important; }
 .met-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 56px; align-items: end; margin-bottom: 36px; }
 .met-head h1 { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(52px, 7.2vw, 96px); font-weight: 400; line-height: 0.96; letter-spacing: -0.025em; text-wrap: balance; color: var(--text-1); }
 .met-head p { max-width: 46ch; padding-bottom: 8px; font-size: 18px; line-height: 1.6; color: rgba(244,244,245,0.8); }
@@ -171,7 +171,7 @@
 .met-reel .cb-shot img, .met-reel .cb-shot video { object-position: 50% 32%; }
 
 .met-guide { margin: 104px calc(50% - 50vw) 0; background: #F3ECE3; color: #22170F; }
-.met-guide-in { max-width: 1176px; margin: 0 auto; padding: 96px 20px; }
+.met-guide-in { max-width: calc(var(--wrap) + 40px); margin: 0 auto; padding: 96px 20px; }
 .met-guide header p { max-width: 56ch; margin-top: 14px; font-size: 18px; line-height: 1.6; color: #4A3727; }
 .met-plate { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: center; margin-top: 56px; }
 .met-plate + .met-plate { margin-top: 96px; }
@@ -191,20 +191,39 @@
 .met-legend h3 { font-family: 'Instrument Serif', Georgia, serif; font-size: 27px; font-weight: 400; line-height: 1.12; color: #22170F; }
 .met-meta { margin-top: 3px; font-size: 14.5px; color: #6B5442; }
 .met-legend p:not(.met-meta) { margin-top: 10px; max-width: 48ch; font-size: 16px; line-height: 1.6; color: #4A3727; }
-.met-facts { margin-top: 12px; font-size: 14px; line-height: 1.5; }
-.met-facts div { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 3px 0; }
-.met-facts dt { color: #6B5442; }
 .met-links a { color: #6a4526; text-decoration-color: rgba(106,69,38,0.4); }
 .met-links a:hover { text-decoration-color: currentColor; }
 .met-cite { margin-left: 2px; font-size: 11px; line-height: 0; }
 .met-cite a { padding: 6px 3px; color: #6a4526; text-underline-offset: 2px; }
-.met-sources { margin-top: 72px; padding-top: 32px !important; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.6; color: var(--text-2); }
-.met-sources h2 { font-family: inherit; font-size: 16px; font-weight: 600; letter-spacing: 0; }
-.met-sources ol { list-style: decimal; margin: 12px 0 18px; padding-left: 1.4em; columns: 2; column-gap: 48px; }
-.met-sources li { break-inside: avoid; padding: 2px 0; scroll-margin-top: 40vh; }
-.met-sources li:target { color: var(--text-1); background: rgba(226,200,170,0.12); }
-.met-sources a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
-.met-sources a:hover { color: var(--text-1); }
+
+/* The details panel runs straight into the cream footer. */
+.page-main:has(.met-record) { padding-bottom: 0; }
+.met-record { margin: 104px calc(50% - 50vw) 0; background: #F3ECE3; color: #22170F; }
+.met-record-in { max-width: calc(var(--wrap) + 40px); margin: 0 auto; position: relative; padding: 80px 20px 72px; }
+.met-record-in::after { content: ""; position: absolute; inset: auto 20px 0; height: 1px; background: rgba(34,23,15,0.16); }
+.met-record h2 { font-family: var(--font-body); font-size: 32px; font-weight: 600; letter-spacing: -0.02em; }
+.met-record-grid { display: grid; grid-template-columns: 286px minmax(0, 1fr); margin-top: 24px; }
+.met-tabs { display: flex; flex-direction: column; border-right: 1px solid rgba(34,23,15,0.16); }
+.met-tabs button { position: relative; min-height: 48px; padding: 10px 16px; border: 0; background: none; color: #6B5442; font: inherit; font-size: 18px; font-weight: 500; text-align: left; cursor: pointer; transition: color 160ms ease, background-color 160ms ease; }
+.met-tabs button:hover { color: #22170F; }
+.met-tabs button[aria-selected=true] { background: #E8DCCD; color: #22170F; }
+.met-tabs button[aria-selected=true]::after { content: ''; position: absolute; inset: 0 -1px 0 auto; width: 5px; background: #8A6240; }
+.met-tabs button:focus-visible { outline: 2px solid #8A6240; outline-offset: -2px; }
+/* Every panel shares one cell, so switching never moves the page. */
+.met-panels { display: grid; padding: 4px 0 4px 26px; }
+.met-panels > div { grid-area: 1 / 1; visibility: hidden; }
+.met-panels > div[data-on] { visibility: visible; }
+.met-panels dl div, .met-panels li { font-size: 16px; line-height: 1.6; }
+.met-panels dl div + div, .met-panels li + li { margin-top: 8px; }
+.met-panels dt { display: inline; font-weight: 600; }
+.met-panels dd { display: inline; color: #5C4837; }
+.met-panels dl, .met-panels ol { max-width: 76ch; }
+.met-panels ol { padding-left: 1.5em; list-style: decimal; }
+.met-panels li::marker { font-weight: 600; }
+.met-panels li:target { background: #E8DCCD; box-shadow: 0 0 0 6px #E8DCCD; }
+.met-panels a { color: #22170F; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.met-panels a:hover { color: #7A5434; }
+.met-panels a:focus-visible { outline: 2px solid #8A6240; outline-offset: 3px; }
 
 @media (max-width: 1080px) { .met-cols { grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; } }
 @media (max-width: 900px) {
@@ -226,7 +245,19 @@
   .met-plate, .met-plate--flip { grid-template-columns: 1fr; gap: 20px; }
   .met-plate--flip figure { order: 0; }
   .met-plate + .met-plate { margin-top: 64px; }
-  .met-sources ol { columns: 1; }
+}
+
+@media (max-width: 760px) {
+  .met-record { margin-top: 72px; }
+  .met-record-in { padding-block: 56px 48px; }
+  .met-record h2 { font-size: 28px; }
+  .met-record-grid { grid-template-columns: minmax(0, 1fr); }
+  .met-tabs { border: 0; }
+  .met-tabs button { border-bottom: 1px solid rgba(34,23,15,0.16); font-size: 17px; }
+  .met-tabs button[aria-selected=true]::after { inset: 0 0 0 auto; }
+  .met-panels { padding: 24px 0 0; }
+  .met-panels > div { display: none; }
+  .met-panels > div[data-on] { display: block; }
 }
 
 /* ── /media-license ── */

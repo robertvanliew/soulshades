@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
-import { BookingDialogProvider, useBookingDialog } from '../components/BookingDialog';
+import { useBookingDialog } from '../components/BookingDialog';
 import { responsive } from '../lib/img';
 
 /* Landing pages for the two searches Soul Shades should own and that neither
@@ -552,9 +552,7 @@ function Body({ d }: { d: PageData }) {
 
 const make = (d: PageData) => function ServicePage() {
   return (
-    <BookingDialogProvider>
-      <PageShell><Body d={d} /></PageShell>
-    </BookingDialogProvider>
+    <PageShell><Body d={d} /></PageShell>
   );
 };
 

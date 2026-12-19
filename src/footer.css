@@ -1,0 +1,61 @@
+/* ── Site footer (every page) ──
+   Cream, plain and gridded, after the museum footers it is modelled on. */
+.sf { background: #F3ECE3; color: #22170F; font-family: var(--font-body); font-size: 14.5px; line-height: 1.5; }
+.sf-in { max-width: calc(var(--wrap) + 40px); margin: 0 auto; padding: 64px 20px 28px; }
+.sf-top { display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(0, 640px); grid-template-rows: auto 1fr; column-gap: 36px; row-gap: 32px; }
+.sf a, .sf button { color: inherit; text-decoration: none; }
+.sf a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.sf a:focus-visible, .sf button:focus-visible, .sf input:focus-visible { outline: 2px solid #8A6240; outline-offset: 3px; border-radius: 3px; }
+.sf-mark { grid-row: 1 / 3; align-self: start; display: grid; width: fit-content; font-family: var(--font-display, 'Bebas Neue', sans-serif); font-size: 35px; line-height: 0.86; text-transform: uppercase; color: #8A6240 !important; }
+.sf-mark:hover { text-decoration: none !important; }
+/* Both lines set to one width, like a stamp. */
+.sf-mark span:first-child { font-size: 1.55em; line-height: 0.84; }
+.sf-reach { display: grid; gap: 26px; align-content: start; color: #5C4837; }
+.sf-h { margin-bottom: 3px; font-weight: 600; color: #22170F; }
+.sf-side { grid-column: 3; grid-row: 1 / 3; }
+.sf-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; color: #5C4837; }
+.sf-cols ul { list-style: none; margin-top: 6px; }
+.sf-cols li a { display: block; width: fit-content; padding: 4.5px 0; }
+.sf-cols a:hover, .sf-reach a:hover { color: #22170F; }
+.sf-mail { margin-top: 32px; padding: 18px 18px 20px; border: 1px solid #8A6240; border-radius: 4px; background: #FBF8F4; color: #5C4837; }
+.sf-mail-title { font-size: 17px; font-weight: 600; color: #7A5434; }
+.sf-mail p a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(92,72,55,0.5); }
+.sf-mail form { display: flex; gap: 6px; margin-top: 12px; }
+.sf-mail form > input { flex: 1; min-width: 0; height: 46px; padding: 0 12px; border: 1px solid #A8937F; border-radius: 4px; background: #fff; color: #22170F; font: inherit; font-size: 16px; }
+.sf-mail input::placeholder { color: #75624F; opacity: 1; }
+.sf-mail form button { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border: 0; border-radius: 4px; background: #7A5434; color: #fff; cursor: pointer; transition: background-color 160ms ease, transform 140ms var(--ease-out, ease-out); }
+.sf-mail form button:hover { background: #5E3F25; }
+.sf-mail form button:active { transform: scale(0.97); }
+.sf-mail form button:disabled { opacity: 0.6; cursor: progress; }
+.sf-mail-error { margin-top: 10px; color: #9B2C1A; }
+.sf-social { grid-column: 2; align-self: end; list-style: none; display: flex; flex-wrap: wrap; margin-left: -8px; }
+.sf-social a { display: grid; place-items: center; width: 37px; height: 44px; color: #22170F; transition: color 160ms ease; }
+.sf-social a:hover { color: #8A6240; }
+.sf-social svg { width: 21px; height: 21px; }
+.sf-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(34,23,15,0.16); font-size: 13px; color: #6B5442; }
+.sf-legal nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.sf-legal button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.sf-legal button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sf-credit { margin-left: auto; }
+
+@media (max-width: 1080px) {
+  .sf-top { grid-template-columns: 92px minmax(0, 1fr); }
+  .sf-mark { grid-row: 1 / 3; }
+  .sf-reach { grid-template-columns: minmax(0, 1fr) auto auto; gap: 32px; }
+  .sf-social { grid-row: 2; }
+  .sf-side { grid-column: 1 / -1; grid-row: 3; padding-top: 32px; border-top: 1px solid rgba(34,23,15,0.16); }
+}
+@media (max-width: 680px) {
+  .sf-in { padding-top: 48px; }
+  .sf-top { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .sf-mark, .sf-reach, .sf-social, .sf-side { grid-column: 1; grid-row: auto; }
+  .sf-reach { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .sf-side { display: flex; flex-direction: column; }
+  .sf-mail { order: -1; margin: 0 0 32px; }
+  .sf-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+  .sf-cols li a { padding: 9px 0; }
+  .sf-cols ul { margin-top: 2px; }
+  .sf-legal { flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 36px; }
+  .sf-legal a, .sf-legal button { padding: 6px 0; }
+  .sf-credit { margin-left: 0; }
+}

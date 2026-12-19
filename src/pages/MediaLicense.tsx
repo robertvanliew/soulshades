@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { MailLink } from '../components/BookingDialog';
 import PageShell from '../components/PageShell';
 import { small } from '../lib/img';
 import { LICENSE_URL, SITE } from '../lib/rights';
@@ -28,7 +29,6 @@ export default function MediaLicensePage() {
     pick ? `I'd like to use: ${pick.m.cap} (${SITE}${pick.m.src})` : 'I\'d like to use (page link): ',
     'Where it will appear: ', 'Dates: ', 'My name and organization: ',
   ].join('\n');
-  const mail = `mailto:bookings@soulshadesmusic.com?subject=${encodeURIComponent('Photo or video license request')}&body=${encodeURIComponent(body)}`;
 
   return (
     <PageShell>
@@ -80,9 +80,9 @@ export default function MediaLicensePage() {
               <p><strong>{pick.m.cap}</strong><br />{eventOf(pick.m).place}, {eventOf(pick.m).date}<br />{creditOf(pick.m)}</p>
             </div>
           )}
-          <p>Email us which picture you want, where it will appear and for how long. We reply within 24–48 hours.</p>
-          <a className="ss-hero-btn" href={mail}>Email the request</a>
-          <p>Or write to <a href="mailto:bookings@soulshadesmusic.com">bookings@soulshadesmusic.com</a>.</p>
+          <p>Tell us which picture you want, where it will appear and for how long. We reply within 24–48 hours.</p>
+          <MailLink className="ss-hero-btn" topic="license" message={body}>Start the request</MailLink>
+          <p>Or write to <MailLink topic="license" message={body} />.</p>
         </section>
       </article>
     </PageShell>
