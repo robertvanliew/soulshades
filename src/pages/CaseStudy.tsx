@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
 import { useBookingDialog } from '../components/BookingDialog';
+import MediaNotes from '../components/MediaNotes';
 import { MediaGroup, MediaTile } from '../components/MediaViewer';
 import { ENTRIES, EVENTS, mediaSchema, type EventId, type MediaSlug } from '../data/media';
 import { responsive, webp } from '../lib/img';
@@ -55,7 +56,7 @@ const CONTENTSQUARE: Study = {
       7 pm for more than 1,000 guests, as the sun went down over the Hudson behind the booth.
     </>
   ),
-  hero: { src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', alt: 'DJ DX at the decks at Contentsquare’s CX Circle NYC 2026, The Glasshouse, with the Hudson River at sunset behind him', position: '50% 40%' },
+  hero: { src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', alt: 'DJ DX in headphones mixing on a turntable at The Glasshouse, New York, with the Hudson at dusk behind him, Contentsquare CX Circle NYC 2026', position: '50% 40%' },
   facts: [['Client', 'Contentsquare'], ['Date', 'October 13, 2026'], ['Guests', '1,000+'], ['Set', 'Evening reception, 5 to 7 pm']],
   sections: [
     {
@@ -123,7 +124,7 @@ const NAUTADUTILH: Study = {
       Julie Schatz layered live violin and keys on top, from cocktail hour through the after-party.
     </>
   ),
-  hero: { src: '/nautadutilh-julie-violin-cathedral-nyc.jpg', alt: 'Julie Schatz playing violin on the 620 Loft & Garden rooftop with St. Patrick’s Cathedral behind', position: '74% 35%' },
+  hero: { src: '/nautadutilh-julie-violin-cathedral-nyc.jpg', alt: 'Julie Schatz playing violin beside the DJ booth on the 620 Loft & Garden rooftop, Rockefeller Center, New York', position: '74% 35%' },
   facts: [['Client', 'NautaDutilh New York P.C.'], ['Date', 'June 2, 2026'], ['Guests', '175'], ['Set', 'DJ set with live violin and keys']],
   sections: [
     {
@@ -214,7 +215,7 @@ function Body({ d }: { d: Study }) {
         headline: d.title.split(' | ')[0],
         description: d.description,
         datePublished: d.published,
-        dateModified: '2026-12-18',
+        dateModified: '2026-12-19',
         image: `${SITE}${d.event.image}`,
         mainEntityOfPage: { '@id': `${url}#webpage` },
         author: { '@id': `${SITE}/#soulshades`, '@type': 'MusicGroup', name: 'Soul Shades', url: `${SITE}/` },
@@ -303,6 +304,7 @@ function Body({ d }: { d: Study }) {
             ))}
           </div>
         </MediaGroup>
+        <MediaNotes slugs={d.gallery} />
       </section>
 
       {d.quotes.length > 0 && (

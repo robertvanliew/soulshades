@@ -1,0 +1,20 @@
+import { creditOf, eventOf, media, type MediaSlug } from '../data/media';
+
+/* What each photo and clip shows, as text on the page. The viewer's info panel
+   only exists once someone opens it, so search engines never see it; this is
+   where they, and anyone who can't see the pictures, read the same facts. */
+export default function MediaNotes({ slugs }: { slugs: readonly MediaSlug[] }) {
+  const ev = eventOf(media(slugs[0]));
+  return (
+    <div className="mn">
+      <h3>What’s in each photo and video</h3>
+      <ul>
+        {slugs.map(s => {
+          const m = media(s);
+          return <li key={s}><strong>{m.cap}</strong><span>{m.alt}.{m.seconds ? ` Video, ${m.seconds} seconds.` : ''}</span></li>;
+        })}
+      </ul>
+      <p>Taken at {ev.place}, {ev.area}, on {ev.date}. Credit: {creditOf(media(slugs[0]))}. <a href="/media-license">How to use or license these</a>.</p>
+    </div>
+  );
+}

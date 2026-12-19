@@ -196,7 +196,9 @@ export type Media = {
   uploaded?: string;
   w: number;
   h: number;
-  /** What the picture shows, for people who can't see it. */
+  /** What the picture shows, for people who can't see it, and the text search
+      engines read. Who, doing what, where; only what is visible or confirmed.
+      One sentence, no keyword lists (Google treats those as spam). */
   alt: string;
   cap: string;
   event: EventId;
@@ -209,115 +211,115 @@ export type Media = {
 export const MEDIA = {
   'the-met-engelhard-court-reception': {
     kind: 'img', src: WIDE, w: 1536, h: 864, event: 'met',
-    alt: 'Guests at a holiday party in the Charles Engelhard Court at The Met, between the gilded Diana and the Branch Bank facade',
+    alt: 'Guests in evening wear under the gilded statue of Diana and the lit bank facade at Baron Capital’s holiday party, Charles Engelhard Court, The Met',
     cap: 'The holiday party under Diana',
     points: [{ x: 26, y: 27, entry: 'diana' }, { x: 47, y: 22, entry: 'bank' }],
   },
   'live-violin-in-the-court': {
     kind: 'video', src: '/videos/met-museum-live-violin-julie-schatz.mp4', preview: '/videos/met-museum-live-violin-julie-schatz-preview.mp4', poster: '/met-museum-live-violin-julie-schatz-poster.jpg', w: 720, h: 1280, seconds: 22, uploaded: '2026-12-18', event: 'met', people: ['julie'],
-    alt: 'Julie Schatz playing live violin beside the reflecting pool as guests talk behind her in the Engelhard Court at The Met',
+    alt: 'Violinist Julie Schatz playing live beside the reflecting pool at The Met’s Engelhard Court, with sculpture and seated holiday party guests behind her',
     cap: 'Julie Schatz, live violin',
   },
   'violin-by-the-reflecting-pool': {
     kind: 'video', src: '/videos/met-museum-violin-by-the-reflecting-pool.mp4', preview: '/videos/met-museum-violin-by-the-reflecting-pool-preview.mp4', poster: '/met-museum-violin-by-the-reflecting-pool-poster.jpg', w: 720, h: 1280, seconds: 16, uploaded: '2026-12-18', event: 'met', people: ['julie'],
-    alt: 'Julie Schatz playing violin by the reflecting pool with the gilded Diana and the bank facade behind her at The Met',
+    alt: 'Julie Schatz playing violin at the edge of The Met’s Engelhard Court reflecting pool, with bronze fountains, the gilded Diana and the bank facade behind her',
     cap: 'By the pool, with Diana behind',
     points: [{ x: 24, y: 14, entry: 'diana' }, { x: 62, y: 10, entry: 'bank' }],
   },
   'from-the-violin-to-the-party': {
     kind: 'video', src: '/videos/met-museum-violin-holiday-reception.mp4', preview: '/videos/met-museum-violin-holiday-reception-preview.mp4', poster: '/met-museum-violin-holiday-reception-poster.jpg', w: 720, h: 1280, seconds: 27, uploaded: '2026-12-18', event: 'met', people: ['julie'],
-    alt: 'The holiday party in the Engelhard Court at The Met, from Julie Schatz on violin across the room to the guests under Diana',
+    alt: 'Slow pan across The Met’s Engelhard Court, from Julie Schatz on violin by the pool to holiday party guests gathered under the gilded Diana',
     cap: 'From the violin to the party',
   },
   'the-booth-under-the-loggia': {
     kind: 'video', src: '/videos/met-museum-dj-booth-tiffany-loggia.mp4', preview: '/videos/met-museum-dj-booth-tiffany-loggia-preview.mp4', poster: '/met-museum-dj-booth-tiffany-loggia-poster.jpg', w: 1080, h: 1920, seconds: 28, uploaded: '2026-12-18', event: 'met', people: ['djdx'],
-    alt: 'Walking around the reflecting pool to DJ DX at the booth under the Tiffany loggia in the Engelhard Court at The Met',
+    alt: 'Walk around the reflecting pool to DJ DX mixing at a white booth under the Tiffany loggia, with stained glass windows behind him, at The Met',
     cap: 'Around the pool to the booth',
   },
   'violin-facing-the-court': {
     kind: 'img', src: '/met-museum-live-violin-engelhard-court.jpg', w: 1536, h: 2048, event: 'met', people: ['julie'],
-    alt: 'Julie Schatz seen from behind, playing violin toward the Engelhard Court at The Met, with the pool, sculpture and bank facade ahead of her',
+    alt: 'Julie Schatz from behind, playing violin beside the reflecting pool and facing the sculpture and bank facade of The Met’s Engelhard Court',
     cap: 'What Julie saw from the pool edge',
     points: [{ x: 68, y: 52, person: 'julie' }, { x: 13, y: 26, entry: 'bank' }],
   },
   'booth-and-tiffany-windows': {
     kind: 'img', src: LOGGIA, w: 2400, h: 3200, event: 'met', people: ['djdx'],
-    alt: 'DJ DX at a white booth behind the four flower-topped columns of the Tiffany loggia, stained glass windows glowing behind and the reflecting pool in front',
+    alt: 'DJ DX at a white booth between the flower-topped columns of the Tiffany loggia at The Met, with stained glass behind and a winged bronze fountain in the pool',
     cap: 'The booth under the loggia',
     points: [{ x: 34, y: 18, entry: 'loggia' }, { x: 78, y: 41, entry: 'window' }, { x: 45, y: 47, person: 'djdx' }],
   },
   'view-from-the-decks': {
     kind: 'img', src: '/met-museum-engelhard-court-diana-holiday-party.jpg', w: 1536, h: 2048, event: 'met',
-    alt: 'The Engelhard Court seen over DJ DX’s laptop: reflecting pool, guests and the gilded Diana in front of the bank facade',
+    alt: 'View over DJ DX’s laptop across the reflecting pool to holiday party guests and the gilded Diana in The Met’s Engelhard Court',
     cap: 'The view from the decks',
     points: [{ x: 26, y: 22, entry: 'diana' }, { x: 38, y: 13, entry: 'bank' }],
   },
   'dj-dx-at-the-met': {
     kind: 'img', src: '/met-museum-dj-dx-engelhard-court.jpg', w: 2400, h: 3200, event: 'met', people: ['djdx'],
-    alt: 'DJ DX at the decks in the Charles Engelhard Court at The Metropolitan Museum of Art',
+    alt: 'DJ DX in a white shirt mixing at a white DJ booth beside a flower-topped Tiffany column and stained glass windows at The Met',
     cap: 'DJ DX at the booth',
   },
   'the-met-christmas-tree': {
     kind: 'img', src: '/met-museum-christmas-tree-2026.jpg', w: 1536, h: 2048, event: 'met',
-    alt: 'The Christmas tree and Nativity figures on view at The Met in December 2026',
+    alt: 'The Met’s 2026 Christmas tree hung with angels above a Nativity scene, in front of a tall iron choir screen',
     cap: 'The museum’s tree, on the way in',
   },
   'the-met-at-night': {
     kind: 'img', src: '/met-museum-fifth-avenue-at-night.jpg', w: 2400, h: 3200, event: 'met',
-    alt: 'The Fifth Avenue front of The Metropolitan Museum of Art lit up at night',
+    alt: 'The columned Fifth Avenue entrance of The Metropolitan Museum of Art lit gold at night, above its front steps',
     cap: 'The museum from Fifth Avenue',
   },
 
   'hutong-violin-over-the-set': {
-    kind: 'video', src: '/videos/hutong-nyc-violin-over-the-dj-set.mp4', preview: '/videos/hutong-nyc-violin-over-the-dj-set-preview.mp4', poster: '/hutong-nyc-violin-over-the-dj-set-poster.jpg', w: 720, h: 1280, seconds: 29, event: 'hutong', people: ['julie', 'djdx'],
-    alt: 'Julie Schatz on live violin over the DJ set beside the booth at Hutong NYC',
+    kind: 'video', src: '/videos/hutong-nyc-violin-over-the-dj-set.mp4', preview: '/videos/hutong-nyc-violin-over-the-dj-set-preview.mp4', poster: '/hutong-nyc-violin-over-the-dj-set-poster.jpg', w: 720, h: 1280, seconds: 29, uploaded: '2026-11-29', event: 'hutong', people: ['julie', 'djdx'],
+    alt: 'Julie Schatz playing live violin beside DJ DX’s violet-lit booth and keyboard during a private event at Hutong NYC',
     cap: 'Julie Schatz over the set',
   },
   'hutong-booth': {
     kind: 'img', src: '/hutong-nyc-dj-booth-private-event.jpg', w: 1200, h: 1600, event: 'hutong',
-    alt: 'The Soul Shades DJ booth at Hutong NYC, lit up by the tall windows, with speakers and keyboard',
+    alt: 'DJ DX behind a glowing violet DJ booth with speakers and a keyboard, beside tall windows at Hutong in Bloomberg Tower, New York',
     cap: 'The booth by the windows',
   },
   'hutong-dance-floor': {
-    kind: 'video', src: '/videos/hutong-nyc-dance-floor-opens.mp4', preview: '/videos/hutong-nyc-dance-floor-opens-preview.mp4', poster: '/hutong-nyc-dance-floor-opens-poster.jpg', w: 720, h: 1280, seconds: 23, event: 'hutong',
-    alt: 'The dance floor filling up at a private event at Hutong NYC',
+    kind: 'video', src: '/videos/hutong-nyc-dance-floor-opens.mp4', preview: '/videos/hutong-nyc-dance-floor-opens-preview.mp4', poster: '/hutong-nyc-dance-floor-opens-poster.jpg', w: 720, h: 1280, seconds: 23, uploaded: '2026-11-29', event: 'hutong',
+    alt: 'Guests dancing in front of the bar at a private event at Hutong NYC, filmed from behind DJ DX’s laptop',
     cap: 'The dance floor opens',
   },
 
   'cx-circle-reception': {
     kind: 'video', src: '/videos/glasshouse-contentsquare-nyc.mp4', preview: '/videos/glasshouse-contentsquare-nyc-preview.mp4', poster: '/glasshouse-contentsquare-poster.jpg', w: 720, h: 1280, seconds: 36, event: 'contentsquare', people: ['djdx'], uploaded: '2026-11-13',
-    alt: 'DJ DX at the decks during Contentsquare CX Circle NYC 2026 at The Glasshouse, Hudson River at sunset behind',
+    alt: 'The evening reception at Contentsquare CX Circle NYC: a full room of guests at The Glasshouse, then DJ DX at the decks by the windows at dusk',
     cap: 'On the floor during the reception',
   },
   'the-glasshouse-nyc': {
     kind: 'img', src: '/glasshouse-event-space-hudson-nyc.jpg', w: 1200, h: 1600, event: 'contentsquare',
-    alt: 'The Glasshouse event space at 660 12th Avenue, Hell’s Kitchen, with floor-to-ceiling windows onto the Hudson',
+    alt: 'The Glasshouse event space in Hell’s Kitchen, New York: white columns, a red sofa and sunlight across the floor at Contentsquare CX Circle NYC',
     cap: 'The Glasshouse, 660 12th Avenue',
   },
   'glasshouse-booth': {
     kind: 'img', src: '/glasshouse-dj-booth-setup-nyc.jpg', w: 1200, h: 1600, event: 'contentsquare',
-    alt: 'The Soul Shades DJ booth set up at The Glasshouse for Contentsquare CX Circle NYC 2026',
+    alt: 'DJ turntable, mixer and laptop on the Soul Shades booth at The Glasshouse, facing the sunlit room and Hudson River windows before the reception',
     cap: 'The Soul Shades booth before doors',
   },
 
   'nautadutilh-group-photo': {
     kind: 'img', src: '/nautadutilh-group-photo-cathedral-nyc.jpg', w: 1920, h: 960, event: 'nautadutilh',
-    alt: 'NautaDutilh guests posing for a group photo on the 620 Loft & Garden rooftop in front of St. Patrick’s Cathedral',
+    alt: 'NautaDutilh guests posing for a group photo in the 620 Loft & Garden rooftop garden at Rockefeller Center, St. Patrick’s Cathedral behind them',
     cap: 'The firm’s group photo, St. Patrick’s Cathedral behind',
   },
   'rooftop-violin': {
     kind: 'img', src: '/nautadutilh-violin-skyline-nyc.jpg', w: 1600, h: 2133, event: 'nautadutilh', people: ['julie'],
-    alt: 'Julie Schatz on violin with the Manhattan skyline and St. Patrick’s Cathedral, 620 Loft & Garden rooftop',
+    alt: 'Julie Schatz smiling as she plays violin beside the keyboard and DJ booth on the 620 Loft & Garden rooftop, with St. Patrick’s Cathedral spires behind',
     cap: 'Julie Schatz, live violin',
   },
   'rooftop-dj-dx': {
     kind: 'img', src: '/nautadutilh-dj-dx-620-loft-garden-nyc.jpg', w: 1600, h: 2133, event: 'nautadutilh', people: ['djdx'],
-    alt: 'DJ DX at the NautaDutilh reception, 620 Loft & Garden rooftop, with St. Patrick’s Cathedral in the background',
+    alt: 'DJ DX in sunglasses and headphones beside his booth and keyboard on the 620 Loft & Garden rooftop, St. Patrick’s Cathedral behind',
     cap: 'DJ DX at the booth',
   },
   'rooftop-after-dark': {
     kind: 'video', src: '/videos/nautadutilh-rooftop-night-nyc.mp4', poster: '/nautadutilh-rooftop-night-poster.jpg', w: 540, h: 960, seconds: 17, event: 'nautadutilh', uploaded: '2026-11-13',
-    alt: 'Soul Shades rooftop setup at night, Manhattan skyline, NautaDutilh reception at 620 Loft & Garden',
+    alt: 'DJ DX mixing at a violet-lit booth after dark on the 620 Loft & Garden rooftop, with Midtown Manhattan’s lit towers behind him',
     cap: 'After dark on the rooftop',
   },
 } satisfies Record<string, Media>;

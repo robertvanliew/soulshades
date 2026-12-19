@@ -78,7 +78,7 @@ const QUOTES = [
     name: 'Sue Krebs',
     org: 'NautaDutilh New York P.C.',
     photo: '/nautadutilh-soul-shades-violin-nyc.jpg',
-    photoAlt: 'Julie Schatz playing violin beside the keys at the NautaDutilh rooftop reception, 620 Loft & Garden, NYC',
+    photoAlt: 'Julie Schatz playing violin beside the keyboard and DJ booth at NautaDutilh’s reception, 620 Loft & Garden rooftop, New York',
     focus: '50% 78%',
   },
   {
@@ -86,7 +86,7 @@ const QUOTES = [
     name: 'Anna Naraine',
     org: 'NautaDutilh New York P.C.',
     photo: '/nautadutilh-dj-dx-620-loft-garden-nyc.jpg',
-    photoAlt: 'DJ DX at the NautaDutilh reception on the 620 Loft & Garden rooftop, NYC, with St. Patrick’s Cathedral behind',
+    photoAlt: 'DJ DX in sunglasses and headphones beside his booth and keyboard on the 620 Loft & Garden rooftop, St. Patrick’s Cathedral behind',
     focus: '58% 62%',
   },
 ];

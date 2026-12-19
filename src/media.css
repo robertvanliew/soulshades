@@ -285,3 +285,14 @@
 .gu-spotify { display: block; width: 100%; height: 152px; border: 0; border-radius: 14px; }
 .gu-services { margin-top: 20px; }
 @media (min-width: 901px) { .sp-events:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ── What's in each photo (src/components/MediaNotes.tsx) ── */
+.mn { margin-top: 44px; }
+.mn h3 { font-size: 20px; font-weight: 600; color: var(--text-1); }
+.mn ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin-top: 14px; list-style: none; padding: 0; }
+.mn li { display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid var(--line); }
+.mn strong { font-size: 16px; font-weight: 600; color: var(--text-1); }
+.mn li span, .mn p { font-size: 15px; line-height: 1.6; color: var(--text-2); }
+.mn p { padding-top: 16px; border-top: 1px solid var(--line); }
+.mn a { color: var(--gold2); text-underline-offset: 4px; }
+@media (max-width: 760px) { .mn ul { grid-template-columns: minmax(0, 1fr); } }

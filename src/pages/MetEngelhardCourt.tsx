@@ -4,6 +4,7 @@ import PageShell from '../components/PageShell';
 import { useBookingDialog } from '../components/BookingDialog';
 import Entry, { useEntryCard } from '../components/Entry';
 import { LoopVideo, MediaGroup, MediaTile, useOpenMedia } from '../components/MediaViewer';
+import MediaNotes from '../components/MediaNotes';
 import MetRecord from '../components/MetRecord';
 import { responsive, webp } from '../lib/img';
 import { SITE } from '../lib/rights';
@@ -52,7 +53,7 @@ const jsonLd = {
     },
     {
       '@type': 'Article', '@id': `${URL}#article`, headline: 'Live violin at The Met: Soul Shades in the Charles Engelhard Court', description: DESCRIPTION,
-      datePublished: '2026-12-18', dateModified: '2026-12-18', mainEntityOfPage: { '@id': `${URL}#webpage` },
+      datePublished: '2026-12-18', dateModified: '2026-12-19', mainEntityOfPage: { '@id': `${URL}#webpage` },
       image: { '@id': `${URL}#${HERO}` },
       author: { '@id': `${SITE}/#soulshades`, '@type': 'MusicGroup', name: 'Soul Shades', url: `${SITE}/` },
       publisher: { '@id': `${SITE}/#soulshades` },
@@ -289,6 +290,7 @@ function Body() {
           <div className="met-reel">
             {STILLS.map((s, i) => <MediaTile key={s} slug={s} className="cb-shot" sizes="(min-width: 901px) 280px, 70vw" delay={0.06 * i} />)}
           </div>
+          <MediaNotes slugs={ALL} />
         </section>
 
         <section className="gig-cta sp-cta">

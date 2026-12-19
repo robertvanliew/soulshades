@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { EVENTS, MEDIA, media, type MediaSlug } from '../data/media';
+import { Helmet } from 'react-helmet-async';
+import { EVENTS, MEDIA, media, mediaSchema, type MediaSlug } from '../data/media';
 import { responsive } from '../lib/img';
+import { SITE } from '../lib/rights';
 import { trackEvent } from '../lib/analytics';
 import { MediaGroup, MediaTile, useOpenMedia } from './MediaViewer';
 import CountUp from './CountUp';
@@ -28,7 +30,7 @@ type Gig = {
   specs: [string, string][];
   viewerLabel: string;
   /** The photo on the event's card. */
-  card: { src: string; focus?: string };
+  card: { src: string; alt: string; focus?: string };
   /** The wall. Four tiles: wide, two squares, one tall. Three: equal columns. */
   shots: MediaSlug[];
 };
@@ -50,7 +52,7 @@ const GIGS: Gig[] = [
       ['Set', 'DJ set with live violin'],
     ],
     viewerLabel: 'Holiday party at The Met: photos and video',
-    card: { src: '/met-museum-soul-shades-booth-tiffany-loggia.jpg' },
+    card: { src: '/met-museum-soul-shades-booth-tiffany-loggia.jpg', alt: media('booth-and-tiffany-windows').alt },
     shots: ['the-met-engelhard-court-reception', 'booth-and-tiffany-windows', 'violin-by-the-reflecting-pool', 'live-violin-in-the-court'],
   },
   // Hutong, November 21, 2026. Facts from djdxmusic src/data/venues.ts and
@@ -73,7 +75,7 @@ const GIGS: Gig[] = [
       ['Set', 'DJ set with live violin'],
     ],
     viewerLabel: 'Private event at Hutong NYC: photos and video',
-    card: { src: '/hutong-nyc-dj-booth-private-event.jpg' },
+    card: { src: '/hutong-nyc-dj-booth-private-event.jpg', alt: media('hutong-booth').alt },
     shots: ['hutong-violin-over-the-set', 'hutong-booth', 'hutong-dance-floor'],
   },
   {
@@ -90,7 +92,7 @@ const GIGS: Gig[] = [
       ['Set', 'Evening reception, 5 to 7 pm'],
     ],
     viewerLabel: 'Contentsquare CX Circle at The Glasshouse: photos and video',
-    card: { src: '/glasshouse-dj-dx-contentsquare-nyc.jpg' },
+    card: { src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', alt: 'DJ DX in headphones mixing on a turntable at The Glasshouse, New York, with the Hudson at dusk behind him, Contentsquare CX Circle NYC 2026' },
     shots: ['cx-circle-reception', 'the-glasshouse-nyc', 'glasshouse-booth'],
   },
   {
@@ -107,7 +109,7 @@ const GIGS: Gig[] = [
       ['Set', 'DJ set with live violin'],
     ],
     viewerLabel: 'NautaDutilh reception at 620 Loft & Garden: photos and video',
-    card: { src: '/nautadutilh-violin-skyline-nyc.jpg', focus: '50% 84%' },
+    card: { src: '/nautadutilh-violin-skyline-nyc.jpg', alt: media('rooftop-violin').alt, focus: '50% 84%' },
     shots: ['nautadutilh-group-photo', 'rooftop-violin', 'rooftop-dj-dx', 'rooftop-after-dark'],
   },
 ];
@@ -120,6 +122,9 @@ const WALL = GIGS.map(g => {
   const clips = slugs.filter(s => media(s).kind === 'video').length;
   return { slugs, clips, photos: slugs.length - clips };
 });
+
+/** Licence and credit for the pictures shown here: Google reads them page by page. */
+const MEDIA_LD = { '@context': 'https://schema.org', '@graph': GIGS.flatMap(g => g.shots).map(s => mediaSchema(s, `${SITE}/`)).filter(Boolean) };
 
 function ViewAll({ slug, n }: { slug: MediaSlug; n: number }) {
   const open = useOpenMedia();
@@ -158,6 +163,7 @@ export default function RecentBookings() {
 
   return (
     <section className="ss-section ev" id="recent-booking" aria-labelledby="bookings-title">
+      <Helmet><script type="application/ld+json">{JSON.stringify(MEDIA_LD)}</script></Helmet>
       <div className="ss-section-label">Recent Bookings</div>
       <h2 className="ss-section-title" id="bookings-title">Where We’ve <span>Played</span></h2>
       <p className="ss-section-sub">
@@ -171,10 +177,11 @@ export default function RecentBookings() {
               ref={el => { tabs.current[i] = el; }}
               type="button" role="tab" id={`ev-tab-${g.id}`} className="ev-card"
               aria-selected={i === active} aria-controls={`ev-${g.id}`} tabIndex={i === active ? 0 : -1}
+              aria-label={`${g.title}, ${g.venue}, ${g.date}`}
               onClick={() => select(i, 'card')}
             >
               <span className="ev-card-photo">
-                <img {...responsive(g.card.src, '(min-width: 1000px) 310px, 70vw')} alt="" width={1200} height={1600} loading="lazy" decoding="async" style={{ objectPosition: g.card.focus }} />
+                <img {...responsive(g.card.src, '(min-width: 1000px) 310px, 70vw')} alt={g.card.alt} width={1200} height={1600} loading="lazy" decoding="async" style={{ objectPosition: g.card.focus }} />
               </span>
               <span className="ev-card-body">
                 <span className="ev-card-date">{g.date}</span>

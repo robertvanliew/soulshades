@@ -29,7 +29,7 @@ export const ROSTER: Act[] = [
     id: 'duo',
     name: 'Soul Shades',
     tagline: 'The duo: DJ DX and Julie Schatz together',
-    photo: { src: '/ss-hero.jpg', alt: 'Soul Shades: DJ DX and Julie Schatz', focus: '62% 30%' },
+    photo: { src: '/ss-hero.jpg', alt: 'Soul Shades in profile wearing sunglasses and dark coats: DJ DX, left, and Julie Schatz, right', focus: '62% 30%' },
     site: { label: 'the duo page', href: '/dj-violin-duo-nyc' },
     services: [
       {
@@ -58,7 +58,7 @@ export const ROSTER: Act[] = [
     id: 'djdx',
     name: 'DJ DX',
     tagline: 'DJ, turntablist and producer, 25+ years behind the decks',
-    photo: { src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', alt: 'DJ DX at the decks at The Glasshouse, NYC', focus: '40% 30%' },
+    photo: { src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', alt: 'DJ DX in headphones mixing on a turntable at The Glasshouse, New York, with the Hudson at dusk behind him, Contentsquare CX Circle NYC 2026', focus: '40% 30%' },
     site: { label: 'djdxmusic.com', href: 'https://djdxmusic.com/' },
     services: [
       {

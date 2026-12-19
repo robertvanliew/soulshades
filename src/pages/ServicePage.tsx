@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
 import { useBookingDialog } from '../components/BookingDialog';
+import { media, mediaSchema, type MediaSlug } from '../data/media';
 import { responsive } from '../lib/img';
 
 /* Landing pages for the two searches Soul Shades should own and that neither
@@ -19,7 +20,7 @@ const SITE = 'https://soulshadesmusic.com';
 type Format = { name: string; bestFor: string; price: string };
 type QA = { q: string; a: ReactNode; text: string };
 type Fact = [label: string, value: string];
-type Event = { title: string; venue: string; meta: string; img: string; alt: string; specs: Fact[]; href: string };
+type Event = { title: string; venue: string; meta: string; photo: MediaSlug; specs: Fact[]; href: string };
 type Quote = { text: string; name: string; org: string };
 
 type PageData = {
@@ -49,8 +50,7 @@ const EVENTS: Event[] = [
     title: 'Holiday Party',
     venue: 'The Met',
     meta: 'December 16, 2026',
-    img: '/met-museum-engelhard-court-holiday-reception.jpg',
-    alt: 'Guests at a holiday party in the Charles Engelhard Court at The Met, between the gilded Diana and the Branch Bank facade',
+    photo: 'the-met-engelhard-court-reception',
     specs: [['Client', 'Baron Capital'], ['Venue', 'Charles Engelhard Court, The Metropolitan Museum of Art'], ['Set', 'DJ set with live violin']],
     href: '/events/live-violin-the-met-engelhard-court',
   },
@@ -58,8 +58,7 @@ const EVENTS: Event[] = [
     title: 'Contentsquare CX Circle NYC',
     venue: 'The Glasshouse',
     meta: 'October 13, 2026',
-    img: '/glasshouse-event-space-hudson-nyc.jpg',
-    alt: 'The Glasshouse event space at 660 12th Avenue, Hell’s Kitchen, during Contentsquare CX Circle NYC',
+    photo: 'the-glasshouse-nyc',
     specs: [['Client', 'Contentsquare'], ['Venue', 'The Glasshouse, Hell’s Kitchen'], ['Guests', '1,000+'], ['Set', 'Evening reception, 5 to 7 pm']],
     href: '/events/contentsquare-cx-circle-nyc',
   },
@@ -67,8 +66,7 @@ const EVENTS: Event[] = [
     title: 'NautaDutilh Reception',
     venue: '620 Loft & Garden',
     meta: 'June 2, 2026',
-    img: '/nautadutilh-group-photo-cathedral-nyc.jpg',
-    alt: 'NautaDutilh guests on the 620 Loft & Garden rooftop in front of St. Patrick’s Cathedral',
+    photo: 'nautadutilh-group-photo',
     specs: [['Client', 'NautaDutilh New York P.C.'], ['Venue', '620 Loft & Garden, Rockefeller Center'], ['Guests', '175'], ['Set', 'DJ set with live violin']],
     href: '/events/nautadutilh-620-loft-garden',
   },
@@ -114,7 +112,7 @@ const DUO: PageData = {
   serviceName: 'DJ + Live Violin Duo',
   serviceType: 'Live music and DJ entertainment for weddings and events',
   priceFrom: 3500,
-  hero: { src: '/ss-hero.jpg', alt: 'Soul Shades: DJ DX and Julie Schatz', position: '62% 28%' },
+  hero: { src: '/ss-hero.jpg', alt: 'Soul Shades in profile wearing sunglasses and dark coats: DJ DX, left, and Julie Schatz, right', position: '62% 28%' },
   facts: [['Starting at', '$3,500'], ['Artists', 'DJ DX and Julie Schatz'], ['Area', 'New York, New Jersey, Connecticut'], ['Reply', 'Within 24–48 hours']],
   sections: [
     {
@@ -407,6 +405,7 @@ function Body({ d }: { d: PageData }) {
         areaServed: ['New York', 'New Jersey', 'Connecticut'],
         offers: { '@type': 'Offer', priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: d.priceFrom, priceCurrency: 'USD' } },
       },
+      ...EVENTS.map(ev => mediaSchema(ev.photo, `${SITE}${d.path}`)).filter(Boolean),
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -493,7 +492,7 @@ function Body({ d }: { d: PageData }) {
         <div className="sp-events">
           {EVENTS.map(ev => (
             <article className="sp-event" key={ev.title}>
-              <div className="sp-event-photo"><img {...responsive(ev.img, '(min-width: 901px) 560px, 100vw')} alt={ev.alt} loading="lazy" decoding="async" /></div>
+              <div className="sp-event-photo"><img {...responsive(media(ev.photo).src, '(min-width: 901px) 560px, 100vw')} alt={media(ev.photo).alt} loading="lazy" decoding="async" /></div>
               <div className="sp-event-body">
                 <p className="gig-meta">{ev.meta}</p>
                 <h3><a href={ev.href} className="sp-event-link">{ev.title} <span>at {ev.venue}</span></a></h3>

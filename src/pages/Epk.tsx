@@ -36,12 +36,12 @@ const SHORT_BIO =
   'blend featured by Ninja Tune, they play clubs, corporate events, weddings and private parties in New York and worldwide.';
 
 const PHOTOS: { src: string; alt: string; caption: string }[] = [
-  { src: '/ss-hero.jpg', alt: 'Soul Shades: DJ DX and Julie Schatz', caption: 'Soul Shades, DJ DX and Julie Schatz' },
-  { src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', alt: 'DJ DX at the decks at Contentsquare’s CX Circle NYC 2026, The Glasshouse, with the Hudson River at sunset behind him', caption: 'DJ DX at The Glasshouse, NYC' },
-  { src: '/nautadutilh-violin-skyline-nyc.jpg', alt: 'Julie Schatz on violin with the Manhattan skyline and St. Patrick’s Cathedral, 620 Loft & Garden rooftop', caption: 'Julie Schatz, live violin, Rockefeller Center' },
+  { src: '/ss-hero.jpg', alt: 'Soul Shades in profile wearing sunglasses and dark coats: DJ DX, left, and Julie Schatz, right', caption: 'Soul Shades, DJ DX and Julie Schatz' },
+  { src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', alt: 'DJ DX in headphones mixing on a turntable at The Glasshouse, New York, with the Hudson at dusk behind him, Contentsquare CX Circle NYC 2026', caption: 'DJ DX at The Glasshouse, NYC' },
+  { src: '/nautadutilh-violin-skyline-nyc.jpg', alt: 'Julie Schatz smiling as she plays violin beside the keyboard and DJ booth on the 620 Loft & Garden rooftop, with St. Patrick’s Cathedral spires behind', caption: 'Julie Schatz, live violin, Rockefeller Center' },
   { src: '/julie-schatz-violin-cocktail-hour.jpg', alt: 'Julie Schatz in a black dress playing violin at an evening cocktail hour under string lights', caption: 'Julie Schatz at a cocktail hour' },
-  { src: '/nautadutilh-dj-dx-620-loft-garden-nyc.jpg', alt: 'DJ DX at the NautaDutilh reception, 620 Loft & Garden rooftop, with St. Patrick’s Cathedral in the background', caption: 'DJ DX at 620 Loft & Garden' },
-  { src: '/nautadutilh-julie-violin-cathedral-nyc.jpg', alt: 'Julie Schatz playing violin on the 620 Loft & Garden rooftop with St. Patrick’s Cathedral behind', caption: 'On the rooftop, landscape' },
+  { src: '/nautadutilh-dj-dx-620-loft-garden-nyc.jpg', alt: 'DJ DX in sunglasses and headphones beside his booth and keyboard on the 620 Loft & Garden rooftop, St. Patrick’s Cathedral behind', caption: 'DJ DX at 620 Loft & Garden' },
+  { src: '/nautadutilh-julie-violin-cathedral-nyc.jpg', alt: 'Julie Schatz playing violin beside the DJ booth on the 620 Loft & Garden rooftop, Rockefeller Center, New York', caption: 'On the rooftop, landscape' },
 ];
 
 const LOGOS: { file: string; label: string; light?: boolean }[] = [
@@ -133,7 +133,7 @@ function Body() {
           </div>
         </div>
         <div className="sp-hero-photo">
-          <img {...responsive('/ss-hero.jpg', '(min-width: 901px) 460px, 100vw')} alt="Soul Shades: DJ DX and Julie Schatz" style={{ objectPosition: '62% 28%' }} fetchPriority="high" />
+          <img {...responsive('/ss-hero.jpg', '(min-width: 901px) 460px, 100vw')} alt="Soul Shades in profile wearing sunglasses and dark coats: DJ DX, left, and Julie Schatz, right" style={{ objectPosition: '62% 28%' }} fetchPriority="high" />
         </div>
       </header>
 
