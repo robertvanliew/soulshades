@@ -146,7 +146,10 @@ export default function PerformancesPage() {
         <meta property="og:url" content={URL} />
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:image" content={`${SITE}${media('the-met-engelhard-court-reception').src}`} />
+        <meta property="og:image" content={`${shareUrl('the-met-engelhard-court-reception')}.jpg`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={media('the-met-engelhard-court-reception').alt} />
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>

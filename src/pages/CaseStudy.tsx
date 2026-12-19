@@ -4,8 +4,8 @@ import PageShell from '../components/PageShell';
 import { useBookingDialog } from '../components/BookingDialog';
 import MediaNotes from '../components/MediaNotes';
 import { MediaGroup, MediaTile } from '../components/MediaViewer';
-import { ENTRIES, EVENTS, mediaSchema, type EventId, type MediaSlug } from '../data/media';
-import { responsive, webp } from '../lib/img';
+import { ENTRIES, EVENTS, media, mediaSchema, type EventId, type MediaSlug } from '../data/media';
+import { responsive } from '../lib/img';
 
 /* One page per recent event: what the event was, the room, how the set ran,
    and what the client said. Every fact here is also on the home page
@@ -38,6 +38,9 @@ type Study = {
     street: string;
     postalCode: string;
     image: string;
+    /** 1200x630 picture for link previews (scripts/make-share-cards.mjs). */
+    card: string;
+    cardAlt?: string;
   };
   related: { href: string; label: string; note: string }[];
 };
@@ -102,6 +105,7 @@ const CONTENTSQUARE: Study = {
     street: '660 12th Ave',
     postalCode: '10019',
     image: '/glasshouse-dj-dx-contentsquare-nyc.jpg',
+    card: '/share/event-contentsquare.jpg',
   },
   related: [
     { href: '/events/live-violin-the-met-engelhard-court', label: 'Live violin at The Met', note: 'A holiday party in the Engelhard Court' },
@@ -180,6 +184,8 @@ const NAUTADUTILH: Study = {
     street: '620 5th Ave',
     postalCode: '10020',
     image: '/nautadutilh-group-photo-cathedral-nyc.jpg',
+    card: '/share/nautadutilh-group-photo.jpg',
+    cardAlt: media('nautadutilh-group-photo').alt,
   },
   related: [
     { href: '/events/live-violin-the-met-engelhard-court', label: 'Live violin at The Met', note: 'A holiday party in the Engelhard Court' },
@@ -252,11 +258,14 @@ function Body({ d }: { d: Study }) {
         <meta property="og:url" content={url} />
         <meta property="og:title" content={d.title} />
         <meta property="og:description" content={d.description} />
-        <meta property="og:image" content={`${SITE}${webp(d.event.image)}`} />
+        <meta property="og:image" content={`${SITE}${d.event.card}`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={d.event.cardAlt ?? d.hero.alt} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={d.title} />
         <meta name="twitter:description" content={d.description} />
-        <meta name="twitter:image" content={`${SITE}${webp(d.event.image)}`} />
+        <meta name="twitter:image" content={`${SITE}${d.event.card}`} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 

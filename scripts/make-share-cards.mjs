@@ -9,7 +9,9 @@ const vite = await createServer({ server: { middlewareMode: true }, appType: 'cu
 const { MEDIA } = await vite.ssrLoadModule('/src/data/media.ts');
 fs.mkdirSync('public/share', { recursive: true });
 const W = 1200, H = 630;
-for (const [slug, m] of Object.entries(MEDIA)) {
+// Pages whose lead photo isn't in the viewer.
+const EXTRA = { 'event-contentsquare': { src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', w: 1200, h: 1600 } };
+for (const [slug, m] of Object.entries({ ...MEDIA, ...EXTRA })) {
   const src = fs.readFileSync(`public${m.poster ?? m.src}`);
   const back = await sharp(src).resize(W, H, { fit: 'cover' }).blur(38).modulate({ brightness: 0.5 }).toBuffer();
   const wide = m.w / m.h > 1.5;
