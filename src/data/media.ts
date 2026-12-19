@@ -333,6 +333,8 @@ export const creditOf = (m: Media) => creditLine(holderOf(m));
 
 /** The address to pass around. It has its own preview picture and text, then opens the photo on /performances. */
 export const shareUrl = (slug: MediaSlug) => `${SITE}/share/${slug}`;
+/** Its preview picture. Raise v when the pictures are remade: apps keep old ones. */
+export const shareCard = (slug: string) => `${SITE}/share/${slug}.jpg?v=2`;
 export const shareText = (slug: MediaSlug) => { const m = media(slug), ev = eventOf(m); return `${m.cap}. Soul Shades, ${ev.name}, ${ev.date}`; };
 
 /** ImageObject or VideoObject for one item, with Google's licence fields. A

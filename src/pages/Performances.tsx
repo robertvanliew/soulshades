@@ -8,7 +8,7 @@ import PageShell from '../components/PageShell';
 import { trackEvent } from '../lib/analytics';
 import { responsive } from '../lib/img';
 import { LICENSE_PATH, SITE } from '../lib/rights';
-import { EVENTS, MEDIA, media, mediaSchema, shareUrl, type EventId, type MediaSlug } from '../data/media';
+import { EVENTS, MEDIA, media, mediaSchema, shareCard, shareUrl, type EventId, type MediaSlug } from '../data/media';
 
 /* /performances: every photo and clip we publish, on one page, night by night.
    One indexable page on purpose. A page per photo would be a couple of dozen
@@ -146,7 +146,7 @@ export default function PerformancesPage() {
         <meta property="og:url" content={URL} />
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:image" content={`${shareUrl('the-met-engelhard-court-reception')}.jpg`} />
+        <meta property="og:image" content={shareCard('the-met-engelhard-court-reception')} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={media('the-met-engelhard-court-reception').alt} />

@@ -69,13 +69,13 @@ try {
   /* /share/<photo>: what a link preview reads (that photo, its caption and
      event), then straight on to the photo on /performances. Not for search:
      noindex, and absent from the sitemap, so they can't become thin pages. */
-  const { MEDIA, creditOf, eventOf, shareText, shareUrl } = await vite.ssrLoadModule('/src/data/media.ts');
+  const { MEDIA, creditOf, eventOf, shareCard, shareText, shareUrl } = await vite.ssrLoadModule('/src/data/media.ts');
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   mkdirSync(join(dist, 'share'), { recursive: true });
   for (const [slug, m] of Object.entries(MEDIA)) {
     const card = `/share/${slug}.jpg`;
     if (!existsSync(join(dist, card))) throw new Error(`${card} is missing: run node scripts/make-share-cards.mjs`);
-    const ev = eventOf(m), to = `/performances#photo=${slug}`, title = esc(shareText(slug)), text = esc(`${m.alt}. Credit: ${creditOf(m)}.`), img = shareUrl(slug) + '.jpg';
+    const ev = eventOf(m), to = `/performances#photo=${slug}`, title = esc(shareText(slug)), text = esc(`${m.alt}. Credit: ${creditOf(m)}.`), img = shareCard(slug);
     writeFileSync(join(dist, 'share', `${slug}.html`), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title><meta name="description" content="${text}"><meta name="robots" content="noindex, follow">
