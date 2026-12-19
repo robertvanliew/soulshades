@@ -3,10 +3,11 @@ import { flushSync } from 'react-dom';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useBookingDialog } from './BookingDialog';
 import Reveal from './Reveal';
+import ShareButton from './ShareButton';
 import { trackEvent } from '../lib/analytics';
 import { responsive, small, webp } from '../lib/img';
-import { copyrightLine, LICENSE_PATH, SITE } from '../lib/rights';
-import { creditOf, ENTRIES, eventOf, holderOf, media, PEOPLE, yearOf, type Media, type MediaSlug, type Point } from '../data/media';
+import { copyrightLine, LICENSE_PATH } from '../lib/rights';
+import { creditOf, ENTRIES, eventOf, holderOf, media, PEOPLE, shareUrl, yearOf, type Media, type MediaSlug, type Point } from '../data/media';
 
 /* The full-screen photo and video viewer. Wrap a group of tiles in
    <MediaGroup slugs=…>; any <MediaTile> inside opens it, and it steps through
@@ -135,7 +136,7 @@ function Stage({ m, active, onActive, onStep, onDismiss }: { m: Media; active: s
       <div className="mv-frame" ref={frame} style={ratio}>
         {isImg
           ? <img {...responsive(m.src, '100vw')} alt={m.alt} width={m.w} height={m.h} draggable={false} />
-          : <video src={m.src} poster={m.poster && webp(m.poster)} aria-label={m.alt} controls autoPlay loop playsInline />}
+          : <video src={m.src} poster={m.poster && webp(m.poster)} aria-label={m.alt} controls controlsList="nodownload" autoPlay loop playsInline />}
         {isImg && m.points?.map(p => {
           const k = pointKey(p);
           return (
@@ -167,7 +168,7 @@ function Panel({ slug, active, onActive, onBook }: { slug: MediaSlug; active: st
   const pointed = new Set((m.points ?? []).map(pointKey));
 
   const copy = async (what: 'credit' | 'link') => {
-    const url = `${SITE}${here}${HASH}${slug}`;
+    const url = shareUrl(slug);
     try {
       await navigator.clipboard.writeText(what === 'link' ? url : `${m.kind === 'img' ? 'Photo' : 'Video'}: ${creditOf(m)}, ${url}`);
       setCopied(what);
@@ -340,6 +341,7 @@ export function MediaGroup({ slugs, label, children }: { slugs: readonly MediaSl
             className="mv"
             data-info={info || undefined}
             aria-describedby={undefined}
+            onEscapeKeyDown={e => { if (document.querySelector('.mv .shr-menu')) e.preventDefault(); }}
             onOpenAutoFocus={e => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }}
             onCloseAutoFocus={e => { e.preventDefault(); if (opener.current?.isConnected) opener.current.focus({ preventScroll: true }); }}
             onKeyDown={e => {
@@ -355,6 +357,7 @@ export function MediaGroup({ slugs, label, children }: { slugs: readonly MediaSl
                 <div className="mv-main">
                   <div className="mv-bar">
                     <span className="mv-count">{index + 1} of {slugs.length}</span>
+                    <ShareButton key={slug} slug={slug} className="mv-btn mv-btn--text" />
                     <button type="button" className="mv-btn mv-btn--text" onClick={() => setInfo(v => !v)} aria-expanded={info} aria-controls="mv-panel"><Icon d={I.info} /> Info</button>
                     <Dialog.Close className="mv-btn" aria-label="Close"><Icon d={I.close} /></Dialog.Close>
                   </div>

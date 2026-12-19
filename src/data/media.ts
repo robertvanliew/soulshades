@@ -331,6 +331,10 @@ export const yearOf = (m: Media) => Number(EVENTS[m.event].iso.slice(0, 4));
 export const holderOf = (m: Media): Holder => m.holder ?? 'DJ DX';
 export const creditOf = (m: Media) => creditLine(holderOf(m));
 
+/** The address to pass around. It has its own preview picture and text, then opens the photo on /performances. */
+export const shareUrl = (slug: MediaSlug) => `${SITE}/share/${slug}`;
+export const shareText = (slug: MediaSlug) => { const m = media(slug), ev = eventOf(m); return `${m.cap}. Soul Shades, ${ev.name}, ${ev.date}`; };
+
 /** ImageObject or VideoObject for one item, with Google's licence fields. A
     video only gets markup when its upload date is known: Google rejects it
     otherwise. */

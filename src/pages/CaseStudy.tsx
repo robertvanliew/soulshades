@@ -124,7 +124,7 @@ const NAUTADUTILH: Study = {
       Julie Schatz layered live violin and keys on top, from cocktail hour through the after-party.
     </>
   ),
-  hero: { src: '/nautadutilh-julie-violin-cathedral-nyc.jpg', alt: 'Julie Schatz playing violin beside the DJ booth on the 620 Loft & Garden rooftop, Rockefeller Center, New York', position: '74% 35%' },
+  hero: { src: '/nautadutilh-julie-schatz-violin-portrait-nyc.jpg', alt: 'Julie Schatz smiling over her violin at NautaDutilh’s reception, with the hedges of the 620 Loft & Garden rooftop at Rockefeller Center behind her' },
   facts: [['Client', 'NautaDutilh New York P.C.'], ['Date', 'June 2, 2026'], ['Guests', '175'], ['Set', 'DJ set with live violin and keys']],
   sections: [
     {
@@ -277,7 +277,7 @@ function Body({ d }: { d: Study }) {
           </div>
         </div>
         <div className="sp-hero-photo">
-          <img {...responsive(d.hero.src, '(min-width: 901px) 460px, 100vw')} alt={d.hero.alt} style={{ objectPosition: d.hero.position }} fetchPriority="high" />
+          <img {...responsive(d.hero.src, '(min-width: 901px) 520px, 100vw')} alt={d.hero.alt} style={{ objectPosition: d.hero.position }} fetchPriority="high" />
         </div>
       </header>
 

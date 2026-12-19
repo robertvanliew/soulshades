@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import App from './App';
 import { BookingDialogProvider } from './components/BookingDialog';
+import ImageGuard from './components/ImageGuard';
 import { Privacy, Terms } from './pages/Legal';
 import NotFound from './pages/NotFound';
 import ThankYou from './pages/ThankYou';
@@ -8,13 +9,15 @@ import { CorporatePage, DuoPage, WeddingPage } from './pages/ServicePage';
 import { ContentsquarePage, NautaDutilhPage } from './pages/CaseStudy';
 import MetEngelhardCourtPage from './pages/MetEngelhardCourt';
 import MediaLicensePage from './pages/MediaLicense';
+import PerformancesPage from './pages/Performances';
+import SharedPhoto from './pages/SharedPhoto';
 import GetUpPage from './pages/GetUp';
 import EpkPage from './pages/Epk';
 
 /* Every page on the site, in one place. The browser entry (main.tsx) and the
    build-time prerenderer (entry-server.tsx) both render this, so a page can't
    exist for visitors but be missing from the HTML that search engines get. */
-export const PRERENDER_PATHS = ['/', '/dj-violin-duo-nyc', '/wedding-dj-violin-duo-nyc', '/corporate-event-entertainment-nyc', '/epk', '/events/live-violin-the-met-engelhard-court', '/events/contentsquare-cx-circle-nyc', '/events/nautadutilh-620-loft-garden', '/get-up', '/media-license', '/privacy', '/terms', '/thank-you'] as const;
+export const PRERENDER_PATHS = ['/', '/dj-violin-duo-nyc', '/wedding-dj-violin-duo-nyc', '/corporate-event-entertainment-nyc', '/epk', '/performances', '/events/live-violin-the-met-engelhard-court', '/events/contentsquare-cx-circle-nyc', '/events/nautadutilh-620-loft-garden', '/get-up', '/media-license', '/privacy', '/terms', '/thank-you'] as const;
 
 export default function AppRoutes() {
   return (
@@ -25,6 +28,8 @@ export default function AppRoutes() {
       <Route path="/wedding-dj-violin-duo-nyc" element={<WeddingPage />} />
       <Route path="/corporate-event-entertainment-nyc" element={<CorporatePage />} />
       <Route path="/epk" element={<EpkPage />} />
+      <Route path="/share/:slug" element={<SharedPhoto />} />
+      <Route path="/performances" element={<PerformancesPage />} />
       <Route path="/events/live-violin-the-met-engelhard-court" element={<MetEngelhardCourtPage />} />
       <Route path="/events/contentsquare-cx-circle-nyc" element={<ContentsquarePage />} />
       <Route path="/events/nautadutilh-620-loft-garden" element={<NautaDutilhPage />} />
@@ -35,6 +40,7 @@ export default function AppRoutes() {
       <Route path="/thank-you" element={<ThankYou />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
+    <ImageGuard />
     </BookingDialogProvider>
   );
 }

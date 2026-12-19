@@ -40,6 +40,7 @@ const COLUMNS: { title: string; links: [label: string, href: string][] }[] = [
   { title: 'About', links: [
     ['About Soul Shades', '/#about'],
     ['Where we’ve played', '/#recent-booking'],
+    ['Event photos and video', '/performances'],
     ['Live violin at The Met', '/events/live-violin-the-met-engelhard-court'],
     ['Press kit', '/epk'],
     ['Photo licensing', '/media-license'],

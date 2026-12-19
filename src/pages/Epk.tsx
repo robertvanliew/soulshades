@@ -133,7 +133,7 @@ function Body() {
           </div>
         </div>
         <div className="sp-hero-photo">
-          <img {...responsive('/ss-hero.jpg', '(min-width: 901px) 460px, 100vw')} alt="Soul Shades in profile wearing sunglasses and dark coats: DJ DX, left, and Julie Schatz, right" style={{ objectPosition: '62% 28%' }} fetchPriority="high" />
+          <img {...responsive('/ss-hero.jpg', '(min-width: 901px) 520px, 100vw')} alt="Soul Shades in profile wearing sunglasses and dark coats: DJ DX, left, and Julie Schatz, right" style={{ objectPosition: '62% 28%' }} fetchPriority="high" />
         </div>
       </header>
 
@@ -227,7 +227,7 @@ function Body() {
           {PHOTOS.map(p => (
             <li key={p.src}>
               <figure>
-                <img {...responsive(p.src, '(min-width: 901px) 360px, (min-width: 521px) 50vw, 100vw')} alt={p.alt} loading="lazy" decoding="async" />
+                <img {...responsive(p.src, p.src.includes('violin-cathedral') ? '(min-width: 901px) 1380px, 300vw' : '(min-width: 901px) 420px, (min-width: 521px) 50vw, 100vw')} alt={p.alt} loading="lazy" decoding="async" />
                 <figcaption>
                   <span>{p.caption}</span>
                   <a href={p.src} download={fileName(p.src)} aria-label={`Download photo: ${p.caption}`}>Download</a>

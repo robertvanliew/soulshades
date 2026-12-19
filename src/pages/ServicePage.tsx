@@ -35,7 +35,8 @@ type PageData = {
   serviceName: string;
   serviceType: string;
   priceFrom: number;
-  hero: { src: string; alt: string; position?: string };
+  /** wide: a landscape photo, cropped to the tall frame. */
+  hero: { src: string; alt: string; position?: string; wide?: boolean };
   facts: Fact[];
   sections: { h: string; body: ReactNode }[];
   formatsTitle: string;
@@ -211,7 +212,7 @@ const CORPORATE: PageData = {
   serviceName: 'Corporate Event Entertainment',
   serviceType: 'Live music and DJ entertainment for corporate events',
   priceFrom: 1200,
-  hero: { src: '/nautadutilh-group-photo-cathedral-nyc.jpg', alt: 'Guests at the NautaDutilh corporate reception on the 620 Loft & Garden rooftop, Rockefeller Center', position: '64% 50%' },
+  hero: { src: '/nautadutilh-group-photo-cathedral-nyc.jpg', alt: 'Guests at the NautaDutilh corporate reception on the 620 Loft & Garden rooftop, Rockefeller Center', position: '64% 50%', wide: true },
   facts: [['Starting at', '$1,200 solo · $3,500 duo'], ['Recent events', '175 to 1,000+ guests'], ['Paperwork', 'COI and W-9 on request'], ['Reply', 'Within 24–48 hours']],
   sections: [
     {
@@ -453,7 +454,7 @@ function Body({ d }: { d: PageData }) {
           </div>
         </div>
         <div className="sp-hero-photo">
-          <img {...responsive(d.hero.src, '(min-width: 901px) 460px, 100vw')} alt={d.hero.alt} style={{ objectPosition: d.hero.position }} fetchPriority="high" />
+          <img {...responsive(d.hero.src, d.hero.wide ? '(min-width: 901px) 1280px, 200vw' : '(min-width: 901px) 520px, 100vw')} alt={d.hero.alt} style={{ objectPosition: d.hero.position }} fetchPriority="high" />
         </div>
       </header>
 
