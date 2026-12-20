@@ -394,3 +394,39 @@ img, video { -webkit-touch-callout: none; -webkit-user-drag: none; }
 }
 .guard[data-on] { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .shr-menu { animation: none; } .guard { transition: none; } }
+
+/* ── Guide tables and notes on the booking pages (cream, like the Met guide) ── */
+.sp.met .sp-block, .sp.met .sp-cta { margin-top: 96px; }
+.met-text a { color: var(--gold2); text-underline-offset: 4px; text-decoration-color: rgba(226,200,170,0.4); }
+.sg-table-wrap { margin-top: 40px; }
+.sg-table { width: 100%; border-collapse: collapse; font-size: 16.5px; line-height: 1.55; }
+.sg-table th, .sg-table td { padding: 18px 28px 18px 0; text-align: left; vertical-align: top; border-top: 1px solid rgba(34,23,15,0.16); color: #4A3727; }
+.sg-table thead th { padding-block: 0 12px; border-top: 0; font-size: 14.5px; font-weight: 500; color: #6B5442; }
+.sg-table tbody th { width: 26%; font-weight: 600; color: #22170F; }
+.sg-table td:nth-child(2) { width: 28%; }
+.sg-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; margin-top: 40px; }
+.sg-items > div { padding: 26px 0 30px; border-top: 1px solid rgba(34,23,15,0.16); }
+.sg-items h3 { font-size: 20px; font-weight: 600; line-height: 1.3; color: #22170F; }
+.sg-items p { margin-top: 10px; max-width: 58ch; font-size: 16.5px; line-height: 1.6; color: #4A3727; }
+.sg-note { margin-top: 28px; max-width: 76ch; font-size: 15px; line-height: 1.6; color: #6B5442; }
+@media (max-width: 900px) {
+  .sp.met .sp-block, .sp.met .sp-cta { margin-top: 72px; }
+  .sg-items { grid-template-columns: minmax(0, 1fr); }
+  .sg-table thead { display: none; }
+  .sg-table, .sg-table tbody, .sg-table tr, .sg-table th, .sg-table td { display: block; width: auto !important; }
+  .sg-table tr { padding: 18px 0; border-top: 1px solid rgba(34,23,15,0.16); }
+  .sg-table tbody th, .sg-table td { padding: 0; border: 0; }
+  .sg-table tbody th { font-size: 18px; }
+  .sg-table td { margin-top: 6px; }
+}
+
+/* Price tables stack on phones, where three columns squeeze the middle one. */
+@media (max-width: 600px) {
+  .sp-table thead { display: none; }
+  .sp-table, .sp-table tbody, .sp-table tr, .sp-table th, .sp-table td { display: block; }
+  .sp-table tr { padding: 18px; }
+  .sp-table tr + tr { border-top: 1px solid var(--line); }
+  .sp-table tbody th, .sp-table td { padding: 0; border: 0; }
+  .sp-table tbody th { font-size: 17px; }
+  .sp-table td { margin-top: 6px; }
+}

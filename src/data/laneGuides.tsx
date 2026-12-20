@@ -1,0 +1,152 @@
+import type { ReactNode } from 'react';
+import type { MediaSlug } from './media';
+import type { Source } from '../components/MetRecord';
+
+/* What sits around the three booking pages for residencies, private estates,
+   and colleges and arenas: the fact panel, the photos, and a guide for the
+   person hiring, every rule of it read from the page it cites in December
+   2026. Permits and fees change: recheck them yearly and move CHECKED on.
+
+   Soul Shades hasn't played the arenas or campuses named here. Keep the line
+   that says so. */
+
+export const CHECKED = 'December 2026';
+
+const JULIE = <a href="https://julieschatzmusic.com/" target="_blank" rel="noopener">Julie Schatz</a>;
+const DX = <a href="https://djdxmusic.com/" target="_blank" rel="noopener">DJ DX</a>;
+
+export type Guide = {
+  /** The loop at the top of the fact panel. */
+  film: MediaSlug;
+  panel: [string, ReactNode][];
+  reelTitle: string;
+  reel: MediaSlug[];
+  title: string;
+  intro: string;
+  /** Cites are source ids. */
+  items: { h: string; text: ReactNode; cite: string[] }[];
+  table?: { caption: string; head: string[]; rows: { cells: string[]; cite: string }[] };
+  note: string;
+  sources: Source[];
+  /** The preview picture when the page is shared: a file in /share. */
+  card: string;
+  cardAlt: string;
+};
+
+export const RESIDENCY_GUIDE: Guide = {
+  film: 'hutong-violin-over-the-set',
+  panel: [
+    ['Act', 'Soul Shades, a DJ and live violin duo'],
+    ['DJ', DX],
+    ['Violin', <>{JULIE}, also keys and vocals</>],
+    ['Sound', 'Deep House, Afro House, Jazz, R&B, Hip-Hop'],
+    ['Runs', 'Weekly, monthly or seasonal'],
+    ['Suits', 'Hotels, rooftops, lounges, restaurants, members’ clubs'],
+    ['Trial', 'One evening, from $3,500'],
+    ['Paperwork', 'COI and W-9 on request'],
+  ],
+  reelTitle: 'The duo in New York rooms',
+  reel: ['rooftop-violin', 'rooftop-after-dark', 'hutong-booth', 'live-violin-in-the-court'],
+  title: 'Before you add live music to a New York venue',
+  intro: 'Four things to settle before the first night. Each one comes from the agency or office that publishes the rule.',
+  items: [
+    { h: 'How loud can it be?', text: 'New York City’s noise code says music from a restaurant, bar or shop may not exceed 42 dBA measured inside a neighbor’s home. Between 10 pm and 7 am, music from bars and restaurants also may not run more than 7 decibels over the street’s own level, measured 15 feet or more away. If people live upstairs, tell us before the first soundcheck.', cite: ['noise', '311'] },
+    { h: 'Does your liquor license mention music?', text: 'The State Liquor Authority asks venues to disclose their method of operation, and that includes the entertainment they offer. If yours was approved without a DJ or live music, ask your licensing attorney whether it needs a change first.', cite: ['sla'] },
+    { h: 'Can guests dance?', text: 'In 2026 the Authority stopped asking new applicants about patron dancing. A venue whose existing license restricts it can apply for a change.', cite: ['sla'] },
+    { h: 'Who pays for the music license?', text: 'The venue is commonly the one responsible for public performance licenses, even when it hires the performers. ASCAP, BMI, SESAC and GMR each cover different songs, and many venues hold more than one.', cite: ['pro'] },
+  ],
+  note: `Checked ${CHECKED}. This is a planning guide, not legal advice: confirm the current rules with the agency before you open.`,
+  sources: [
+    { id: 'noise', text: 'NYC Department of Environmental Protection, Noise Code fact sheet', href: 'https://www.nyc.gov/assets/dep/downloads/pdf/environment/education/nyc-noise-code-fact-sheet.pdf' },
+    { id: '311', text: 'NYC 311, noise from a bar or restaurant', href: 'https://portal.311.nyc.gov/article?kanumber=KA-01085' },
+    { id: 'sla', text: 'New York State Liquor Authority, Advisory #2026-4', href: 'https://sla.ny.gov/system/files/documents/2026/05/advisory_2026-4_-_patron_dancing_question_for_on-premises_license_applications.pdf' },
+    { id: 'pro', text: 'Texas Music Office, “Music in Venues” (how US music licensing works)', href: 'https://gov.texas.gov/music/page/music_in_venues' },
+  ],
+  card: 'rooftop-violin',
+  cardAlt: 'Julie Schatz playing violin on the 620 Loft & Garden rooftop in New York, beside the Soul Shades keyboard and DJ booth',
+};
+
+export const ESTATE_GUIDE: Guide = {
+  film: 'violin-by-the-reflecting-pool',
+  panel: [
+    ['Act', 'Soul Shades, a DJ and live violin duo'],
+    ['DJ', DX],
+    ['Violin', <>{JULIE}, also keys and vocals</>],
+    ['For', 'Birthdays, anniversaries, engagements, dinners'],
+    ['Where', 'New York, the Hamptons, New Jersey, Connecticut'],
+    ['Setting', 'Indoors, or outdoors under cover'],
+    ['Price', 'From $3,500'],
+    ['Paperwork', 'Written agreement, COI on request'],
+  ],
+  reelTitle: 'What guests see and hear',
+  reel: ['hutong-dance-floor', 'rooftop-violin', 'from-the-violin-to-the-party', 'rooftop-dj-dx'],
+  title: 'Party permits and noise rules, town by town',
+  intro: 'A party at home can still need a permit. These are the rules hosts run into most in the Hamptons and Greenwich.',
+  items: [],
+  table: {
+    caption: 'Permit and noise rules for private parties at home',
+    head: ['Where', 'What triggers it', 'What to know'],
+    rows: [
+      { cells: ['Town of East Hampton', 'More than 50 people at a private party at a residence', 'A special event permit is required. The town raised its fees for 2025, and late applications cost double.'], cite: 'star22 star25' },
+      { cells: ['Village of East Hampton', 'A special event on your own property', 'Village residents apply for a residential permit. Apply at least 21 days ahead: later applications carry a $250 rush fee.'], cite: 'ehv' },
+      { cells: ['Town of Southampton', 'Putting up a tent', 'The fire marshal issues tent permits, with no charge under 200 square feet. Late fees start 48 hours before set-up, and a special event permit may be needed too.'], cite: 'tent' },
+      { cells: ['Greenwich, Connecticut', 'Sound crossing your property line into a neighboring home', 'The limit is 55 dBA from 7 am to 10 pm, then 45 dBA overnight. Plan the loud part of the night before ten, or move it indoors.'], cite: 'gw' },
+    ],
+  },
+  note: `Checked ${CHECKED}. Villages inside a town often have their own rules, and fees change, so confirm with the town or village clerk before you send invitations.`,
+  sources: [
+    { id: 'star22', text: 'The East Hampton Star, “Overload on Special Events,” 2022', href: 'https://www.easthamptonstar.com/government/2022128/overload-special-eventss' },
+    { id: 'star25', text: 'The East Hampton Star, “Fees Rise for Special Events,” February 27, 2025', href: 'https://www.easthamptonstar.com/government/2025227/fees-rise-special-events' },
+    { id: 'ehv', text: 'Village of East Hampton, Special Event Permit', href: 'https://easthamptonvillage.gov/special-event-permit' },
+    { id: 'tent', text: 'Town of Southampton Fire Prevention, tent permit application', href: 'https://southamptontownnypolice.gov/DocumentCenter/View/373/Tent-Permit-Application-PDF' },
+    { id: 'gw', text: 'Town of Greenwich, Code Chapter 6B, Noise', href: 'https://portal.ct.gov/-/media/deep/air/noise/ordinances/greenwich---noise-ordinance.pdf' },
+  ],
+  card: 'hutong-booth',
+  cardAlt: 'DJ DX at a glowing violet DJ booth during a private event at Hutong in New York',
+};
+
+export const CAMPUS_GUIDE: Guide = {
+  film: 'cx-circle-reception',
+  panel: [
+    ['Act', 'Soul Shades, a DJ and live violin duo'],
+    ['DJ', DX],
+    ['Violin', <>{JULIE}, also keys and vocals</>],
+    ['For', 'Alumni galas, reunions, donor events, suites, sponsor parties'],
+    ['Where', 'New York, New Jersey, Connecticut'],
+    ['Largest room', <a key="g" href="/events/contentsquare-cx-circle-nyc">The Glasshouse, 1,000+ guests</a>],
+    ['Price', 'From $3,500'],
+    ['Paperwork', 'COI and W-9 on request'],
+  ],
+  reelTitle: 'Big rooms, from the booth',
+  reel: ['the-met-engelhard-court-reception', 'view-from-the-decks', 'glasshouse-booth', 'live-violin-in-the-court'],
+  title: 'Event rooms inside New York-area arenas',
+  intro: 'You don’t need the arena floor. These venues rent smaller rooms for receptions and parties, and those are the rooms a DJ and violinist suit best.',
+  table: {
+    caption: 'Event spaces at New York-area arenas and their published capacity',
+    head: ['Room', 'Venue', 'Published capacity'],
+    rows: [
+      { cells: ['Legends Room', 'Madison Square Garden', '75 for cocktails'], cite: 'msg' },
+      { cells: ['Lexus Terrace', 'Madison Square Garden', '200'], cite: 'msg' },
+      { cells: ['Chase Lounge', 'Madison Square Garden', '250'], cite: 'msg' },
+      { cells: ['Delta Sky360° Club', 'Madison Square Garden', '300 for cocktails'], cite: 'msg' },
+      { cells: ['Arena floor', 'Madison Square Garden', '2,000 for cocktails'], cite: 'msg' },
+      { cells: ['UBS Club and other spaces', 'UBS Arena, Elmont', '18 to 18,000 across the building'], cite: 'ubs' },
+      { cells: ['The Lofts, M Lounge, Verizon Lounge and more', 'Prudential Center, Newark', 'Ask the venue'], cite: 'pru' },
+    ],
+  },
+  items: [
+    { h: 'What insurance do universities ask performers for?', text: 'Cornell and the University of Rhode Island’s student senate both publish the same floor: general liability of $1 million per occurrence and $2 million in total. Send us your school’s wording and we’ll check it against our certificate before you sign.', cite: ['cornell', 'uri'] },
+    { h: 'Does equipment change the contract?', text: 'It can. Cornell uses a simpler performer contract for laptops, keyboards, violins and small speakers on the floor, and a second one for large speakers, hung lighting or fog machines.', cite: ['cornell'] },
+    { h: 'How early should the paperwork start?', text: 'Rhode Island’s student senate wants contracts at least three weeks ahead and says to start four weeks out, because events over 100 people get extra review. Treat a month as the minimum.', cite: ['uri'] },
+  ],
+  note: `Capacities are the venues’ own figures, checked ${CHECKED}. Soul Shades hasn’t played these arenas or campuses; they’re listed to help you plan.`,
+  sources: [
+    { id: 'msg', text: 'Madison Square Garden Entertainment, Event Rentals', href: 'https://www.msg.com/venue-rentals-event-rentals' },
+    { id: 'ubs', text: 'UBS Arena, Rent the Venue', href: 'https://ubsarena.com/about-the-arena/rent-the-venue/' },
+    { id: 'pru', text: 'Prudential Center, Host an Event', href: 'https://www.prucenter.com/rentals' },
+    { id: 'cornell', text: 'Cornell University Risk Management, Performer Contract Guidance', href: 'https://www.risk.cornell.edu/events-and-staffing-main-page/performer-contract-guidance' },
+    { id: 'uri', text: 'University of Rhode Island Student Senate, performer contract, September 2026', href: 'https://web.uri.edu/studentsenate/wp-content/uploads/sites/2131/Senate-Contract-Sept-2026-Fillable.pdf' },
+  ],
+  card: 'event-contentsquare',
+  cardAlt: 'DJ DX at the decks at The Glasshouse, New York, during Contentsquare CX Circle NYC 2026',
+};

@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 
-/* The details panel at the foot of the Met page, after the museum's own
+/* The details panel at the foot of the Met page and the booking pages, after the museum's own
    "Artwork Details": a list of records on the left, plain labelled facts on
    the right. Facts are from the museum's collection records. */
 
 export type Source = { id: string; text: string; href: string };
-type Row = [label: string, value: ReactNode];
+export type Row = [label: string, value: ReactNode];
 
 const out = { target: '_blank', rel: 'noopener' } as const;
 const AMERICAN_WING: Row = ['Curatorial department', <a key="aw" href="https://www.metmuseum.org/about-the-met/collection-areas/the-american-wing" {...out}>The American Wing</a>];
 const obj = (id: number, text: string) => <a href={`https://www.metmuseum.org/art/collection/search/${id}`} {...out}>{text}</a>;
 
-const RECORDS: { id: string; tab: string; rows: Row[] }[] = [
+export type RecordTab = { id: string; tab: string; rows: Row[] };
+const RECORDS: RecordTab[] = [
   { id: 'diana', tab: 'Diana', rows: [
     ['Title', 'Diana'],
     ['Artist', 'Augustus Saint-Gaudens (American, Dublin 1848–1907 Cornish, New Hampshire)'],
@@ -64,8 +65,8 @@ const RECORDS: { id: string; tab: string; rows: Row[] }[] = [
   ] },
 ];
 
-export default function MetRecord({ sources }: { sources: Source[] }) {
-  const tabs = [...RECORDS.map(r => ({ id: r.id, tab: r.tab })), { id: 'sources', tab: 'Sources' }];
+export default function MetRecord({ sources, title = 'Artwork details', records = RECORDS }: { sources: Source[]; title?: string; records?: RecordTab[] }) {
+  const tabs = [...records.map(r => ({ id: r.id, tab: r.tab })), { id: 'sources', tab: 'Sources' }];
   const [on, setOn] = useState(tabs[0].id);
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
 
@@ -98,7 +99,7 @@ export default function MetRecord({ sources }: { sources: Source[] }) {
   return (
     <section className="met-record" id="details" aria-labelledby="met-det">
       <div className="met-record-in">
-        <h2 id="met-det">Artwork details</h2>
+        <h2 id="met-det">{title}</h2>
         <div className="met-record-grid">
           <div className="met-tabs" role="tablist" aria-labelledby="met-det" onKeyDown={key}>
             {tabs.map(t => (
@@ -106,9 +107,9 @@ export default function MetRecord({ sources }: { sources: Source[] }) {
             ))}
           </div>
           <div className="met-panels">
-            {RECORDS.map(r => (
+            {records.map(r => (
               <div key={r.id} role="tabpanel" id={`panel-${r.id}`} aria-labelledby={`tab-${r.id}`} data-on={on === r.id || undefined}>
-                <dl>{r.rows.map(([k, v]) => <div key={k}><dt>{k}:</dt> <dd>{v}</dd></div>)}</dl>
+                <dl>{r.rows.map(([k, v], i) => <div key={i}><dt>{k}:</dt> <dd>{v}</dd></div>)}</dl>
               </div>
             ))}
             <div role="tabpanel" id="panel-sources" aria-labelledby="tab-sources" data-on={on === 'sources' || undefined}>

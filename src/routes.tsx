@@ -5,7 +5,7 @@ import ImageGuard from './components/ImageGuard';
 import { Privacy, Terms } from './pages/Legal';
 import NotFound from './pages/NotFound';
 import ThankYou from './pages/ThankYou';
-import { CorporatePage, DuoPage, WeddingPage } from './pages/ServicePage';
+import { CampusPage, CorporatePage, DuoPage, EstatePage, ResidencyPage, WeddingPage } from './pages/ServicePage';
 import { ContentsquarePage, NautaDutilhPage } from './pages/CaseStudy';
 import MetEngelhardCourtPage from './pages/MetEngelhardCourt';
 import MediaLicensePage from './pages/MediaLicense';
@@ -17,7 +17,7 @@ import EpkPage from './pages/Epk';
 /* Every page on the site, in one place. The browser entry (main.tsx) and the
    build-time prerenderer (entry-server.tsx) both render this, so a page can't
    exist for visitors but be missing from the HTML that search engines get. */
-export const PRERENDER_PATHS = ['/', '/dj-violin-duo-nyc', '/wedding-dj-violin-duo-nyc', '/corporate-event-entertainment-nyc', '/epk', '/performances', '/events/live-violin-the-met-engelhard-court', '/events/contentsquare-cx-circle-nyc', '/events/nautadutilh-620-loft-garden', '/get-up', '/media-license', '/privacy', '/terms', '/thank-you'] as const;
+export const PRERENDER_PATHS = ['/', '/dj-violin-duo-nyc', '/wedding-dj-violin-duo-nyc', '/corporate-event-entertainment-nyc', '/dj-violin-residency-nyc', '/private-estate-entertainment-ny-nj-ct', '/college-arena-entertainment-ny-nj-ct', '/epk', '/performances', '/events/live-violin-the-met-engelhard-court', '/events/contentsquare-cx-circle-nyc', '/events/nautadutilh-620-loft-garden', '/get-up', '/media-license', '/privacy', '/terms', '/thank-you'] as const;
 
 export default function AppRoutes() {
   return (
@@ -27,6 +27,9 @@ export default function AppRoutes() {
       <Route path="/dj-violin-duo-nyc" element={<DuoPage />} />
       <Route path="/wedding-dj-violin-duo-nyc" element={<WeddingPage />} />
       <Route path="/corporate-event-entertainment-nyc" element={<CorporatePage />} />
+      <Route path="/dj-violin-residency-nyc" element={<ResidencyPage />} />
+      <Route path="/private-estate-entertainment-ny-nj-ct" element={<EstatePage />} />
+      <Route path="/college-arena-entertainment-ny-nj-ct" element={<CampusPage />} />
       <Route path="/epk" element={<EpkPage />} />
       <Route path="/share/:slug" element={<SharedPhoto />} />
       <Route path="/performances" element={<PerformancesPage />} />

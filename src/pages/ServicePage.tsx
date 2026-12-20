@@ -2,12 +2,16 @@ import type { ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
 import { useBookingDialog } from '../components/BookingDialog';
-import { media, mediaSchema, type MediaSlug } from '../data/media';
+import { LoopVideo, MediaGroup, MediaTile, useOpenMedia } from '../components/MediaViewer';
+import MediaNotes from '../components/MediaNotes';
+import MetRecord, { type RecordTab } from '../components/MetRecord';
+import { CAMPUS_GUIDE, ESTATE_GUIDE, RESIDENCY_GUIDE, type Guide } from '../data/laneGuides';
+import { ENTRIES, EVENTS as NIGHTS, media, mediaSchema, PEOPLE, shareCard, type EventId, type EventInfo, type MediaSlug } from '../data/media';
 import { responsive } from '../lib/img';
 
-/* Landing pages for the two searches Soul Shades should own and that neither
-   member's own site targets: the DJ + live violin duo, and corporate event
-   entertainment. (Wedding-DJ and solo-violin searches stay with djdxmusic.com
+/* Landing pages for the searches Soul Shades should own and that neither
+   member's own site targets: the DJ + live violin duo, corporate event
+   entertainment, residencies, private estates, and colleges and arenas. (Wedding-DJ and solo-violin searches stay with djdxmusic.com
    and julieschatzmusic.com; these pages link out to them.)
 
    Each page opens with a short, self-contained answer, uses question
@@ -32,17 +36,28 @@ type PageData = {
   h1: ReactNode;
   lead: ReactNode;
   serviceId: string;
+  /** Pre-selected in the booking form; one of its event types. */
+  eventType?: string;
   serviceName: string;
   serviceType: string;
   priceFrom: number;
   /** wide: a landscape photo, cropped to the tall frame. */
   hero: { src: string; alt: string; position?: string; wide?: boolean };
-  facts: Fact[];
+  /** The strip under the hero. Pages with a guide use its panel instead. */
+  facts?: Fact[];
+  /** Adds the fact panel, photos, sourced guide and details (laneGuides.tsx). */
+  guide?: Guide;
   sections: { h: string; body: ReactNode }[];
   formatsTitle: string;
   formats: Format[];
+  /** Defaults to every recent event, in date order. */
+  events?: Event[];
+  eventsTitle?: string;
   quotes: Quote[];
+  faqTitle?: string;
   faqs: QA[];
+  ctaTitle?: string;
+  ctaText?: string;
   related: { href: string; label: string; note: string }[];
 };
 
@@ -196,6 +211,9 @@ const DUO: PageData = {
   related: [
     { href: '/wedding-dj-violin-duo-nyc', label: 'Weddings', note: 'Ceremony to reception, one act' },
     { href: '/corporate-event-entertainment-nyc', label: 'Corporate event entertainment', note: 'Receptions, galas and launches' },
+    { href: '/private-estate-entertainment-ny-nj-ct', label: 'Private estates', note: 'Dinners, birthdays and house parties' },
+    { href: '/dj-violin-residency-nyc', label: 'Residencies', note: 'A recurring night for hotels and lounges' },
+    { href: '/college-arena-entertainment-ny-nj-ct', label: 'Colleges and arenas', note: 'Alumni galas, suites and sponsor parties' },
     { href: '/#recent-booking', label: 'Where we’ve played', note: 'Photos and video from recent events' },
   ],
 };
@@ -394,14 +412,370 @@ const WEDDING: PageData = {
   ],
 };
 
+/* The three lanes neither member's own site covers (Dec 2026): residencies,
+   private estates, and colleges and arenas. The duo hasn't held a residency or
+   played a campus or an arena yet, so these pages say "available for" and show
+   the rooms it has played. Update them when the first booking happens. */
+const HUTONG_EVENT: Event = {
+  title: 'Private Event',
+  venue: 'Hutong NYC',
+  meta: 'November 21, 2026',
+  photo: 'hutong-booth',
+  specs: [['Venue', 'Hutong, Bloomberg Tower'], ['Event', 'Private event'], ['Set', 'DJ set with live violin']],
+  href: 'https://djdxmusic.com/venues/hutong-nyc',
+};
+const [MET_EVENT, GLASSHOUSE_EVENT, ROOFTOP_EVENT] = EVENTS;
+
+const RESIDENCY: PageData = {
+  path: '/dj-violin-residency-nyc',
+  title: 'DJ + Live Violin Residency NYC | Hotels & Clubs | Soul Shades',
+  description: 'A recurring DJ and live violin night for New York hotels, rooftops, lounges and members’ clubs. Start with one trial evening, from $3,500.',
+  crumb: 'Residencies',
+  label: 'Residencies',
+  h1: <>DJ + Live Violin Residency <span>in New York City</span></>,
+  lead: (
+    <>
+      Soul Shades is available for weekly, monthly and seasonal residencies at New York hotels, rooftops, lounges,
+      restaurants and members’ clubs. DJ DX plays the records; Julie Schatz plays violin and keys and sings over
+      them, live. Start with one trial evening, from $3,500, and plan the run from there.
+    </>
+  ),
+  serviceId: 'duo-dj-violin',
+  eventType: 'Residency',
+  guide: RESIDENCY_GUIDE,
+  serviceName: 'DJ + Live Violin Residency',
+  serviceType: 'Recurring live music and DJ programming for hotels, lounges and members’ clubs',
+  priceFrom: 3500,
+  hero: { src: '/nautadutilh-violin-skyline-nyc.jpg', alt: 'Julie Schatz smiling as she plays violin beside the keyboard and DJ booth on the 620 Loft & Garden rooftop, with St. Patrick’s Cathedral spires behind', position: '50% 60%' },
+  sections: [
+    {
+      h: 'What does a Soul Shades residency look like?',
+      body: (
+        <>
+          <p>
+            One night your guests can plan around. The set opens low, with jazz and soul under the conversation,
+            and moves into deep house, Afro house and R&amp;B as the room fills. The violin comes forward for a few
+            songs at a time, so people look up from the table and then go back to it.
+          </p>
+          <p>
+            DJ DX and Julie Schatz are the two artists who play every date. They also bring their own releases,
+            including the new single <a href="/get-up"><cite>“Get Up,”</cite></a> so the night has music that belongs to it.
+          </p>
+        </>
+      ),
+    },
+    {
+      h: 'How do we try it before committing?',
+      body: (
+        <>
+          <p>
+            Book one evening. Afterwards we look at it together: when the room filled, when people stayed, and what
+            the staff noticed. If it worked, we agree the dates, hours and rate for a run in writing. If it didn’t,
+            you have had one good night of music and nothing more to cancel.
+          </p>
+          <p>
+            Before the trial, send us your opening hours, sound limits and what is already installed. We will say
+            what we can plug into and what we would need to bring.
+          </p>
+        </>
+      ),
+    },
+  ],
+  formatsTitle: 'Residency formats and starting prices',
+  formats: [
+    { name: 'Trial evening', bestFor: 'One date to see how the room responds, with DJ DX and Julie Schatz both playing.', price: 'From $3,500' },
+    { name: 'Monthly night', bestFor: 'Hotels, rooftops and members’ clubs that want one evening guests come back for.', price: 'Quoted for the run' },
+    { name: 'Weekly or seasonal run', bestFor: 'A summer rooftop, a holiday season or a standing night in a lounge.', price: 'Quoted for the run' },
+  ],
+  events: [ROOFTOP_EVENT, HUTONG_EVENT, MET_EVENT],
+  eventsTitle: 'Rooms we’ve played',
+  quotes: [SUE],
+  faqTitle: 'Questions venues ask',
+  faqs: [
+    { q: 'How much does a residency cost?', a: 'A trial evening starts at $3,500 for the duo. A run of dates is quoted as a whole, based on how many nights, the hours and what sound is already in the room.' },
+    { q: 'Is the violin loud in a small room?', a: 'It doesn’t have to be. The violin and the DJ set are balanced to the room, and early in the evening both sit under conversation. Tell us your sound limits before the first date.' },
+    { q: 'Can one of you play on quieter nights?', a: 'Yes. DJ DX and Julie Schatz each book on their own as well, so a run can mix duo nights with solo DJ, violin or piano evenings.' },
+    { q: 'Do you provide insurance?', a: 'A certificate of insurance (COI) and W-9 are available on request.' },
+    { q: 'Which venues is this for?', a: 'Hotels, rooftops, lounges, restaurants and private members’ clubs in New York, New Jersey and Connecticut. Farther away works by arrangement.' },
+  ].map(f => ({ ...f, text: f.a })),
+  ctaTitle: 'Want to try one night?',
+  ctaText: 'Tell us the venue and a date you have in mind. We’ll reply within 24–48 hours.',
+  related: [
+    { href: '/performances', label: 'Photos and video', note: 'Every event, filmed in the room' },
+    { href: '/private-estate-entertainment-ny-nj-ct', label: 'Private estates', note: 'Dinners, birthdays and house parties' },
+    { href: '/epk', label: 'Press kit', note: 'Bios, photos and logos' },
+  ],
+};
+
+const ESTATE: PageData = {
+  path: '/private-estate-entertainment-ny-nj-ct',
+  title: 'Private Estate Entertainment NY, NJ & CT | Soul Shades',
+  description: 'A DJ and live violin duo for private homes and estates: milestone birthdays, anniversaries and dinners in NY, the Hamptons, NJ and CT. From $3,500.',
+  crumb: 'Private Estates',
+  label: 'Private Estates',
+  h1: <>Private Estate Entertainment <span>New York, New Jersey &amp; Connecticut</span></>,
+  lead: (
+    <>
+      Soul Shades is available for private parties at homes and estates across New York, the Hamptons, New Jersey
+      and Connecticut: milestone birthdays, anniversaries, engagement parties and dinners. DJ DX is on the decks,
+      with Julie Schatz on violin, keys and vocals. Private bookings start at $3,500.
+    </>
+  ),
+  serviceId: 'duo-dj-violin',
+  eventType: 'Private Party',
+  guide: ESTATE_GUIDE,
+  serviceName: 'Private Estate Entertainment',
+  serviceType: 'Live music and DJ entertainment for private homes and estates',
+  priceFrom: 3500,
+  hero: { src: '/hutong-nyc-dj-booth-private-event.jpg', alt: 'DJ DX behind a glowing violet DJ booth with speakers and a keyboard, beside tall windows at Hutong in Bloomberg Tower, New York', position: '50% 55%' },
+  sections: [
+    {
+      h: 'How does the music run through the evening?',
+      body: (
+        <>
+          <p>
+            Guests arrive to solo violin or piano. Dinner stays quiet enough to hear the toast. Then DJ DX takes
+            over, Julie plays along on top, and the terrace becomes the dance floor. It is the same two people from
+            the first drink to the last song, so nothing stops while one act packs up and another sets up.
+          </p>
+          <p>
+            Tell us the songs that matter: the one from your wedding, the one your father always plays. We’ll tell
+            you which ones suit the violin.
+          </p>
+        </>
+      ),
+    },
+    {
+      h: 'What should we know about the house?',
+      body: (
+        <>
+          <p>
+            Mostly where the power is, where guests will stand, and how close the neighbors are. If the party is
+            outdoors, we agree on a covered spot or an indoor backup with you before the day. Working with a planner,
+            caterer or estate manager? Put us in touch and we’ll sort out arrival and setup with them.
+          </p>
+          <p>
+            DJ DX has played an estate on his own: a private evening for Saks Fifth Avenue in Water Mill, New York, in
+            August 2026. <Ext href="https://djdxmusic.com/work/saks-fifth-avenue-water-mill">See that event on djdxmusic.com</Ext>.
+          </p>
+        </>
+      ),
+    },
+  ],
+  formatsTitle: 'Private formats and starting prices',
+  formats: [
+    { name: 'DJ + Live Violin', bestFor: 'The full evening, from arrivals to dancing, with both artists.', price: 'From $3,500' },
+    { name: 'Violin + Piano Duo', bestFor: 'Seated dinners, garden ceremonies and afternoons without a dance floor.', price: 'Quoted per event' },
+    { name: 'DJ + Live Piano', bestFor: 'A DJ set with live keys on top, for a room with a lounge feel.', price: 'Quoted per event' },
+  ],
+  events: [HUTONG_EVENT, ROOFTOP_EVENT, MET_EVENT],
+  eventsTitle: 'Recent events',
+  quotes: [ANNA],
+  faqTitle: 'Questions hosts ask',
+  faqs: [
+    { q: 'How much does it cost to book a DJ and violinist for a private party?', a: 'The duo starts at $3,500. Travel outside New York City, longer hours and extra sound for a large property are listed on the written quote before you decide.' },
+    { q: 'Can you keep our event private?', a: 'Yes. Tell us what should stay private when you inquire, such as names, the address or photos, and we’ll put it in the written agreement.' },
+    { q: 'Do you play in the Hamptons and Connecticut?', a: 'Yes. Both are available, along with New Jersey, Long Island and Westchester. Travel is quoted up front.' },
+    { q: 'Can you play outdoors?', a: 'Yes, with power within reach and a covered place to set up. We agree on a weather plan with you before the event.' },
+    { q: 'Can we book just one of you?', a: 'Yes. DJ DX books private parties on his own from $2,800, and Julie Schatz plays solo violin and piano. One inquiry reaches both.' },
+  ].map(f => ({ ...f, text: f.a })),
+  ctaTitle: 'Planning something at home?',
+  ctaText: 'Tell us the date and the occasion. We’ll confirm availability and send a written quote within 24–48 hours.',
+  related: [
+    { href: '/wedding-dj-violin-duo-nyc', label: 'Weddings', note: 'Ceremony to reception, one act' },
+    { href: '/dj-violin-duo-nyc', label: 'The DJ + live violin duo', note: 'How the duo works, and what it costs' },
+    { href: '/performances', label: 'Photos and video', note: 'Every event, filmed in the room' },
+  ],
+};
+
+const CAMPUS: PageData = {
+  path: '/college-arena-entertainment-ny-nj-ct',
+  title: 'College & Arena Event Entertainment NY, NJ, CT | Soul Shades',
+  description: 'DJ and live violin for alumni galas, donor events, stadium suites and sponsor parties in NY, NJ and CT. COI and W-9 on request. From $3,500.',
+  crumb: 'Colleges & Arenas',
+  label: 'Colleges & Arenas',
+  h1: <>College &amp; Arena <span>Event Entertainment</span></>,
+  lead: (
+    <>
+      Soul Shades is available for college and arena events in New York, New Jersey and Connecticut: alumni galas,
+      reunions and donor evenings on campus, and suites, club lounges and sponsor parties on game day. The duo’s
+      largest room so far is The Glasshouse in Manhattan, with more than 1,000 guests. Bookings start at $3,500.
+    </>
+  ),
+  serviceId: 'duo-dj-violin',
+  eventType: 'College / University',
+  guide: CAMPUS_GUIDE,
+  serviceName: 'College and Arena Event Entertainment',
+  serviceType: 'Live music and DJ entertainment for universities, stadiums and arenas',
+  priceFrom: 3500,
+  hero: { src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', alt: 'DJ DX in headphones mixing on a turntable at The Glasshouse, New York, with the Hudson at dusk behind him, Contentsquare CX Circle NYC 2026', position: '40% 30%' },
+  sections: [
+    {
+      h: 'Which campus events does the duo suit?',
+      body: (
+        <>
+          <p>
+            The ones where three generations share a room. At an alumni gala or a reunion, a DJ set alone can split
+            the crowd by age. Live violin over music people already know gives everyone something to watch, and the
+            set can reach from soul and jazz to hip-hop and house.
+          </p>
+          <p>
+            That covers homecoming receptions, president’s dinners, donor and scholarship evenings, arts center
+            openings and commencement parties. Universities often need time to register a new vendor, so ask early: we can
+            send the W-9 and certificate of insurance with the quote.
+          </p>
+        </>
+      ),
+    },
+    {
+      h: 'What can a DJ and violinist do at a stadium or arena?',
+      body: (
+        <>
+          <p>
+            Most of the music at a venue happens away from the field: premium suites, club lounges, sponsor
+            receptions, pre-game plazas and season-ticket events. Those spaces need an act that works at talking
+            volume and can still lift a room before doors or after the final whistle.
+          </p>
+          <p>
+            For a short featured moment, such as an intermission, we can prepare a set to your exact length. Send the
+            run of show and your audio team’s requirements, and we’ll tell you plainly what is possible.
+          </p>
+        </>
+      ),
+    },
+  ],
+  formatsTitle: 'Campus and arena formats',
+  formats: [
+    { name: 'Reception or gala set', bestFor: 'Alumni, donor and sponsor events, from arrivals through dancing.', price: 'From $3,500' },
+    { name: 'Suite or club lounge set', bestFor: 'Pre-game and post-game hospitality, at conversation level.', price: 'From $3,500' },
+    { name: 'Featured performance', bestFor: 'A short set cut to time, for a stage, an intermission or an opening.', price: 'Quoted per event' },
+  ],
+  events: [GLASSHOUSE_EVENT, MET_EVENT, ROOFTOP_EVENT],
+  eventsTitle: 'Rooms we’ve played',
+  quotes: [ANNA, SUE],
+  faqTitle: 'Questions organizers ask',
+  faqs: [
+    { q: 'What is the biggest crowd you have played for?', a: 'More than 1,000 guests, at Contentsquare’s CX Circle NYC in The Glasshouse, Manhattan, in October 2026.' },
+    { q: 'Can you work with university purchasing?', a: 'Yes. A W-9 and certificate of insurance are available on request, and we can review your performance contract. Tell us your vendor deadline when you inquire.' },
+    { q: 'Can you keep the music clean?', a: 'Yes. Ask for clean versions only and tell us any songs or artists to leave out.' },
+    { q: 'Do you need our sound system?', a: 'It depends on the space. Send us what is installed and the contact for your audio team, and the quote will say what we connect to and what we bring.' },
+    { q: 'How early should we book?', a: 'As soon as you have a date. Campus contracts can take several weeks to approve, so leave room for that before the event.' },
+  ].map(f => ({ ...f, text: f.a })),
+  ctaTitle: 'Have a date on the calendar?',
+  ctaText: 'Tell us the event and the venue. We’ll confirm availability and send a written quote within 24–48 hours.',
+  related: [
+    { href: '/corporate-event-entertainment-nyc', label: 'Corporate event entertainment', note: 'Receptions, galas and launches' },
+    { href: '/events/contentsquare-cx-circle-nyc', label: 'CX Circle at The Glasshouse', note: 'A reception for 1,000+ guests' },
+    { href: '/epk', label: 'Press kit', note: 'Bios, photos and logos' },
+  ],
+};
+
+/* ── The fact panel, guide and details on the residency, estate and campus pages ── */
+function PanelFilm({ slug }: { slug: MediaSlug }) {
+  const open = useOpenMedia();
+  const m = media(slug);
+  return (
+    <>
+      <div className="met-box-film">
+        <button type="button" className="lb-hit" aria-haspopup="dialog" aria-label={`Play with sound: ${m.cap}`} onClick={e => open(slug, e.currentTarget.parentElement?.querySelector<HTMLElement>('[data-tile]'))} />
+        <LoopVideo m={m} tile={slug} />
+        <span className="shot-badge">Play with sound</span>
+      </div>
+      <p className="met-box-cap">{m.cap}. {NIGHTS[m.event].place}</p>
+    </>
+  );
+}
+
+function GuideSection({ g }: { g: Guide }) {
+  const cite = (ids: string[]) => ids.map(id => {
+    const n = g.sources.findIndex(s => s.id === id) + 1;
+    return <sup key={id} className="met-cite"><a href={`#source-${n}`} aria-label={`Source ${n}`}>{n}</a></sup>;
+  });
+  return (
+    <section className="met-guide" id="guide" aria-labelledby="sp-guide">
+      <div className="met-guide-in">
+        <header>
+          <h2 id="sp-guide">{g.title}</h2>
+          <p>{g.intro}</p>
+        </header>
+        {g.table && (
+          <div className="sg-table-wrap">
+            <table className="sg-table">
+              <caption className="mv-sr">{g.table.caption}</caption>
+              <thead><tr>{g.table.head.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
+              <tbody>
+                {g.table.rows.map(({ cells: [first, ...rest], cite: ids }) => (
+                  <tr key={first}>
+                    <th scope="row">{first}</th>
+                    {rest.map((t, i) => <td key={i} data-label={g.table!.head[i + 1]}>{t}{i === rest.length - 1 && cite(ids.split(' '))}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {g.items.length > 0 && (
+          <div className="sg-items">
+            {g.items.map(i => <div key={i.h}><h3>{i.h}</h3><p>{i.text}{cite(i.cite)}</p></div>)}
+          </div>
+        )}
+        <p className="sg-note">{g.note}</p>
+      </div>
+    </section>
+  );
+}
+
+/** One tab per night shown on the page, then the credit line for the photos. */
+function recordTabs(slugs: readonly MediaSlug[]): RecordTab[] {
+  const out = { target: '_blank', rel: 'noopener' } as const;
+  const nights = [...new Set(slugs.map(s => media(s).event))];
+  return [
+    ...nights.map((id: EventId): RecordTab => {
+      const ev: EventInfo = NIGHTS[id];
+      return { id, tab: id === 'met' ? 'The Met' : ev.place.split(',')[0], rows: [
+        ['Event', ev.name],
+        ['Date', ev.date],
+        ['Venue', ev.place],
+        ['Address', ev.area],
+        ['Music', ev.story],
+        ...ev.entries.map((e): [string, ReactNode] => ['About the place', <>{ENTRIES[e].name}: {ENTRIES[e].note} <a href={ENTRIES[e].links[0].href} {...out}>{ENTRIES[e].links[0].label}</a></>]),
+        ['More', <a href={ev.href} {...(ev.external ? out : {})}>{ev.hrefLabel}</a>],
+      ] };
+    }),
+    { id: 'media', tab: 'Photos and video', rows: [
+      ['Performers', 'Julie Schatz, violin, keys and vocals; DJ DX, DJ'],
+      ['Credit', 'DJ DX / Soul Shades'],
+      ['Rights', '© 2026 DJ DX. All rights reserved.'],
+      ['Licensing', <a href="/media-license">Request a license</a>],
+      ['Please note', 'The venues, clients and organizations named on this page are not endorsing Soul Shades.'],
+    ] },
+  ];
+}
+
 // ── Layout ───────────────────────────────────────────────────────────────────
 function Body({ d }: { d: PageData }) {
   const openBooking = useBookingDialog();
-  const book = (e: React.MouseEvent<HTMLButtonElement>) => { e.currentTarget.focus(); openBooking(d.serviceId); };
+  const book = (e: React.MouseEvent<HTMLButtonElement>) => { e.currentTarget.focus(); openBooking(d.serviceId, d.eventType); };
+  const events = d.events ?? EVENTS;
+  const g = d.guide;
+  const shown: MediaSlug[] = g ? [...new Set([g.film, ...g.reel, ...events.map(ev => ev.photo)])] : events.map(ev => ev.photo);
+  const url = `${SITE}${d.path}`;
+  const og = g ? shareCard(g.card) : `${SITE}/og-image.jpg`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
+      ...(g ? [{
+        '@type': 'WebPage', '@id': `${url}#webpage`, url, name: d.title, description: d.description, inLanguage: 'en-US',
+        datePublished: '2026-12-19', dateModified: '2026-12-19',
+        isPartOf: { '@id': `${SITE}/#website` },
+        primaryImageOfPage: { '@type': 'ImageObject', url: SITE + d.hero.src, contentUrl: SITE + d.hero.src, caption: d.hero.alt },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+        mainEntity: { '@id': `${url}#service` },
+        about: { '@id': `${SITE}/#soulshades` },
+        mentions: [PEOPLE.julie, PEOPLE.djdx].map(p => ({ '@type': 'Person', '@id': p.id, name: p.name, url: p.href })),
+        citation: g.sources.map(s => s.href),
+      }] : []),
       {
         '@type': 'Service',
         '@id': `${SITE}${d.path}#service`,
@@ -413,9 +787,10 @@ function Body({ d }: { d: PageData }) {
         areaServed: ['New York', 'New Jersey', 'Connecticut'],
         offers: { '@type': 'Offer', priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: d.priceFrom, priceCurrency: 'USD' } },
       },
-      ...EVENTS.map(ev => mediaSchema(ev.photo, `${SITE}${d.path}`)).filter(Boolean),
+      ...shown.map(s => mediaSchema(s, url)).filter(Boolean),
       {
         '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Soul Shades', item: `${SITE}/` },
           { '@type': 'ListItem', position: 2, name: d.crumb, item: `${SITE}${d.path}` },
@@ -424,8 +799,8 @@ function Body({ d }: { d: PageData }) {
     ],
   };
 
-  return (
-    <article className="sp">
+  const page = (
+    <article className={g ? 'sp met' : 'sp'}>
       <Helmet>
         <title>{d.title}</title>
         <meta name="description" content={d.description} />
@@ -436,13 +811,14 @@ function Body({ d }: { d: PageData }) {
         <meta property="og:url" content={`${SITE}${d.path}`} />
         <meta property="og:title" content={d.title} />
         <meta property="og:description" content={d.description} />
-        <meta property="og:image" content={`${SITE}/og-image.jpg`} />
+        <meta property="og:image" content={og} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
+        {g && <meta property="og:image:alt" content={g.cardAlt} />}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={d.title} />
         <meta name="twitter:description" content={d.description} />
-        <meta name="twitter:image" content={`${SITE}/og-image.jpg`} />
+        <meta name="twitter:image" content={og} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
@@ -465,8 +841,20 @@ function Body({ d }: { d: PageData }) {
         </div>
       </header>
 
+      {g ? (
+        <div className="met-cols">
+          <div className="met-text">
+            {d.sections.map(s => <section key={s.h}><h2>{s.h}</h2>{s.body}</section>)}
+          </div>
+          <aside className="met-box" aria-label="At a glance">
+            <PanelFilm slug={g.film} />
+            <dl>{g.panel.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            <button type="button" className="ss-hero-btn" aria-haspopup="dialog" onClick={book}>Check Your Date</button>
+          </aside>
+        </div>
+      ) : (<>
       <dl className="sp-facts">
-        {d.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        {d.facts?.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
 
       <div className="sp-prose">
@@ -477,6 +865,7 @@ function Body({ d }: { d: PageData }) {
           </section>
         ))}
       </div>
+      </>)}
 
       <section className="sp-block" id="formats" aria-labelledby="sp-formats">
         <h2 id="sp-formats" className="sp-h2">{d.formatsTitle}</h2>
@@ -495,10 +884,22 @@ function Body({ d }: { d: PageData }) {
         <p className="sp-note">Prices are starting rates in US dollars. Your quote depends on the date, hours, location and production, and always arrives in writing.</p>
       </section>
 
+      {g && (
+        <section className="met-stills" id="photos" aria-labelledby="sp-photos">
+          <h2 id="sp-photos">{g.reelTitle}</h2>
+          <div className="met-reel">
+            {g.reel.map((s, i) => <MediaTile key={s} slug={s} className="cb-shot" sizes="(min-width: 901px) 280px, 70vw" delay={0.06 * i} />)}
+          </div>
+          <MediaNotes slugs={[g.film, ...g.reel]} />
+        </section>
+      )}
+
+      {g && <GuideSection g={g} />}
+
       <section className="sp-block" aria-labelledby="sp-events">
-        <h2 id="sp-events" className="sp-h2">Recent events</h2>
+        <h2 id="sp-events" className="sp-h2">{d.eventsTitle ?? 'Recent events'}</h2>
         <div className="sp-events">
-          {EVENTS.map(ev => (
+          {events.map(ev => (
             <article className="sp-event" key={ev.title}>
               <div className="sp-event-photo"><img {...responsive(media(ev.photo).src, '(min-width: 901px) 560px, 100vw')} alt={media(ev.photo).alt} loading="lazy" decoding="async" /></div>
               <div className="sp-event-body">
@@ -532,7 +933,7 @@ function Body({ d }: { d: PageData }) {
       </section>
 
       <section className="sp-block" aria-labelledby="sp-faq">
-        <h2 id="sp-faq" className="sp-h2">Questions planners ask</h2>
+        <h2 id="sp-faq" className="sp-h2">{d.faqTitle ?? 'Questions planners ask'}</h2>
         <dl className="sp-faq">
           {d.faqs.map(f => (
             <div key={f.q}><dt><h3>{f.q}</h3></dt><dd>{f.a}</dd></div>
@@ -542,8 +943,8 @@ function Body({ d }: { d: PageData }) {
 
       <section className="gig-cta sp-cta">
         <div>
-          <h2>Ready to check your date?</h2>
-          <p>Tell us about your event. We’ll confirm availability and send a written quote within 24–48 hours.</p>
+          <h2>{d.ctaTitle ?? 'Ready to check your date?'}</h2>
+          <p>{d.ctaText ?? 'Tell us about your event. We’ll confirm availability and send a written quote within 24–48 hours.'}</p>
         </div>
         <button type="button" className="ss-hero-btn" aria-haspopup="dialog" onClick={book}>Check Your Date</button>
       </section>
@@ -553,8 +954,11 @@ function Body({ d }: { d: PageData }) {
           <a key={r.href} href={r.href}><strong>{r.label}</strong><span>{r.note}</span></a>
         ))}
       </nav>
+
+      {g && <MetRecord title="Event and photo details" records={recordTabs(shown)} sources={g.sources} />}
     </article>
   );
+  return g ? <MediaGroup slugs={shown} label={`Soul Shades: ${d.crumb}, photos and video`}>{page}</MediaGroup> : page;
 }
 
 const make = (d: PageData) => function ServicePage() {
@@ -566,3 +970,6 @@ const make = (d: PageData) => function ServicePage() {
 export const DuoPage = make(DUO);
 export const CorporatePage = make(CORPORATE);
 export const WeddingPage = make(WEDDING);
+export const ResidencyPage = make(RESIDENCY);
+export const EstatePage = make(ESTATE);
+export const CampusPage = make(CAMPUS);

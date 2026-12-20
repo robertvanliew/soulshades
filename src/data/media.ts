@@ -107,7 +107,7 @@ export const ENTRIES: Record<string, Entry> = {
     id: 'hellskitchen',
     name: 'Hell’s Kitchen',
     meta: 'West Side of Midtown Manhattan',
-    note: 'The neighborhood runs to the Hudson River, which is the view behind the booth here.',
+    note: 'The neighborhood runs to the Hudson River, which is the view behind the DJ booth at The Glasshouse.',
     links: [{ label: 'Wikipedia', href: `${WIKI}Hell%27s_Kitchen,_Manhattan` }],
     schema: { '@type': 'Place', name: 'Hell’s Kitchen, Manhattan', sameAs: `${DATA}Q840133` },
   },

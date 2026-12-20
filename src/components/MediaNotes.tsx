@@ -5,16 +5,17 @@ import { creditOf, eventOf, media, type MediaSlug } from '../data/media';
    where they, and anyone who can't see the pictures, read the same facts. */
 export default function MediaNotes({ slugs }: { slugs: readonly MediaSlug[] }) {
   const ev = eventOf(media(slugs[0]));
+  const mixed = slugs.some(s => eventOf(media(s)) !== ev);
   return (
     <div className="mn">
       <h3>What’s in each photo and video</h3>
       <ul>
         {slugs.map(s => {
           const m = media(s);
-          return <li key={s}><strong>{m.cap}</strong><span>{m.alt}.{m.seconds ? ` Video, ${m.seconds} seconds.` : ''}</span></li>;
+          return <li key={s}><strong>{m.cap}</strong><span>{m.alt}.{m.seconds ? ` Video, ${m.seconds} seconds.` : ''}{mixed ? ` ${eventOf(m).place}, ${eventOf(m).date}.` : ''}</span></li>;
         })}
       </ul>
-      <p>Taken at {ev.place}, {ev.area}, on {ev.date}. Credit: {creditOf(media(slugs[0]))}. <a href="/media-license">How to use or license these</a>.</p>
+      <p>{mixed ? '' : `Taken at ${ev.place}, ${ev.area}, on ${ev.date}. `}Credit: {creditOf(media(slugs[0]))}. <a href="/media-license">How to use or license these</a>.</p>
     </div>
   );
 }
