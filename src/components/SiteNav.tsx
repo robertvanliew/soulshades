@@ -61,9 +61,10 @@ export default function SiteNav() {
         <ul className="nav-links">
           <li><a href="#about">About</a></li>
           <li><a href="#services">Services</a></li>
+          <li><a href="/corporate-event-entertainment-nyc">Corporate</a></li>
+          <li><a href="/wedding-dj-violin-duo-nyc">Weddings</a></li>
+          <li><a href="/performances">Performances</a></li>
           <li><a href="#catalog">Music</a></li>
-          <li><a href="#merch">Merch</a></li>
-          <li><a href="#viral">Viral</a></li>
           <li><a href="/epk">Press Kit</a></li>
           <li className="nav-stream-group">
             <a href="https://open.spotify.com/artist/2GES5fSFNcx25lv9RFcQjP?autoplay=true" target="_blank" rel="noopener noreferrer" className="nav-stream-btn" aria-label="Listen on Spotify">
@@ -117,6 +118,9 @@ export default function SiteNav() {
             <ul className="nav-drawer-links">
               <li><a href="#about" onClick={close}>About</a></li>
               <li><a href="#services" onClick={close}>Book the Roster</a></li>
+              <li><a href="/corporate-event-entertainment-nyc">Corporate Events</a></li>
+              <li><a href="/wedding-dj-violin-duo-nyc">Weddings</a></li>
+              <li><a href="/performances">Performances</a></li>
               <li><a href="#catalog" onClick={close}>Music Store</a></li>
               <li><a href="#merch" onClick={close}>Merch</a></li>
               <li><a href="#viral" onClick={close}>Viral Moments</a></li>

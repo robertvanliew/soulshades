@@ -80,6 +80,7 @@ const QUOTES = [
     photo: '/nautadutilh-soul-shades-violin-nyc.jpg',
     photoAlt: 'Julie Schatz playing violin beside the keyboard and DJ booth at NautaDutilh’s reception, 620 Loft & Garden rooftop, New York',
     focus: '50% 78%',
+    event: 'NautaDutilh reception · 620 Loft & Garden',
   },
   {
     text: "Your performance set the tone for our event, and the addition of the violin amplified our guests' experience and made the evening memorable.",
@@ -88,6 +89,17 @@ const QUOTES = [
     photo: '/nautadutilh-dj-dx-620-loft-garden-nyc.jpg',
     photoAlt: 'DJ DX in sunglasses and headphones beside his booth and keyboard on the 620 Loft & Garden rooftop, St. Patrick’s Cathedral behind',
     focus: '58% 62%',
+    event: 'NautaDutilh reception · 620 Loft & Garden',
+  },
+  {
+    // DJ DX played this one without Julie, so the card says so.
+    text: 'The music selection was well suited for the event, you read the crowd perfectly, and everyone had a great time.',
+    name: 'Senior Office Manager',
+    org: 'LS Power, on a DJ DX solo booking',
+    photo: '/ls-power-dj-dx-midtown-office-reception-nyc.jpg',
+    photoAlt: 'DJ DX in a plaid shirt and headphones mixing at a white booth, brass pendant lamps above and glass walls onto the Midtown skyline',
+    focus: '50% 50%',
+    event: 'LS Power reception · Midtown Manhattan',
   },
 ];
 
@@ -171,7 +183,7 @@ export default function Proof() {
                 transition={{ duration: reduce ? 0.2 : 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
               />
             </AnimatePresence>
-            <figcaption>NautaDutilh reception · 620 Loft &amp; Garden</figcaption>
+            <figcaption>{q.event}</figcaption>
           </figure>
         </Reveal>
       </div>

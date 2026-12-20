@@ -11,7 +11,7 @@ export const LIMITS = {
   email: { max: 254 },
   phone: { minDigits: 10, maxDigits: 15, max: 30 },
   location: { min: 3, max: 200 },
-  message: { min: 20, max: 2000, maxLinks: 1 },
+  message: { max: 2000, maxLinks: 1 },
   /** How far ahead we take bookings. */
   yearsAhead: 3,
 };
@@ -82,7 +82,7 @@ export function validateField(key: FieldKey, v: InquiryInput, now = new Date()):
       if (val.length > LIMITS.email.max || !EMAIL_RE.test(val)) return 'That email doesn’t look quite right. Please check it.';
       return;
     case 'phone': {
-      if (!val) return 'Please add a phone number in case we need to reach you quickly.';
+      if (!val) return; // optional
       if (!/^[\d\s()+.\-x]+$/i.test(val) || val.length > LIMITS.phone.max) return 'Please use numbers only, e.g. (212) 555-0148.';
       const n = digits(val).length;
       if (n < LIMITS.phone.minDigits) return 'That number looks short. Please include the area code.';
@@ -100,21 +100,19 @@ export function validateField(key: FieldKey, v: InquiryInput, now = new Date()):
       return;
     }
     case 'eventStartTime':
-      if (!val) return 'Please add a start time. An estimate is fine.';
-      return;
+      return; // optional
     case 'eventEndTime':
-      if (!val) return 'Please add an end time. An estimate is fine.';
+      if (!val) return; // optional
       if (val === v.eventStartTime.trim()) return 'The end time should be after the start time.';
       return;
     case 'location':
-      if (!val) return 'Please tell us the venue, or at least the city.';
+      if (!val) return; // optional
       if (val.length < LIMITS.location.min) return 'Please add a little more, e.g. the venue or city.';
       if (val.length > LIMITS.location.max) return 'Please shorten the location.';
       if (linkCount(val)) return 'Please type the venue name rather than a link.';
       return;
     case 'message': {
-      if (!val) return 'Tell us a little about your event.';
-      if (val.length < LIMITS.message.min) return 'A little more detail helps us quote accurately, such as guest count or the vibe you want.';
+      if (!val) return; // optional
       if (val.length > LIMITS.message.max) return `Please keep your message under ${LIMITS.message.max.toLocaleString()} characters.`;
       if (linkCount(val) > LIMITS.message.maxLinks) return 'To keep our inbox spam-free, please include no more than one link.';
       return;
@@ -122,7 +120,7 @@ export function validateField(key: FieldKey, v: InquiryInput, now = new Date()):
   }
 }
 
-export const FIELD_ORDER: FieldKey[] = ['name', 'email', 'phone', 'eventDate', 'eventStartTime', 'eventEndTime', 'eventType', 'location', 'message'];
+export const FIELD_ORDER: FieldKey[] = ['name', 'email', 'eventDate', 'eventType', 'message', 'phone', 'location', 'eventStartTime', 'eventEndTime'];
 
 export function validateAll(v: InquiryInput, now = new Date()): Errors {
   const errors: Errors = {};

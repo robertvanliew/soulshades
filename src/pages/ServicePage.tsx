@@ -84,8 +84,15 @@ const ANNA: Quote = {
   org: 'NautaDutilh New York P.C.',
 };
 
+// DJ DX's solo booking: for the corporate page, which also books him alone.
+const LS_POWER: Quote = {
+  text: 'The music selection was well suited for the event, you read the crowd perfectly, and everyone had a great time.',
+  name: 'Senior Office Manager',
+  org: 'LS Power, on a DJ DX solo booking',
+};
+
 const STEPS: [string, string][] = [
-  ['Send your date', 'Tell us the date, times, venue and the kind of event. It takes about two minutes.'],
+  ['Send your date', 'Tell us your name, email, date and the kind of event. Add the venue and times if you have them.'],
   ['Hear back in 24–48 hours', 'We confirm availability, recommend a format and send a written quote.'],
   ['Confirm in writing', 'A signed performance agreement secures the date. A certificate of insurance and W-9 are available on request.'],
 ];
@@ -253,7 +260,7 @@ const CORPORATE: PageData = {
     { name: 'DJ DX, solo', bestFor: 'Receptions, launches, holiday and office parties, with run-of-show planning.', price: 'From $2,800' },
     { name: 'Julie Schatz, solo violin or piano', bestFor: 'Client dinners, cocktail hours and galas, from background to feature performance.', price: 'From $1,200' },
   ],
-  quotes: [ANNA, SUE],
+  quotes: [ANNA, SUE, LS_POWER],
   faqs: [
     {
       q: 'How much does corporate event entertainment cost in NYC?',

@@ -40,7 +40,7 @@ const URL_RE = /(https?:\/\/|www\.)\S+/gi;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
-const LIMITS = { name: [2, 120], email: 254, phone: [10, 15, 30], location: [3, 200], message: [20, 2000, 1], yearsAhead: 3 } as const;
+const LIMITS = { name: [2, 120], email: 254, phone: [10, 15, 30], location: [3, 200], message: [0, 2000, 1], yearsAhead: 3 } as const;
 
 // High-confidence junk only: real clients never write these. Matches are
 // accepted silently (fake success) so spammers learn nothing.
@@ -54,6 +54,8 @@ const nyToday = (now = new Date()) => now.toLocaleDateString('en-CA', { timeZone
 type FieldErrors = Partial<Record<'name' | 'email' | 'phone' | 'eventType' | 'eventDate' | 'eventStartTime' | 'eventEndTime' | 'location' | 'message', string>>;
 
 export function validate(b: Record<string, unknown>, now = new Date()): FieldErrors {
+  // Required: name, email, event type and date. Everything else is optional,
+  // and checked only when it was filled in.
   const e: FieldErrors = {};
   const str = (k: string) => (typeof b[k] === 'string' ? (b[k] as string).trim() : '');
   const name = str('name'), email = str('email'), phone = str('phone'), eventType = str('eventType');
@@ -63,7 +65,7 @@ export function validate(b: Record<string, unknown>, now = new Date()): FieldErr
   if (name.length < LIMITS.name[0] || name.length > LIMITS.name[1] || (name.match(/\p{L}/gu) || []).length < 2 || linkCount(name) || /\d{3,}/.test(name)) e.name = 'Please enter your full name.';
   if (!email || email.length > LIMITS.email || !EMAIL_RE.test(email)) e.email = 'That email doesn’t look quite right. Please check it.';
   const digits = phone.replace(/\D/g, '').length;
-  if (!phone || phone.length > LIMITS.phone[2] || !/^[\d\s()+.\-x]+$/i.test(phone) || digits < LIMITS.phone[0] || digits > LIMITS.phone[1]) e.phone = 'Please enter a phone number with the area code.';
+  if (phone && (phone.length > LIMITS.phone[2] || !/^[\d\s()+.\-x]+$/i.test(phone) || digits < LIMITS.phone[0] || digits > LIMITS.phone[1])) e.phone = 'Please enter a phone number with the area code.';
   if (!EVENT_TYPES.includes(eventType)) e.eventType = 'Please choose the type of event.';
   const today = nyToday(now);
   const [ty, tm, td] = today.split('-');
@@ -71,11 +73,11 @@ export function validate(b: Record<string, unknown>, now = new Date()): FieldErr
   if (!DATE_RE.test(date) || !isRealDate(date)) e.eventDate = 'Please choose a valid date.';
   else if (date < today) e.eventDate = 'That date has already passed. Please choose an upcoming date.';
   else if (date > latest) e.eventDate = `We book up to ${LIMITS.yearsAhead} years ahead. Please choose an earlier date.`;
-  if (!TIME_RE.test(start)) e.eventStartTime = 'Please add a start time.';
-  if (!TIME_RE.test(end)) e.eventEndTime = 'Please add an end time.';
-  else if (end === start) e.eventEndTime = 'The end time should be after the start time.';
-  if (location.length < LIMITS.location[0] || location.length > LIMITS.location[1] || linkCount(location)) e.location = 'Please tell us the venue or city.';
-  if (message.length < LIMITS.message[0] || message.length > LIMITS.message[1]) e.message = 'Please tell us a little more about your event.';
+  if (start && !TIME_RE.test(start)) e.eventStartTime = 'Please add a start time.';
+  if (end && !TIME_RE.test(end)) e.eventEndTime = 'Please add an end time.';
+  else if (end && end === start) e.eventEndTime = 'The end time should be after the start time.';
+  if (location && (location.length < LIMITS.location[0] || location.length > LIMITS.location[1] || linkCount(location))) e.location = 'Please tell us the venue or city.';
+  if (message.length > LIMITS.message[1]) e.message = 'Please shorten your message.';
   else if (linkCount(message) > LIMITS.message[2]) e.message = 'To keep our inbox spam-free, please include no more than one link.';
   return e;
 }
@@ -151,14 +153,15 @@ const SERVICES: Record<string, { act: string; title: string }> = {
   'julie-violin-dj': { act: 'Julie Schatz', title: 'Hip-Hop & House Violin over a DJ' },
   'julie-corporate': { act: 'Julie Schatz', title: 'Corporate Events' },
 };
-const EVENT_TYPES = ['Wedding', 'Corporate Event', 'Private Party', 'Club / Venue Night', 'Birthday / Celebration', 'Sweet 16 / Quinceañera / Mitzvah', 'Other'];
+const EVENT_TYPES = ['Wedding', 'Corporate Event', 'Private Party', 'Club / Venue Night', 'Birthday / Celebration', 'Sweet 16 / Quinceañera / Mitzvah', 'Residency', 'College / University', 'Sports / Arena', 'Other'];
 
 export type Kind = 'wedding' | 'corporate' | 'venue' | 'party' | 'general';
 
 export function kindOf(serviceId: string, eventType: string): Kind {
   if (eventType === 'Wedding' || /wedding|ceremony/.test(serviceId)) return 'wedding';
   if (eventType === 'Corporate Event' || /corporate/.test(serviceId)) return 'corporate';
-  if (eventType === 'Club / Venue Night') return 'venue';
+  if (eventType === 'Club / Venue Night' || eventType === 'Residency') return 'venue';
+  if (eventType === 'College / University' || eventType === 'Sports / Arena') return 'general';
   if (eventType !== 'Other' && eventType !== '') return 'party';
   return 'general';
 }
@@ -231,6 +234,13 @@ export function prettyTime(hhmm: string): string {
   return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
 }
 
+/** "6:00 PM – 10:00 PM (4 hrs)", or whatever part of it was given; '' if neither. */
+export function timeLabel(start: string, end: string): string {
+  if (start && end) return `${prettyTime(start)} – ${prettyTime(end)} (${durationLabel(start, end)})`;
+  if (start) return `From ${prettyTime(start)}`;
+  return end ? `Until ${prettyTime(end)}` : '';
+}
+
 function durationLabel(start: string, end: string): string {
   const toMin = (t: string) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
   let mins = toMin(end) - toMin(start);
@@ -256,11 +266,13 @@ export function makeRef(now = new Date()): string {
 function calendarLink(o: { title: string; date: string; start: string; end: string; location: string; details: string }): string {
   const compact = (iso: string) => iso.replace(/-/g, '');
   const plusDay = (iso: string) => { const t = new Date(`${iso}T00:00:00Z`); t.setUTCDate(t.getUTCDate() + 1); return t.toISOString().slice(0, 10); };
-  const endDate = o.end <= o.start ? plusDay(o.date) : o.date;
+  // Without both times, hold the whole day.
+  const timed = !!o.start && !!o.end;
+  const endDate = !timed || o.end <= o.start ? plusDay(o.date) : o.date;
   const p = new URLSearchParams({
     action: 'TEMPLATE',
     text: o.title,
-    dates: `${compact(o.date)}T${o.start.replace(':', '')}00/${compact(endDate)}T${o.end.replace(':', '')}00`,
+    dates: timed ? `${compact(o.date)}T${o.start.replace(':', '')}00/${compact(endDate)}T${o.end.replace(':', '')}00` : `${compact(o.date)}/${compact(endDate)}`,
     ctz: 'America/New_York',
     location: o.location,
     details: o.details,
@@ -340,7 +352,7 @@ export function confirmationEmail(o: { ref: string; first: string; serviceId: st
   const svc = SERVICES[o.serviceId];
   const what = svc ? `${svc.act}: ${svc.title}` : (o.eventType && o.eventType !== 'Other' ? o.eventType : 'Your event');
   const date = prettyDate(o.eventDate);
-  const time = `${prettyTime(o.start)} – ${prettyTime(o.end)}`;
+  const time = timeLabel(o.start, o.end);
 
   const body = `
     ${label(`Reference ${o.ref}`)}
@@ -354,7 +366,7 @@ export function confirmationEmail(o: { ref: string; first: string; serviceId: st
             ['Inquiry', esc(what)],
             ...(svc && o.eventType !== 'Other' ? [['Occasion', esc(o.eventType)] as [string, string]] : []),
             ['Date', esc(date)],
-            ['Time', `${esc(time)} <span style="color:${C.muted};">(${esc(durationLabel(o.start, o.end))})</span>`],
+            ...(time ? [['Time', esc(time)] as [string, string]] : []),
           ])}
         </table>
       </td></tr>
@@ -415,7 +427,7 @@ export function confirmationEmail(o: { ref: string; first: string; serviceId: st
     '',
     `Inquiry: ${what}`,
     `Date: ${date}`,
-    `Time: ${time} (${durationLabel(o.start, o.end)})`,
+    ...(time ? [`Time: ${time}`] : []),
     '',
     'What happens next',
     ...next.steps.map(([t, d], i) => `${i + 1}. ${t}. ${d}`),
@@ -454,13 +466,14 @@ export function leadEmail(o: {
   const kindLabel = { wedding: 'Wedding', corporate: 'Corporate', venue: 'Venue night', party: 'Private event', general: 'General' }[o.kind];
   const received = (o.now ?? new Date()).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET';
   const telHref = o.phone.replace(/[^\d+]/g, '');
+  const time = timeLabel(o.start, o.end) || 'Not given';
 
   const replySubject = encodeURIComponent(`Re: Your Soul Shades inquiry · Ref. ${o.ref}`);
   const replyBody = encodeURIComponent(`Hi ${first},\n\nThank you for reaching out about ${prettyDate(o.eventDate)}. \n\n`);
   const cal = calendarLink({
     title: `HOLD: ${svc ? svc.title : o.eventType} · ${o.name.slice(0, 60)} (${o.ref})`,
     date: o.eventDate, start: o.start, end: o.end, location: o.location,
-    details: `${service}\n${o.name} · ${o.email} · ${o.phone}\nRef. ${o.ref}`,
+    details: `${service}\n${[o.name, o.email, o.phone].filter(Boolean).join(' · ')}\nRef. ${o.ref}`,
   });
 
   const chip = (t: string, strong = false) => `<span style="display:inline-block;margin:0 6px 6px 0;padding:5px 11px;border-radius:999px;font-family:${SANS};font-size:11px;font-weight:600;letter-spacing:0.6px;${strong ? `background:${C.ink};color:${C.tan};` : `background:${C.cream};color:${C.brown};`}">${t}</span>`;
@@ -485,12 +498,12 @@ export function leadEmail(o: {
           ${detailRows([
             ['Client', `<strong>${esc(o.name)}</strong>`],
             ['Email', `<a href="mailto:${esc(o.email)}" style="color:${C.brown};">${esc(o.email)}</a>`],
-            ['Phone', `<a href="tel:${esc(telHref)}" style="color:${C.brown};">${esc(o.phone)}</a>`],
+            ['Phone', telHref ? `<a href="tel:${esc(telHref)}" style="color:${C.brown};">${esc(o.phone)}</a>` : 'Not given'],
             ['Booking', esc(service)],
             ['Occasion', esc(o.eventType)],
             ['Date', esc(prettyDate(o.eventDate))],
-            ['Time', `${esc(prettyTime(o.start))} – ${esc(prettyTime(o.end))} <span style="color:${C.muted};">(${esc(durationLabel(o.start, o.end))})</span>`],
-            ['Location', esc(o.location)],
+            ['Time', esc(time)],
+            ['Location', esc(o.location || 'Not given')],
           ])}
         </table>
       </td></tr>
@@ -500,7 +513,7 @@ export function leadEmail(o: {
     ${label('In their words')}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
       <tr><td style="border-left:3px solid ${C.tan};padding:6px 0 6px 18px;font-family:${SERIF};font-size:16.5px;line-height:1.7;color:${C.ink};">
-        ${esc(o.message).replace(/\n/g, '<br>')}
+        ${esc(o.message || 'No message. Ask about the venue, times and guest count.').replace(/\n/g, '<br>')}
       </td></tr>
     </table>
 
@@ -522,13 +535,13 @@ export function leadEmail(o: {
     `${kindLabel} · ${prettyDate(o.eventDate)} · ${when}`,
     '',
     `Email: ${o.email}`,
-    `Phone: ${o.phone}`,
+    `Phone: ${o.phone || 'Not given'}`,
     `Occasion: ${o.eventType}`,
-    `Time: ${prettyTime(o.start)} – ${prettyTime(o.end)} (${durationLabel(o.start, o.end)})`,
-    `Location: ${o.location}`,
+    `Time: ${time}`,
+    `Location: ${o.location || 'Not given'}`,
     '',
     'In their words:',
-    o.message,
+    o.message || 'No message.',
     '',
     `Hold the date: ${cal}`,
     `Received ${received}${o.via === 'ai' ? ' via an AI assistant (MCP); no confirmation was sent to the client' : o.pageUrl ? ` via ${o.pageUrl}` : ''}`,
@@ -536,7 +549,7 @@ export function leadEmail(o: {
 
   return {
     subject: `${urgent ? '⚡ ' : ''}${o.via === 'ai' ? 'AI assistant · ' : ''}New inquiry: ${svc ? svc.title : o.eventType} · ${prettyDate(o.eventDate, 'short')} · ${o.name.slice(0, 60)} [${o.ref}]`,
-    html: shell({ title: `New inquiry ${o.ref}`, preheader: `${o.name} · ${service} · ${prettyDate(o.eventDate, 'short')} · ${o.location}`.slice(0, 140).replace(/[<>&"]/g, ''), body, footer }),
+    html: shell({ title: `New inquiry ${o.ref}`, preheader: `${o.name} · ${service} · ${prettyDate(o.eventDate, 'short')}${o.location ? ` · ${o.location}` : ''}`.slice(0, 140).replace(/[<>&"]/g, ''), body, footer }),
     text,
   };
 }
@@ -765,10 +778,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const errors = isMessage ? validateMessage(body) : validate(body);
   if (Object.keys(errors).length) return res.status(400).json({ error: 'Invalid input', errors });
 
-  const name = String(body.name).trim(), email = String(body.email).trim(), phone = String(body.phone).trim();
+  const opt = (k: string) => (typeof body[k] === 'string' ? (body[k] as string).trim() : '');
+  const name = String(body.name).trim(), email = String(body.email).trim(), phone = opt('phone');
   const eventType = String(body.eventType), eventDate = String(body.eventDate);
-  const start = String(body.eventStartTime), end = String(body.eventEndTime);
-  const location = isMessage ? '' : String(body.location).trim(), message = String(body.message).trim();
+  const start = opt('eventStartTime'), end = opt('eventEndTime');
+  const location = isMessage ? '' : opt('location'), message = opt('message');
 
   // Silent drops: honeypot filled, sent too fast, or obvious spam content.
   const elapsed = body.elapsedMs;

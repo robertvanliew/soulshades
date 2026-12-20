@@ -6365,3 +6365,22 @@ html { scrollbar-width: auto; scrollbar-color: #8A6240 #0f0b07; }
 @media (min-width: 901px) {
   .ss-hero-credit { position: absolute; right: var(--hero-gutter); bottom: 28px; padding: 0; }
 }
+
+/* What we are, in one line, under the wordmark. */
+.ss-hero-what { max-width: 34ch !important; margin: 0 auto 14px; font-size: 18px; line-height: 1.45; font-weight: 500; color: var(--text-1); text-wrap: balance; }
+@media (min-width: 901px) { .ss-hero-what { margin: 0 0 14px; font-size: 22px; } }
+.ss-page .ss-hero-what + .ss-hero-motto { margin-bottom: 28px; }
+
+/* Between a tablet and a laptop the page links need the room more than the
+   streaming icons do; those are also in the footer. */
+@media (min-width: 901px) and (max-width: 1080px) { .nav-stream-group { display: none; } }
+
+/* Booking form: only four fields are required, the rest wait behind a toggle. */
+.form-optional { font-weight: 400; color: var(--text-3); letter-spacing: 0; text-transform: none; }
+.form-more { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.form-more summary { display: flex; align-items: center; gap: 8px; min-height: 52px; font-size: 15px; font-weight: 500; color: var(--text-1); cursor: pointer; list-style: none; }
+.form-more summary::-webkit-details-marker { display: none; }
+.form-more summary::after { content: '+'; margin-left: auto; font-size: 22px; font-weight: 400; line-height: 1; color: var(--gold); }
+.form-more[open] summary::after { content: '–'; }
+.form-more summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.form-more-in { display: flex; flex-direction: column; gap: 24px; padding: 12px 0 28px; }

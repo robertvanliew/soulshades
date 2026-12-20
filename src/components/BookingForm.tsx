@@ -91,6 +91,11 @@ const Send = () => (
   </svg>
 );
 
+const Optional = () => <span className="form-optional">(optional)</span>;
+
+/* Optional fields behind "Add venue, times or phone". */
+const MORE_FIELDS: FieldKey[] = ['phone', 'location', 'eventStartTime', 'eventEndTime'];
+
 const LABELS: Record<FieldKey, string> = {
   name: 'Full name', email: 'Email', phone: 'Phone', eventType: 'Event type', eventDate: 'Event date',
   eventStartTime: 'Start time', eventEndTime: 'End time', location: 'Location', message: 'About your event',
@@ -112,6 +117,7 @@ export default function BookingForm({ autoFocus = false, initialService = '' }: 
   const [duplicate, setDuplicate] = useState(false);
   const [token, setToken] = useState<string | null>(null);
   const [botCheckDown, setBotCheckDown] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const turnstile = useRef<TurnstileHandle>(null);
   const mountedAt = useRef(Date.now());
 
@@ -148,6 +154,9 @@ export default function BookingForm({ autoFocus = false, initialService = '' }: 
 
   const focusField = (k: FieldKey) => {
     const el = formRef.current?.querySelector<HTMLElement>(`#${CSS.escape(id(k))}`);
+    // A closed <details> can't take focus: open it first.
+    const more = el?.closest('details');
+    if (more && MORE_FIELDS.includes(k)) { more.open = true; setMoreOpen(true); }
     el?.focus();
     el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   };
@@ -244,18 +253,6 @@ export default function BookingForm({ autoFocus = false, initialService = '' }: 
 
       {banner && <div className="form-notice" role="alert">{banner}</div>}
 
-      <div className="form-field">
-        <label htmlFor={id('service')}>What would you like to book?</label>
-        <select id={id('service')} value={fields.service} onChange={e => set('service', e.target.value)}>
-          <option value="">Not sure yet, recommend the right fit</option>
-          {SERVICE_OPTIONS.map(g => (
-            <optgroup key={g.group} label={g.group}>
-              {g.options.map(o => <option key={o.id} value={o.id}>{o.label}</option>)}
-            </optgroup>
-          ))}
-        </select>
-      </div>
-
       <div className="form-row">
         <div className="form-field">
           <label htmlFor={id('name')}>{LABELS.name}</label>
@@ -279,32 +276,10 @@ export default function BookingForm({ autoFocus = false, initialService = '' }: 
 
       <div className="form-row">
         <div className="form-field">
-          <label htmlFor={id('phone')}>{LABELS.phone}</label>
-          <input {...fieldProps('phone')} type="tel" name="tel" autoComplete="tel" inputMode="tel" placeholder="(212) 555-0148" maxLength={LIMITS.phone.max} required value={fields.phone} onChange={e => set('phone', e.target.value)} />
-          <Err k="phone" />
-        </div>
-        <div className="form-field">
           <label htmlFor={id('eventDate')}>{LABELS.eventDate}</label>
           <input {...fieldProps('eventDate')} type="date" min={today} max={latest} required value={fields.eventDate} onChange={e => set('eventDate', e.target.value)} />
           <Err k="eventDate" />
         </div>
-      </div>
-
-      <div className="form-row">
-        <div className="form-field">
-          <label htmlFor={id('eventStartTime')}>{LABELS.eventStartTime}</label>
-          <input {...fieldProps('eventStartTime')} type="time" step={900} required value={fields.eventStartTime} onChange={e => set('eventStartTime', e.target.value)} />
-          <Err k="eventStartTime" />
-        </div>
-        <div className="form-field">
-          <label htmlFor={id('eventEndTime')}>{LABELS.eventEndTime}</label>
-          <input {...fieldProps('eventEndTime')} type="time" step={900} required value={fields.eventEndTime} onChange={e => set('eventEndTime', e.target.value)} />
-          <Err k="eventEndTime" />
-          {overnight && !errors.eventEndTime && <p className="field-hint" id={id('eventEndTime-hint')}>Ends after midnight, the following morning.</p>}
-        </div>
-      </div>
-
-      <div className="form-row">
         <div className="form-field">
           <label htmlFor={id('eventType')}>{LABELS.eventType}</label>
           <select {...fieldProps('eventType')} required value={fields.eventType} onChange={e => { set('eventType', e.target.value); setTouched(t => ({ ...t, eventType: true })); setErrors(er => ({ ...er, eventType: undefined })); }}>
@@ -315,25 +290,67 @@ export default function BookingForm({ autoFocus = false, initialService = '' }: 
             <option>Club / Venue Night</option>
             <option>Birthday / Celebration</option>
             <option>Sweet 16 / Quinceañera / Mitzvah</option>
+            <option>Residency</option>
+            <option>College / University</option>
+            <option>Sports / Arena</option>
             <option>Other</option>
           </select>
           <Err k="eventType" />
         </div>
-        <div className="form-field">
-          <label htmlFor={id('location')}>Event location</label>
-          <input {...fieldProps('location')} type="text" autoComplete="off" placeholder="Venue name, city, state" maxLength={LIMITS.location.max} required value={fields.location} onChange={e => set('location', e.target.value)} />
-          <Err k="location" />
-        </div>
       </div>
 
       <div className="form-field">
-        <label htmlFor={id('message')}>Tell us about your event</label>
-        <textarea {...fieldProps('message')} placeholder="Guest count, the atmosphere you want, any special moments or requests…" maxLength={LIMITS.message.max} required value={fields.message} onChange={e => set('message', e.target.value)} />
+        <label htmlFor={id('message')}>Tell us about your event <Optional /></label>
+        <textarea {...fieldProps('message')} placeholder="Guest count, the atmosphere you want, any special moments or requests…" maxLength={LIMITS.message.max} value={fields.message} onChange={e => set('message', e.target.value)} />
         <Err k="message" />
         {msgLen > LIMITS.message.max * 0.8 && (
           <p className="field-hint field-count" id={id('message-hint')} aria-live="polite">{msgLen.toLocaleString()} / {LIMITS.message.max.toLocaleString()}</p>
         )}
       </div>
+
+      <details className="form-more" open={moreOpen} onToggle={e => setMoreOpen(e.currentTarget.open)}>
+        <summary>Add venue, times or phone <Optional /></summary>
+        <div className="form-more-in">
+          <div className="form-field">
+            <label htmlFor={id('service')}>What would you like to book?</label>
+            <select id={id('service')} value={fields.service} onChange={e => set('service', e.target.value)}>
+              <option value="">Not sure yet, recommend the right fit</option>
+              {SERVICE_OPTIONS.map(g => (
+                <optgroup key={g.group} label={g.group}>
+                  {g.options.map(o => <option key={o.id} value={o.id}>{o.label}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-row">
+            <div className="form-field">
+              <label htmlFor={id('location')}>Event location</label>
+              <input {...fieldProps('location')} type="text" autoComplete="off" placeholder="Venue name, city, state" maxLength={LIMITS.location.max} value={fields.location} onChange={e => set('location', e.target.value)} />
+              <Err k="location" />
+            </div>
+            <div className="form-field">
+              <label htmlFor={id('phone')}>{LABELS.phone}</label>
+              <input {...fieldProps('phone')} type="tel" name="tel" autoComplete="tel" inputMode="tel" placeholder="(212) 555-0148" maxLength={LIMITS.phone.max} value={fields.phone} onChange={e => set('phone', e.target.value)} />
+              <Err k="phone" />
+            </div>
+          </div>
+
+          <div className="form-row">
+            <div className="form-field">
+              <label htmlFor={id('eventStartTime')}>{LABELS.eventStartTime}</label>
+              <input {...fieldProps('eventStartTime')} type="time" step={900} value={fields.eventStartTime} onChange={e => set('eventStartTime', e.target.value)} />
+              <Err k="eventStartTime" />
+            </div>
+            <div className="form-field">
+              <label htmlFor={id('eventEndTime')}>{LABELS.eventEndTime}</label>
+              <input {...fieldProps('eventEndTime')} type="time" step={900} value={fields.eventEndTime} onChange={e => set('eventEndTime', e.target.value)} />
+              <Err k="eventEndTime" />
+              {overnight && !errors.eventEndTime && <p className="field-hint" id={id('eventEndTime-hint')}>Ends after midnight, the following morning.</p>}
+            </div>
+          </div>
+        </div>
+      </details>
 
       <Turnstile ref={turnstile} onToken={setToken} onUnavailable={() => setBotCheckDown(true)} />
 
