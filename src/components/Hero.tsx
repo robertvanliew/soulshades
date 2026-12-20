@@ -41,6 +41,7 @@ export default function Hero() {
           ))}
         </div>
       </div>
+      <p className="ss-hero-credit">Photo: Morgan Kropilak</p>
     </header>
   );
 }

@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
    their normal menu: taking that away would annoy visitors for nothing. */
 const onMedia = (e: MouseEvent) => {
   const t = e.target as Element | null;
-  if (!t || t.closest?.('input, textarea, p a, figcaption, .mv-panel')) return false;
+  if (!t || t.closest?.('input, textarea, p a, figcaption a, .mv-panel')) return false;
   return document.elementsFromPoint(e.clientX, e.clientY).some(el => el instanceof HTMLImageElement || el instanceof HTMLVideoElement);
 };
 

@@ -16,8 +16,8 @@ const KIT = {
 };
 
 /* /epk: the electronic press kit. One page a planner, venue or journalist can
-   take everything from: bios to quote, fast facts, photos and logos to
-   download, recent events, client quotes, where to listen, and who to email.
+   take everything from: bios to quote, fast facts, photos to
+   request, logos to download, recent events, client quotes, where to listen, and who to email.
 
    Facts only. Everything here is already stated on the site (About,
    src/data/roster.ts, the event write-ups, public/llms.txt). Keep them in
@@ -34,6 +34,9 @@ const SHORT_BIO =
   'Formed in 2024, they blend Deep House, Afro House, Jazz, R&B and Hip-Hop, playing DJ sets with live violin, ' +
   'vocals and keys over the mix. With 14 releases, more than 10 million views across TikTok and Instagram and a ' +
   'blend featured by Ninja Tune, they play clubs, corporate events, weddings and private parties in New York and worldwide.';
+
+/** Fills in the request form, so the sender only adds the details. */
+const photoRequest = (caption: string) => `I’d like to use this photo: ${caption}\n\nWhere it will appear: \nDates: \nOrganization: `;
 
 const PHOTOS: { src: string; alt: string; caption: string }[] = [
   { src: '/ss-hero.jpg', alt: 'Soul Shades in profile wearing sunglasses and dark coats: DJ DX, left, and Julie Schatz, right', caption: 'Soul Shades, DJ DX and Julie Schatz' },
@@ -63,8 +66,6 @@ const LISTEN: [string, string][] = [
   ['Bandcamp', 'https://soulshadesmusic.bandcamp.com/'],
 ];
 
-const fileName = (src: string) => src.split('/').pop() as string;
-
 function Body() {
   const openBooking = useBookingDialog();
   const book = (e: React.MouseEvent<HTMLButtonElement>) => { e.currentTarget.focus(); openBooking('duo-dj-violin'); };
@@ -81,7 +82,7 @@ function Body() {
         isPartOf: { '@id': `${SITE}/#website` },
         about: { '@id': `${SITE}/#soulshades` },
         mainEntity: { '@id': `${SITE}/#soulshades` },
-        primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/ss-hero.jpg` },
+        primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/soul-shades-dj-dx-julie-schatz-press-kit.jpg`, creditText: 'Morgan Kropilak', creator: { '@type': 'Person', name: 'Morgan Kropilak' } },
       },
       {
         '@type': 'BreadcrumbList',
@@ -124,17 +125,20 @@ function Body() {
           <p className="ss-section-label">Electronic Press Kit</p>
           <h1 className="sp-h1">Soul Shades <span>Press Kit</span></h1>
           <p className="sp-lead">
-            Bios, fast facts, photos and logos for press, promoters, venues and event planners. Everything on this
-            page is free to use when writing about or promoting Soul Shades.
+            Bios, fast facts, photos and logos for press, promoters, venues and event planners. The bios, facts and logos
+            are free to use when writing about or promoting Soul Shades. Photos are available on request.
           </p>
           <div className="sp-actions">
             <a href={KIT.href} download={KIT.file} className="ss-hero-btn"><DownloadIcon /> Download press kit</a>
             <a href="#photos" className="ss-hero-btn ss-hero-btn--ghost">Photos &amp; logos</a>
           </div>
         </div>
-        <div className="sp-hero-photo">
-          <img {...responsive('/ss-hero.jpg', '(min-width: 901px) 520px, 100vw')} alt="Soul Shades in profile wearing sunglasses and dark coats: DJ DX, left, and Julie Schatz, right" style={{ objectPosition: '62% 28%' }} fetchPriority="high" />
-        </div>
+        <figure className="epk-hero-figure">
+          <div className="sp-hero-photo">
+            <img {...responsive('/soul-shades-dj-dx-julie-schatz-press-kit.jpg', '(min-width: 901px) 520px, 100vw')} alt="DJ DX in a black tuxedo with a red rose and Julie Schatz in a white dress and veil, the New York duo Soul Shades, laughing together" style={{ objectPosition: '50% 6%' }} fetchPriority="high" />
+          </div>
+          <figcaption>Photo: Morgan Kropilak</figcaption>
+        </figure>
       </header>
 
       <dl className="sp-facts">
@@ -222,7 +226,7 @@ function Body() {
 
       <section className="sp-block" id="photos" aria-labelledby="epk-photos">
         <h2 id="epk-photos" className="sp-h2">Press photos</h2>
-        <p className="sp-note epk-note">Web resolution. For print-resolution files, email <MailLink to="hello@soulshadesmusic.com" topic="press" />.</p>
+        <p className="sp-note epk-note">Choose a photo and tell us where it will appear. We reply within 24–48 hours.</p>
         <ul className="epk-photos">
           {PHOTOS.map(p => (
             <li key={p.src}>
@@ -230,7 +234,7 @@ function Body() {
                 <img {...responsive(p.src, p.src.includes('violin-cathedral') ? '(min-width: 901px) 1380px, 300vw' : '(min-width: 901px) 420px, (min-width: 521px) 50vw, 100vw')} alt={p.alt} loading="lazy" decoding="async" />
                 <figcaption>
                   <span>{p.caption}</span>
-                  <a href={p.src} download={fileName(p.src)} aria-label={`Download photo: ${p.caption}`}>Download</a>
+                  <MailLink topic="license" message={photoRequest(p.caption)} aria-label={`Request this photo: ${p.caption}`}>Request this photo</MailLink>
                 </figcaption>
               </figure>
             </li>

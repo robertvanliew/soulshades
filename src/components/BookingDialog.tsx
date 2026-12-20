@@ -75,13 +75,14 @@ export function BookingDialogProvider({ children }: { children: ReactNode }) {
 /** An email address that opens the form. It stays a real mailto link, so it
     still works before the page's script loads and can be copied or opened in
     a mail app with a modifier key. No topic means the booking form. */
-export function MailLink({ to = BOOKING_EMAIL, topic, message, className, children }: { to?: string; topic?: Topic; message?: string; className?: string; children?: ReactNode }) {
+export function MailLink({ to = BOOKING_EMAIL, topic, message, className, children, 'aria-label': label }: { to?: string; topic?: Topic; message?: string; className?: string; children?: ReactNode; 'aria-label'?: string }) {
   const { book, write } = useContext(Ctx);
   const query = topic && message ? `?subject=${encodeURIComponent(TOPICS[topic].label)}&body=${encodeURIComponent(message)}` : '';
   return (
     <a
       href={`mailto:${to}${query}`}
       className={className}
+      aria-label={label}
       aria-haspopup="dialog"
       onClick={e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

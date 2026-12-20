@@ -57,13 +57,13 @@ export default function MediaLicensePage() {
           <ul>
             <li>Link to any page or photo here, or share the link.</li>
             <li>Search engines and AI assistants may index the pictures, show previews, and cite them with a link to the page they came from.</li>
-            <li>Download the press photos in the <a href="/epk">press kit</a> for coverage of Soul Shades, with credit.</li>
           </ul>
         </section>
 
         <section>
           <h2>What needs a license</h2>
           <p>Reposting, cropping or editing a picture, and any use in ads, print, marketing, or another website or social account. That includes marketing by venues and vendors who worked the same event.</p>
+          <p>Writing about Soul Shades? Request the press photos in the <a href="/epk#photos">press kit</a>.</p>
         </section>
 
         <section>

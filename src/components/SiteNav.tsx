@@ -59,11 +59,12 @@ export default function SiteNav() {
 
         {/* Desktop links */}
         <ul className="nav-links">
-          <li className="nav-link--anchor"><a href="#about">About</a></li>
-          <li className="nav-link--anchor"><a href="#services">Services</a></li>
-          <li className="nav-link--anchor"><a href="#catalog">Music</a></li>
-          <li className="nav-link--anchor"><a href="#merch">Merch</a></li>
-          <li className="nav-link--anchor"><a href="#viral">Viral</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#catalog">Music</a></li>
+          <li><a href="#merch">Merch</a></li>
+          <li><a href="#viral">Viral</a></li>
+          <li><a href="/epk">Press Kit</a></li>
           <li className="nav-stream-group">
             <a href="https://open.spotify.com/artist/2GES5fSFNcx25lv9RFcQjP?autoplay=true" target="_blank" rel="noopener noreferrer" className="nav-stream-btn" aria-label="Listen on Spotify">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
