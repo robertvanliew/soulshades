@@ -201,6 +201,8 @@ export type Media = {
       One sentence, no keyword lists (Google treats those as spam). */
   alt: string;
   cap: string;
+  /** The story panel: two or three short paragraphs, confirmed facts only. */
+  story?: readonly string[];
   event: EventId;
   people?: PersonId[];
   /** Where things are in the frame, in % from the left and top. */
@@ -213,61 +215,107 @@ export const MEDIA = {
     kind: 'img', src: WIDE, w: 1536, h: 864, event: 'met',
     alt: 'Guests in evening wear under the gilded statue of Diana and the lit bank facade at Baron Capital’s holiday party, Charles Engelhard Court, The Met',
     cap: 'The holiday party under Diana',
+    story: [
+      'Baron Capital’s holiday party gathered here, on the open floor below the gilded Diana, with an old Wall Street bank front lit up behind her.',
+      'The music came from the far end of the court. DJ DX played from a booth across the reflecting pool, and Julie Schatz carried her violin out among the guests. Nothing had to be built in front of the art.',
+    ],
     points: [{ x: 26, y: 27, entry: 'diana' }, { x: 47, y: 22, entry: 'bank' }],
   },
   'live-violin-in-the-court': {
     kind: 'video', src: '/videos/met-museum-live-violin-julie-schatz.mp4', preview: '/videos/met-museum-live-violin-julie-schatz-preview.mp4', poster: '/met-museum-live-violin-julie-schatz-poster.jpg', w: 720, h: 1280, seconds: 22, uploaded: '2026-12-18', event: 'met', people: ['julie'],
     alt: 'Violinist Julie Schatz playing live beside the reflecting pool at The Met’s Engelhard Court, with sculpture and seated holiday party guests behind her',
     cap: 'Julie Schatz, live violin',
+    story: [
+      'Julie wasn’t tied to a stage. She walked the court and played beside the tables and along the edge of the pool, so the violin arrived up close, a few guests at a time.',
+      'DJ DX kept the set going from the booth while she moved. That is how the duo works: the records hold the room together, and the violin goes to meet people.',
+      'Turn the sound on for this one.',
+    ],
   },
   'violin-by-the-reflecting-pool': {
     kind: 'video', src: '/videos/met-museum-violin-by-the-reflecting-pool.mp4', preview: '/videos/met-museum-violin-by-the-reflecting-pool-preview.mp4', poster: '/met-museum-violin-by-the-reflecting-pool-poster.jpg', w: 720, h: 1280, seconds: 16, uploaded: '2026-12-18', event: 'met', people: ['julie'],
     alt: 'Julie Schatz playing violin at the edge of The Met’s Engelhard Court reflecting pool, with bronze fountains, the gilded Diana and the bank facade behind her',
     cap: 'By the pool, with Diana behind',
+    story: [
+      'The reflecting pool lies between the booth and the party. Julie played along its edge, with bronze fountains beside her and Diana over her shoulder.',
+      'From here she could face either end of the court: DJ DX behind the pool, or the guests under the statue.',
+    ],
     points: [{ x: 24, y: 14, entry: 'diana' }, { x: 62, y: 10, entry: 'bank' }],
   },
   'from-the-violin-to-the-party': {
     kind: 'video', src: '/videos/met-museum-violin-holiday-reception.mp4', preview: '/videos/met-museum-violin-holiday-reception-preview.mp4', poster: '/met-museum-violin-holiday-reception-poster.jpg', w: 720, h: 1280, seconds: 27, uploaded: '2026-12-18', event: 'met', people: ['julie'],
     alt: 'Slow pan across The Met’s Engelhard Court, from Julie Schatz on violin by the pool to holiday party guests gathered under the gilded Diana',
     cap: 'From the violin to the party',
+    story: [
+      'One slow turn shows how the night was laid out. It starts on Julie at the pool and ends with the guests gathered under Diana.',
+      'A violinist who can walk doesn’t need a platform, and in a sculpture court that matters. The view stays open and the music still reaches people.',
+    ],
   },
   'the-booth-under-the-loggia': {
     kind: 'video', src: '/videos/met-museum-dj-booth-tiffany-loggia.mp4', preview: '/videos/met-museum-dj-booth-tiffany-loggia-preview.mp4', poster: '/met-museum-dj-booth-tiffany-loggia-poster.jpg', w: 1080, h: 1920, seconds: 28, uploaded: '2026-12-18', event: 'met', people: ['djdx'],
     alt: 'Walk around the reflecting pool to DJ DX mixing at a white booth under the Tiffany loggia, with stained glass windows behind him, at The Met',
     cap: 'Around the pool to the booth',
+    story: [
+      'Follow the edge of the pool and you reach the booth. It stood under the Tiffany loggia, between columns topped with glass flowers, with stained glass glowing behind it.',
+      'DJ DX played from here, with the water between him and the party.',
+    ],
   },
   'violin-facing-the-court': {
     kind: 'img', src: '/met-museum-live-violin-engelhard-court.jpg', w: 1536, h: 2048, event: 'met', people: ['julie'],
     alt: 'Julie Schatz from behind, playing violin beside the reflecting pool and facing the sculpture and bank facade of The Met’s Engelhard Court',
     cap: 'What Julie saw from the pool edge',
+    story: [
+      'This is the performer’s view. Julie is facing the court, with the sculpture spread out in front of her and the bank facade closing off the far end.',
+      'The party was at that far end. Everything she played from this spot crossed the room towards it.',
+    ],
     points: [{ x: 68, y: 52, person: 'julie' }, { x: 13, y: 26, entry: 'bank' }],
   },
   'booth-and-tiffany-windows': {
     kind: 'img', src: LOGGIA, w: 2400, h: 3200, event: 'met', people: ['djdx'],
     alt: 'DJ DX at a white booth between the flower-topped columns of the Tiffany loggia at The Met, with stained glass behind and a winged bronze fountain in the pool',
     cap: 'The booth under the loggia',
+    story: [
+      'The columns once stood at the entrance to Louis Comfort Tiffany’s own house on Long Island. For one night they framed a DJ booth.',
+      'The booth was plain white, so it sat quietly among the stone and glass. DJ DX played from between the columns while Julie walked the room with her violin.',
+      'The round markers on the photo show you what is what.',
+    ],
     points: [{ x: 34, y: 18, entry: 'loggia' }, { x: 78, y: 41, entry: 'window' }, { x: 45, y: 47, person: 'djdx' }],
   },
   'view-from-the-decks': {
     kind: 'img', src: '/met-museum-engelhard-court-diana-holiday-party.jpg', w: 1536, h: 2048, event: 'met',
     alt: 'View over DJ DX’s laptop across the reflecting pool to holiday party guests and the gilded Diana in The Met’s Engelhard Court',
     cap: 'The view from the decks',
+    story: [
+      'Past the laptop and across the water, this is what DJ DX had in front of him: the pool, then the guests, then Diana above them.',
+      'A DJ reads a room by watching it. Here that meant looking the full length of a museum court.',
+    ],
     points: [{ x: 26, y: 22, entry: 'diana' }, { x: 38, y: 13, entry: 'bank' }],
   },
   'dj-dx-at-the-met': {
     kind: 'img', src: '/met-museum-dj-dx-engelhard-court.jpg', w: 2400, h: 3200, event: 'met', people: ['djdx'],
     alt: 'DJ DX in a white shirt mixing at a white DJ booth beside a flower-topped Tiffany column and stained glass windows at The Met',
     cap: 'DJ DX at the booth',
+    story: [
+      'DJ DX at work, a Tiffany column on one side and stained glass behind him.',
+      'He ran the music while Julie was out in the room with her violin, so the duo played from two places at once.',
+    ],
   },
   'the-met-christmas-tree': {
     kind: 'img', src: '/met-museum-christmas-tree-2026.jpg', w: 1536, h: 2048, event: 'met',
     alt: 'The Met’s 2026 Christmas tree hung with angels above a Nativity scene, in front of a tall iron choir screen',
     cap: 'The museum’s tree, on the way in',
+    story: [
+      'The museum’s 2026 Christmas tree, hung with angels above a Nativity scene, in front of a tall iron choir screen.',
+      'We passed it on the way to the party.',
+    ],
   },
   'the-met-at-night': {
     kind: 'img', src: '/met-museum-fifth-avenue-at-night.jpg', w: 2400, h: 3200, event: 'met',
     alt: 'The columned Fifth Avenue entrance of The Metropolitan Museum of Art lit gold at night, above its front steps',
     cap: 'The museum from Fifth Avenue',
+    story: [
+      'The front of the museum at night, lit gold above the steps.',
+      'The Charles Engelhard Court is inside, at the entrance to the American Wing.',
+    ],
   },
 
   'hutong-violin-over-the-set': {
