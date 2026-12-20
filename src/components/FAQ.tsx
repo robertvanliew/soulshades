@@ -21,6 +21,10 @@ const FAQS = [
     a: 'Yes. Soul Shades plays weddings, corporate receptions, private parties, birthdays, and club and venue nights. They are based in New York and available worldwide. Send a booking inquiry on this site and they reply within 24–48 hours.',
   },
   {
+    q: 'Where can I hire Soul Shades for live music?',
+    a: 'Soul Shades is live music for hire in New York City, Westchester, Long Island, Northern New Jersey and Fairfield County, Connecticut, and travels further by arrangement. Hosts book the duo as the entertainment for corporate events, private parties and weddings: live violin and keys for cocktail hour, then a DJ set with violin for dancing.',
+  },
+  {
     q: 'How much does it cost to book Soul Shades?',
     a: 'The DJ + live violin duo starts at $3,500, and the violin and piano duo starts at $2,875 for a wedding ceremony. DJ DX on his own starts at $2,800, and Julie Schatz solo starts at $725 for a ceremony. The final quote depends on the date, hours, location and production, and every inquiry gets a written quote.',
   },

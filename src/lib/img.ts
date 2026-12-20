@@ -6,7 +6,7 @@ import manifest from '../data/images.json';
    WebP versions, so the large originals only serve old links and share
    previews.
 
-     <img {...responsive('/ss-hero.jpg', '(min-width: 901px) 62vw, 100vw')} alt="…" />  */
+     <img {...responsive('/soul-shades-dj-dx-julie-schatz-lakeside.jpg', '(min-width: 901px) 62vw, 100vw')} alt="…" />  */
 
 type Entry = [path: string, width: number];
 const M = manifest as unknown as Record<string, Entry[]>;

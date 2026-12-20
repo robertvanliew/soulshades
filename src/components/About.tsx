@@ -41,7 +41,7 @@ export default function About() {
             </p>
           </div>
           <div>
-            <p className="about-pull">Blending genres, creating moods.</p>
+            <p className="about-pull">From cocktail hour to the last dance.</p>
             <p>
               Fourteen releases in, with more than 10 million views across TikTok and Instagram and a remix
               featured by Ninja Tune, Soul Shades plays clubs, corporate receptions and private events in New

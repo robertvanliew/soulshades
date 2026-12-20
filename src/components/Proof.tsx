@@ -74,6 +74,16 @@ function StatCard({ s, n, progress, still }: { s: Stat; n: number; progress: Mot
 
 const QUOTES = [
   {
+    // From the host's thank-you email. The Hutong client is never named.
+    text: 'Everyone loved the music and had a great time dancing! … [I] definitely would recommend you to any of my friends looking for a DJ and violin entertainment!',
+    name: 'Event host',
+    org: 'Private event at Hutong NYC',
+    photo: '/hutong-nyc-dj-booth-private-event.jpg',
+    photoAlt: 'DJ DX behind a glowing violet DJ booth with speakers and a keyboard, beside tall windows at Hutong in Bloomberg Tower, New York',
+    focus: '50% 55%',
+    event: 'Private event · Hutong NYC',
+  },
+  {
     text: "The music was just perfect and the vibe was great. I love the uniqueness of keyboard and violin together with DJing — I don't think there are a lot of DJs who come with this built into the duo.",
     name: 'Sue Krebs',
     org: 'NautaDutilh New York P.C.',
@@ -90,16 +100,6 @@ const QUOTES = [
     photoAlt: 'DJ DX in sunglasses and headphones beside his booth and keyboard on the 620 Loft & Garden rooftop, St. Patrick’s Cathedral behind',
     focus: '58% 62%',
     event: 'NautaDutilh reception · 620 Loft & Garden',
-  },
-  {
-    // From the host's thank-you email. The Hutong client is never named.
-    text: 'Everyone loved the music and had a great time dancing! … [I] definitely would recommend you to any of my friends looking for a DJ and violin entertainment!',
-    name: 'Event host',
-    org: 'Private event at Hutong NYC',
-    photo: '/hutong-nyc-dj-booth-private-event.jpg',
-    photoAlt: 'DJ DX behind a glowing violet DJ booth with speakers and a keyboard, beside tall windows at Hutong in Bloomberg Tower, New York',
-    focus: '50% 55%',
-    event: 'Private event · Hutong NYC',
   },
   {
     // DJ DX played this one without Julie, so the card says so.

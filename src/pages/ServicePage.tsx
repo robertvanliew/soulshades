@@ -50,7 +50,7 @@ type PageData = {
   serviceType: string;
   priceFrom: number;
   /** wide: a landscape photo, cropped to the tall frame. */
-  hero: { src: string; alt: string; position?: string; wide?: boolean };
+  hero: { src: string; alt: string; position?: string; wide?: boolean; credit?: string };
   /** The strip under the hero. Pages with a guide use its panel instead. */
   facts?: Fact[];
   /** Adds the fact panel, photos, sourced guide and details (laneGuides.tsx). */
@@ -141,16 +141,17 @@ const DUO: PageData = {
   h1: <>DJ + Live Violin Duo <span>in New York City</span></>,
   lead: (
     <>
-      Soul Shades is a New York DJ and live violin duo. DJ DX mixes on the decks while Julie Schatz plays violin
-      and keys and sings over the set, live, so the music moves with the room. Book the duo for weddings,
-      corporate events and private parties in New York, New Jersey and Connecticut. Bookings start at $3,500.
+      Soul Shades is a New York DJ and live violin duo, and both are producers and recording artists. DJ DX mixes on
+      the decks while Julie Schatz plays violin and keys and sings over the set. Hire them for live music and
+      entertainment at corporate events, private parties and weddings in New York, New Jersey and Connecticut.
+      Bookings start at $3,500.
     </>
   ),
   serviceId: 'duo-dj-violin',
   serviceName: 'DJ + Live Violin Duo',
-  serviceType: 'Live music and DJ entertainment for weddings and events',
+  serviceType: 'Live music and entertainment services: DJ and live violin duo for events',
   priceFrom: 3500,
-  hero: { src: '/ss-hero.jpg', alt: 'Soul Shades in profile wearing sunglasses and dark coats: DJ DX, left, and Julie Schatz, right', position: '62% 28%' },
+  hero: { src: '/soul-shades-dj-dx-julie-schatz-lakeside.jpg', alt: 'Julie Schatz in a white dress and cream jacket beside DJ DX in a black suit with a red rose, the New York duo Soul Shades, by a lake in autumn', position: '50% 21%', credit: 'Morgan Kropilak' },
   facts: [['Starting at', '$3,500'], ['Artists', 'DJ DX and Julie Schatz'], ['Area', 'New York, New Jersey, Connecticut'], ['Reply', 'Within 24–48 hours']],
   sections: [
     {
@@ -213,9 +214,14 @@ const DUO: PageData = {
       a: <>Soul Shades is DJ DX and Julie Schatz. When you book the duo, those are the two artists who play.</>,
     },
     {
-      q: 'Where does Soul Shades play?',
-      text: 'New York City, New Jersey and Connecticut, and worldwide by arrangement.',
-      a: <>New York City, New Jersey and Connecticut, and worldwide by arrangement.</>,
+      q: 'Can we hire Soul Shades for live music in our area?',
+      text: 'Yes, if you are in New York City, Westchester, Long Island, Northern New Jersey or Fairfield County, Connecticut. Soul Shades also travels worldwide by arrangement, and travel is quoted up front.',
+      a: <>Yes, if you are in New York City, Westchester, Long Island, Northern New Jersey or Fairfield County, Connecticut. Soul Shades also travels worldwide by arrangement, and travel is quoted up front.</>,
+    },
+    {
+      q: 'Is Soul Shades an amusement and entertainment services vendor?',
+      text: 'Yes, if that is how your company, school or venue files live performers. Soul Shades is a live music and DJ act, and a W-9 and certificate of insurance are available on request for vendor setup.',
+      a: <>Yes, if that is how your company, school or venue files live performers. Soul Shades is a live music and DJ act, and a W-9 and certificate of insurance are available on request for vendor setup.</>,
     },
     {
       q: 'How soon will we hear back?',
@@ -873,6 +879,7 @@ function Body({ d }: { d: PageData }) {
         </div>
         <div className="sp-hero-photo">
           <img {...responsive(d.hero.src, d.hero.wide ? '(min-width: 901px) 1280px, 200vw' : '(min-width: 901px) 520px, 100vw')} alt={d.hero.alt} style={{ objectPosition: d.hero.position }} fetchPriority="high" />
+          {d.hero.credit && <p className="sp-hero-credit">Photo: {d.hero.credit}</p>}
         </div>
       </header>
 

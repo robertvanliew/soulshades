@@ -28,7 +28,7 @@ export default function Hero() {
 
         <p className="ss-hero-what">DJ and live violin duo for corporate events, private parties and weddings in New York.</p>
 
-        <p className="ss-hero-motto"><span className="q" aria-hidden="true">“</span>Blending genres, creating moods.<span className="q" aria-hidden="true">”</span></p>
+        <p className="ss-hero-motto">Producers and recording artists, with live music for hire in NYC.</p>
 
         <div className="ss-hero-cta-row">
           <a href="#ss-booking" className="ss-hero-btn">Book Soul Shades</a>

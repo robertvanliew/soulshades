@@ -2373,9 +2373,7 @@ section { padding: 120px 40px; }
 }
 .ss-hero-motto {
   font-size: 16px;
-  color: rgba(242,242,242,0.5);
-  font-style: italic;
-  letter-spacing: 0.04em;
+  color: rgba(242,242,242,0.78);
   margin: 0 0 28px;
 }
 .ss-hero-cta-row {
@@ -5587,10 +5585,6 @@ button.short-poster { font: inherit; }
 /* Hero motto keeps its original grey italic; only the quote marks change:
    curly, faded so they recede behind the words, and the opening mark hung
    into the margin so the words align with the wordmark above. */
-.ss-hero-motto .q { opacity: 0.45; }
-@media (min-width: 901px) {
-  .ss-hero-motto .q:first-child { margin-left: -0.42em; }
-}
 
 /* TikTok player stays invisible until TikTok says the video is ready. */
 .sp-tiktok-frame { opacity: 0; transition: opacity 0.4s var(--ease-soft); }

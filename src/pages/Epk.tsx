@@ -11,8 +11,8 @@ const KIT = {
   file: 'Soul-Shades-Press-Kit.pdf',
   cover: '/press/soul-shades-press-kit-cover.webp',
   pages: 5,
-  size: '4.1 MB',
-  updated: 'November 29, 2026',
+  size: '3.6 MB',
+  updated: 'December 19, 2026',
 };
 
 /* /epk: the electronic press kit. One page a planner, venue or journalist can
@@ -185,8 +185,8 @@ function Body() {
             Jersey and Connecticut, and further afield by arrangement. Recent dates include Baron Capital’s holiday party in the
             Charles Engelhard Court at The Met in December 2026, Contentsquare’s CX Circle
             NYC at The Glasshouse in October 2026, a reception for more than 1,000 guests, and a rooftop reception
-            for the law firm NautaDutilh at 620 Loft &amp; Garden in Rockefeller Center. Their motto sums up the
-            approach: blending genres, creating moods.
+            for the law firm NautaDutilh at 620 Loft &amp; Garden in Rockefeller Center. One act covers the
+            night, from cocktail hour to the last dance.
           </p>
         </div>
       </section>

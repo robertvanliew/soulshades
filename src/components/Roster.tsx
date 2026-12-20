@@ -88,6 +88,7 @@ export default function Roster() {
             >
               <div className="rp-photo">
                 <img {...responsive(act.photo.src, '(min-width: 901px) 560px, 100vw')} alt={act.photo.alt} loading="lazy" decoding="async" style={{ objectPosition: act.photo.focus }} />
+                {act.photo.credit && <p className="sp-hero-credit">Photo: {act.photo.credit}</p>}
                 <header className="rp-head">
                   <h3 className="rp-name"><Mark /></h3>
                   <p className="rp-tagline">{act.tagline}</p>

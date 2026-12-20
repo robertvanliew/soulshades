@@ -43,7 +43,7 @@ export async function makeStoryImage(title: string): Promise<Blob> {
   if (!ctx) throw new Error('canvas unavailable');
 
   const [photo] = await Promise.all([
-    loadImage('/ss-hero.jpg').catch(() => null),
+    loadImage('/soul-shades-dj-dx-julie-schatz-lakeside-1600.webp').catch(() => null),
     document.fonts.load("400 120px 'Bebas Neue'"),
     document.fonts.load("400 96px 'Instrument Serif'"),
     document.fonts.load("500 30px Geist"),
@@ -118,6 +118,14 @@ export async function makeStoryImage(title: string): Promise<Blob> {
   ctx.font = "500 34px Geist, 'Helvetica Neue', Arial, sans-serif";
   spaced(ctx, 1);
   ctx.fillText('soulshadesmusic.com', X, H - 170);
+
+  // Photo credit
+  ctx.fillStyle = 'rgba(246,241,234,0.6)';
+  ctx.font = "400 24px Geist, 'Helvetica Neue', Arial, sans-serif";
+  spaced(ctx, 0);
+  ctx.textAlign = 'right';
+  ctx.fillText('Photo: Morgan Kropilak', W - X, H - 170);
+  ctx.textAlign = 'left';
 
   // Rule along the bottom edge
   const bar = ctx.createLinearGradient(0, 0, W, 0);

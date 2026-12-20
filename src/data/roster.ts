@@ -19,7 +19,7 @@ export type Act = {
   id: 'duo' | 'djdx' | 'julie';
   name: string;
   tagline: string;
-  photo: { src: string; alt: string; focus: string };
+  photo: { src: string; alt: string; focus: string; credit?: string };
   site?: { label: string; href: string };
   services: Service[];
 };
@@ -29,7 +29,7 @@ export const ROSTER: Act[] = [
     id: 'duo',
     name: 'Soul Shades',
     tagline: 'The duo: DJ DX and Julie Schatz together',
-    photo: { src: '/ss-hero.jpg', alt: 'Soul Shades in profile wearing sunglasses and dark coats: DJ DX, left, and Julie Schatz, right', focus: '62% 30%' },
+    photo: { src: '/soul-shades-dj-dx-julie-schatz-lakeside.jpg', alt: 'Julie Schatz in a white dress and cream jacket beside DJ DX in a black suit with a red rose, the New York duo Soul Shades, by a lake in autumn', focus: '50% 20%', credit: 'Morgan Kropilak' },
     site: { label: 'the duo page', href: '/dj-violin-duo-nyc' },
     services: [
       {
