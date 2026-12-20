@@ -334,20 +334,43 @@ export const MEDIA = {
     cap: 'The dance floor opens',
   },
 
+  'dj-dx-at-the-glasshouse': {
+    kind: 'img', src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', w: 1200, h: 1600, event: 'contentsquare', people: ['djdx'],
+    alt: 'DJ DX in headphones mixing on a turntable at The Glasshouse, New York, with the Hudson at dusk behind him, Contentsquare CX Circle NYC 2026',
+    cap: 'DJ DX as the sun went down',
+    story: [
+      'The booth stood by the windows, so DJ DX played with the Hudson behind him as the sun went down.',
+      'He mixed on turntables while Julie Schatz played live violin over the set. She isn’t in this picture, but she was part of the sound.',
+      'With more than 1,000 guests, it is the largest room the duo has played so far.',
+    ],
+  },
   'cx-circle-reception': {
     kind: 'video', src: '/videos/glasshouse-contentsquare-nyc.mp4', preview: '/videos/glasshouse-contentsquare-nyc-preview.mp4', poster: '/glasshouse-contentsquare-poster.jpg', w: 720, h: 1280, seconds: 36, event: 'contentsquare', people: ['djdx'], uploaded: '2026-11-13',
     alt: 'The evening reception at Contentsquare CX Circle NYC: a full room of guests at The Glasshouse, then DJ DX at the decks by the windows at dusk',
     cap: 'On the floor during the reception',
+    story: [
+      'The sessions were giving way to networking. More than 1,000 guests were at Contentsquare’s evening reception, moving between the stands, the bar and each other.',
+      'DJ DX kept the music under the conversation, then let it lift as the room filled, with Julie Schatz playing live violin over the set.',
+      'The clip starts in the crowd and makes its way to the booth, with the sky turning dark over the Hudson.',
+    ],
   },
   'the-glasshouse-nyc': {
     kind: 'img', src: '/glasshouse-event-space-hudson-nyc.jpg', w: 1200, h: 1600, event: 'contentsquare',
     alt: 'The Glasshouse event space in Hell’s Kitchen, New York: white columns, a red sofa and sunlight across the floor at Contentsquare CX Circle NYC',
     cap: 'The Glasshouse, 660 12th Avenue',
+    story: [
+      'The same room with space to breathe: October sun across the floor, white columns, and windows that reach to the ceiling.',
+      'Glass and hard floors throw sound around, and a room this size behaves differently once it is full. The sound was sized for it, then set up and tested before doors opened.',
+    ],
   },
   'glasshouse-booth': {
     kind: 'img', src: '/glasshouse-dj-booth-setup-nyc.jpg', w: 1200, h: 1600, event: 'contentsquare',
     alt: 'DJ turntable, mixer and laptop on the Soul Shades booth at The Glasshouse, facing the sunlit room and Hudson River windows before the reception',
     cap: 'The Soul Shades booth before doors',
+    story: [
+      'Two turntables, a mixer, a laptop and a clear view across the floor to the river. This is the booth before the guests came in.',
+      'The set ran from 5 to 7 pm. Setting up early meant the sound was checked before anyone arrived.',
+    ],
   },
 
   'nautadutilh-group-photo': {

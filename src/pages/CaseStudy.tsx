@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
 import { useBookingDialog } from '../components/BookingDialog';
 import MediaNotes from '../components/MediaNotes';
-import { MediaGroup, MediaTile } from '../components/MediaViewer';
+import { MediaGroup, MediaTile, useOpenMedia } from '../components/MediaViewer';
 import { ENTRIES, EVENTS, media, mediaSchema, shareCard, type EventId, type MediaSlug } from '../data/media';
 import { responsive } from '../lib/img';
 
@@ -26,7 +26,10 @@ type Study = {
   crumb: string;
   h1: ReactNode;
   lead: ReactNode;
-  hero: { src: string; alt: string; position?: string };
+  /** slug: the hero opens in the viewer, ahead of the gallery. */
+  hero: { src: string; alt: string; position?: string; slug?: MediaSlug };
+  /** The cream story panel in the viewer; every photo then needs a story (media.ts). */
+  layout?: 'story';
   facts: Fact[];
   sections: { h: string; body: ReactNode }[];
   gallery: MediaSlug[];
@@ -59,7 +62,8 @@ const CONTENTSQUARE: Study = {
       7 pm for more than 1,000 guests, as the sun went down over the Hudson behind the booth.
     </>
   ),
-  hero: { src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', alt: 'DJ DX in headphones mixing on a turntable at The Glasshouse, New York, with the Hudson at dusk behind him, Contentsquare CX Circle NYC 2026', position: '50% 40%' },
+  hero: { src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', alt: 'DJ DX in headphones mixing on a turntable at The Glasshouse, New York, with the Hudson at dusk behind him, Contentsquare CX Circle NYC 2026', position: '50% 40%', slug: 'dj-dx-at-the-glasshouse' },
+  layout: 'story',
   facts: [['Client', 'Contentsquare'], ['Date', 'October 13, 2026'], ['Guests', '1,000+'], ['Set', 'Evening reception, 5 to 7 pm']],
   sections: [
     {
@@ -195,6 +199,7 @@ const NAUTADUTILH: Study = {
 };
 
 function Body({ d }: { d: Study }) {
+  const slugs: MediaSlug[] = d.hero.slug ? [d.hero.slug, ...d.gallery] : d.gallery;
   const openBooking = useBookingDialog();
   const book = (e: React.MouseEvent<HTMLButtonElement>) => { e.currentTarget.focus(); openBooking('duo-dj-violin'); };
   const url = `${SITE}${d.path}`;
@@ -233,7 +238,7 @@ function Body({ d }: { d: Study }) {
         },
         mentions: [{ '@type': 'Organization', name: d.event.organizer }, ...EVENTS[d.event.id].entries.map(id => ENTRIES[id].schema)],
       },
-      ...d.gallery.map(s => mediaSchema(s, url)).filter(Boolean),
+      ...slugs.map(s => mediaSchema(s, url)).filter(Boolean),
       {
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,
@@ -247,6 +252,7 @@ function Body({ d }: { d: Study }) {
   };
 
   return (
+    <MediaGroup slugs={slugs} label={`${d.crumb}: photos and video`} layout={d.layout}>
     <article className="sp">
       <Helmet>
         <title>{d.title}</title>
@@ -286,7 +292,8 @@ function Body({ d }: { d: Study }) {
           </div>
         </div>
         <div className="sp-hero-photo">
-          <img {...responsive(d.hero.src, '(min-width: 901px) 520px, 100vw')} alt={d.hero.alt} style={{ objectPosition: d.hero.position }} fetchPriority="high" />
+          {d.hero.slug && <HeroHit slug={d.hero.slug} />}
+          <img data-tile={d.hero.slug} {...responsive(d.hero.src, '(min-width: 901px) 520px, 100vw')} alt={d.hero.alt} style={{ objectPosition: d.hero.position }} fetchPriority="high" />
         </div>
       </header>
 
@@ -306,13 +313,11 @@ function Body({ d }: { d: Study }) {
       <section className="sp-block" id="photos" aria-labelledby="cs-photos">
         <h2 id="cs-photos" className="sp-h2">Photos and video</h2>
         <p className="sp-note">Open any picture for where it was taken, what’s in it and how to use it.</p>
-        <MediaGroup slugs={d.gallery} label={`${d.crumb}: photos and video`}>
-          <div className="cs-gallery">
-            {d.gallery.map(s => (
-              <MediaTile key={s} slug={s} className={s === 'nautadutilh-group-photo' ? 'cb-hero-shot cs-wide' : 'cb-shot'} sizes={s === 'nautadutilh-group-photo' ? '(min-width: 901px) 1136px, 100vw' : '(min-width: 901px) 370px, 100vw'} />
-            ))}
-          </div>
-        </MediaGroup>
+        <div className="cs-gallery">
+          {d.gallery.map(s => (
+            <MediaTile key={s} slug={s} className={s === 'nautadutilh-group-photo' ? 'cb-hero-shot cs-wide' : 'cb-shot'} sizes={s === 'nautadutilh-group-photo' ? '(min-width: 901px) 1136px, 100vw' : '(min-width: 901px) 370px, 100vw'} />
+          ))}
+        </div>
         <MediaNotes slugs={d.gallery} />
       </section>
 
@@ -344,7 +349,13 @@ function Body({ d }: { d: Study }) {
         ))}
       </nav>
     </article>
+    </MediaGroup>
   );
+}
+
+function HeroHit({ slug }: { slug: MediaSlug }) {
+  const open = useOpenMedia();
+  return <button type="button" className="lb-hit" aria-haspopup="dialog" aria-label={`View full screen: ${media(slug).cap}`} onClick={e => open(slug, e.currentTarget.parentElement?.querySelector<HTMLElement>('[data-tile]'))} />;
 }
 
 const make = (d: Study) => function CaseStudyPage() {
