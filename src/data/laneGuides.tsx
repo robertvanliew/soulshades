@@ -111,6 +111,56 @@ export const ESTATE_GUIDE: Guide = {
   cardAlt: 'DJ DX at a glowing violet DJ booth during a private event at Hutong in New York',
 };
 
+/* Corporate events in Stamford and Greenwich. Soul Shades hasn't played these
+   venues: keep the line in the note that says so. Capacities come only from the
+   venues' own pages. */
+export const CONNECTICUT_GUIDE: Guide = {
+  film: 'cx-circle-reception',
+  panel: [
+    ['Act', 'Soul Shades, a DJ and live violin duo'],
+    ['DJ', DX],
+    ['Violin', <>{JULIE}, also keys and vocals</>],
+    ['For', 'Holiday parties, client receptions, galas, conference evenings'],
+    ['Where', 'Stamford, Greenwich, Norwalk, Westport, Darien and New Canaan'],
+    ['Recent clients', 'Baron Capital, Contentsquare, NautaDutilh'],
+    ['Price', 'From $3,500'],
+    ['Paperwork', 'COI and W-9 on request'],
+  ],
+  reelTitle: 'Recent corporate events',
+  reel: ['the-glasshouse-nyc', 'live-violin-in-the-court', 'rooftop-dj-dx', 'glasshouse-booth'],
+  title: 'Planning a company event in Stamford or Greenwich',
+  intro: 'Start with the room. These are the largest guest numbers each venue publishes for itself.',
+  table: {
+    caption: 'Event rooms in Stamford and Greenwich and their published capacity',
+    head: ['Room', 'Venue', 'Published capacity'],
+    rows: [
+      { cells: ['Grand Ballroom', 'Stamford Marriott, Stamford', '1,000 for a reception, 650 for a banquet'], cite: 'marriott' },
+      { cells: ['The Studio and Studio Terrace', 'The Village, Stamford', '300 for a reception, 180 seated'], cite: 'village' },
+      { cells: ['Rooftop', 'Sign of the Whale, Stamford', '300 for cocktails, 130 seated'], cite: 'whale' },
+      { cells: ['Antibes Ballroom', 'Delamar Greenwich Harbor, Greenwich', '200 for a cocktail reception'], cite: 'delamar' },
+      { cells: ['Deauville', 'Delamar Greenwich Harbor, Greenwich', '70 for a cocktail reception'], cite: 'delamar' },
+    ],
+  },
+  items: [
+    { h: 'Does Connecticut tax come out of a performer’s fee?', text: 'Sometimes. If the state has named your venue, or your company as the one renting it, a withholding agent, 6.99% is held back from performer payments over $1,000. Ask early: waiver requests are due at least 14 days before the event or first payment, whichever is sooner.', cite: ['drs', 'drs26'] },
+    { h: 'How late can music play outside in Stamford?', text: 'The limit at a neighboring home drops from 55 to 45 dBA just after 8 pm, Monday to Saturday, and just after 5 pm on Sundays and federal holidays. Apartments in a commercial district count as homes. For a terrace or rooftop, plan the loud part early or indoors.', cite: ['stam'] },
+    { h: 'Is Greenwich any different?', text: 'The limits are the same, but the evening is longer: 55 dBA at a neighboring home until 10 pm, then 45 overnight. Between two business properties the limit is 62 dBA. A harbor terrace can have homes nearby, so ask the venue what it allows outdoors and when it wants the doors closed.', cite: ['gw'] },
+  ],
+  note: `Checked ${CHECKED}. Soul Shades hasn’t played these venues; they’re listed to help you plan. Confirm capacity with the venue, and tax with your accountant.`,
+  sources: [
+    { id: 'marriott', text: 'Stamford Marriott, event and meeting spaces', href: 'https://www.marriott.com/en-us/hotels/stfct-stamford-marriott/events/' },
+    { id: 'village', text: 'The Village, Stamford, private events', href: 'https://www.thevillagewheel.com/private-events/' },
+    { id: 'whale', text: 'Sign of the Whale, Stamford, private events', href: 'https://www.signofthewhalect.com/privateevents' },
+    { id: 'delamar', text: 'Delamar Greenwich Harbor, event venues', href: 'https://www.delamar.com/hotels/delamar-greenwich-harbor/event-venues-greenwich' },
+    { id: 'drs', text: 'Connecticut Department of Revenue Services, Policy Statement 2018(1), Income Tax Withholding for Athletes or Entertainers', href: 'https://portal.ct.gov/-/media/drs/publications/pubsps/2018/ps-2018-1.pdf' },
+    { id: 'drs26', text: 'Connecticut Department of Revenue Services, Tax Guide for Payers of Nonpayroll Amounts, 2026', href: 'https://portal.ct.gov/-/media/drs/publications/pubsip/2026/ip-2026-8.pdf' },
+    { id: 'stam', text: 'City of Stamford, Code Chapter 164, Noise', href: 'https://portal.ct.gov/-/media/deep/air/noise/ordinances/stamfordnoiseordinancepdf.pdf' },
+    { id: 'gw', text: 'Town of Greenwich, Code Chapter 6B, Noise', href: 'https://portal.ct.gov/-/media/deep/air/noise/ordinances/greenwich---noise-ordinance.pdf' },
+  ],
+  card: 'soul-shades-dj-booth-with-live-violin',
+  cardAlt: 'DJ DX in headphones at a white DJ booth with Julie Schatz playing violin beside him. Photo: Llance Swanston',
+};
+
 export const CAMPUS_GUIDE: Guide = {
   film: 'cx-circle-reception',
   panel: [

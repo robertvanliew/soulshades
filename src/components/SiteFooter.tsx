@@ -27,6 +27,7 @@ const COLUMNS: { title: string; links: [label: string, href: string][] }[] = [
     ['DJ + live violin duo', '/dj-violin-duo-nyc'],
     ['Weddings', '/wedding-dj-violin-duo-nyc'],
     ['Corporate events', '/corporate-event-entertainment-nyc'],
+    ['Stamford & Greenwich', '/corporate-event-entertainment-stamford-greenwich-ct'],
     ['Private estates', '/private-estate-entertainment-ny-nj-ct'],
     ['Residencies', '/dj-violin-residency-nyc'],
     ['Colleges & arenas', '/college-arena-entertainment-ny-nj-ct'],

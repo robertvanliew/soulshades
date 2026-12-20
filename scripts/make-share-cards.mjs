@@ -12,7 +12,7 @@ const { MEDIA } = await vite.ssrLoadModule('/src/data/media.ts');
 fs.mkdirSync('public/share', { recursive: true });
 const W = 1200, H = 630;
 // Pages whose lead photo isn't in the viewer.
-const EXTRA = { 'event-contentsquare': { src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', w: 1200, h: 1600 } };
+const EXTRA = { 'event-contentsquare': { src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', w: 1200, h: 1600 }, 'soul-shades-dj-booth-with-live-violin': { src: '/soul-shades-dj-booth-with-live-violin.jpg', w: 2400, h: 1350 } };
 const TOP = {
   'live-violin-in-the-court': 20, 'violin-by-the-reflecting-pool': 32.5, 'from-the-violin-to-the-party': 33, 'the-booth-under-the-loggia': 27,
   'violin-facing-the-court': 36, 'booth-and-tiffany-windows': 27, 'view-from-the-decks': 15, 'dj-dx-at-the-met': 33, 'the-met-christmas-tree': 12, 'the-met-at-night': 24,

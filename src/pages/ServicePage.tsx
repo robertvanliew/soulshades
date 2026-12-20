@@ -5,7 +5,7 @@ import { useBookingDialog } from '../components/BookingDialog';
 import { LoopVideo, MediaGroup, MediaTile, useOpenMedia } from '../components/MediaViewer';
 import MediaNotes from '../components/MediaNotes';
 import MetRecord, { type RecordTab } from '../components/MetRecord';
-import { CAMPUS_GUIDE, ESTATE_GUIDE, RESIDENCY_GUIDE, type Guide } from '../data/laneGuides';
+import { CAMPUS_GUIDE, CONNECTICUT_GUIDE, ESTATE_GUIDE, RESIDENCY_GUIDE, type Guide } from '../data/laneGuides';
 import { ENTRIES, EVENTS as NIGHTS, media, mediaSchema, PEOPLE, shareCard, type EventId, type EventInfo, type MediaSlug } from '../data/media';
 import { responsive } from '../lib/img';
 
@@ -20,7 +20,8 @@ import { responsive } from '../lib/img';
      julieschatzmusic.com  corporate event entertainment / music, wedding DJ with live violin (NYC, NJ),
                            wedding musicians by county, galas, Hamptons and yachts
      here                  DJ + live violin as a duo, residencies, private estates (Westchester,
-                           Fairfield County, Northern NJ), colleges and arenas
+                           Fairfield County, Northern NJ), colleges and arenas,
+                           company events in Stamford and Greenwich
 
    Each page opens with a short, self-contained answer, uses question
    headings, and keeps prices in a real table, so both people and AI search
@@ -49,6 +50,10 @@ type PageData = {
   serviceName: string;
   serviceType: string;
   priceFrom: number;
+  /** Connecticut cities and towns, for search engines. Defaults to the three states. */
+  areas?: string[];
+  /** When the page first went up; defaults to the day the other guides did. */
+  published?: string;
   /** wide: a landscape photo, cropped to the tall frame. */
   hero: { src: string; alt: string; position?: string; wide?: boolean; square?: boolean; credit?: string };
   /** The strip under the hero. Pages with a guide use its panel instead. */
@@ -319,8 +324,8 @@ const CORPORATE: PageData = {
     },
     {
       q: 'Where do you play?',
-      text: 'New York City, New Jersey and Connecticut, and worldwide by arrangement.',
-      a: <>New York City, New Jersey and Connecticut, and worldwide by arrangement.</>,
+      text: 'New York City, New Jersey and Connecticut, including Stamford and Greenwich, and worldwide by arrangement.',
+      a: <>New York City, New Jersey and Connecticut, including <a href="/corporate-event-entertainment-stamford-greenwich-ct">Stamford and Greenwich</a>, and worldwide by arrangement.</>,
     },
     {
       q: 'How do we book?',
@@ -330,8 +335,8 @@ const CORPORATE: PageData = {
   ],
   related: [
     { href: '/dj-violin-duo-nyc', label: 'The DJ + live violin duo', note: 'How the duo works, and what it costs' },
+    { href: '/corporate-event-entertainment-stamford-greenwich-ct', label: 'Stamford and Greenwich', note: 'Corporate events in Connecticut' },
     { href: '/#recent-booking', label: 'Where we’ve played', note: 'Photos and video from recent events' },
-    { href: '/#services', label: 'Every format and price', note: 'The duo, DJ DX and Julie Schatz' },
   ],
 };
 
@@ -607,7 +612,7 @@ const ESTATE: PageData = {
   related: [
     { href: '/wedding-dj-violin-duo-nyc', label: 'Weddings', note: 'Ceremony to reception, one act' },
     { href: '/dj-violin-duo-nyc', label: 'The DJ + live violin duo', note: 'How the duo works, and what it costs' },
-    { href: '/performances', label: 'Photos and video', note: 'Every event, filmed in the room' },
+    { href: '/corporate-event-entertainment-stamford-greenwich-ct', label: 'Stamford and Greenwich', note: 'Company events in Fairfield County' },
   ],
 };
 
@@ -689,6 +694,94 @@ const CAMPUS: PageData = {
   related: [
     { href: '/corporate-event-entertainment-nyc', label: 'DJ + violin for corporate events', note: 'Receptions, galas and launches' },
     { href: '/events/contentsquare-cx-circle-nyc', label: 'CX Circle at The Glasshouse', note: 'A reception for 1,000+ guests' },
+    { href: '/epk', label: 'Press kit', note: 'Bios, photos and logos' },
+  ],
+};
+
+/* Company events in lower Fairfield County. Neither member's own site has a
+   page for this (Dec 2026); their Connecticut pages are about weddings, so keep
+   weddings off this one. The duo hasn't played a company event here yet, so the
+   page says "available for". Update it when the first booking happens. */
+const CONNECTICUT: PageData = {
+  path: '/corporate-event-entertainment-stamford-greenwich-ct',
+  title: 'Corporate DJ + Live Violin: Stamford & Greenwich CT | Soul Shades',
+  description: 'Corporate event entertainment in Stamford, Greenwich and Fairfield County: a DJ and live violin duo from $3,500. COI and W-9 on request.',
+  crumb: 'Stamford & Greenwich',
+  label: 'Corporate Events, Connecticut',
+  h1: <>Corporate Event Entertainment <span>in Stamford &amp; Greenwich, CT</span></>,
+  lead: (
+    <>
+      Soul Shades is a DJ and live violin duo available for corporate events in Stamford, Greenwich and the rest of
+      lower Fairfield County. DJ DX plays the set; Julie Schatz plays violin and keys and sings over it, live. They
+      have played company events for Contentsquare, NautaDutilh and Baron Capital in New York. Bookings start at
+      $3,500.
+    </>
+  ),
+  serviceId: 'duo-dj-violin',
+  eventType: 'Corporate Event',
+  guide: CONNECTICUT_GUIDE,
+  serviceName: 'Corporate Event Entertainment in Stamford and Greenwich',
+  serviceType: 'DJ and live violin duo for corporate events',
+  areas: ['Stamford', 'Greenwich', 'Norwalk', 'Westport', 'Darien', 'New Canaan'],
+  published: '2026-12-20',
+  priceFrom: 3500,
+  hero: { src: '/soul-shades-dj-booth-with-live-violin.jpg', alt: 'DJ DX in headphones at a white DJ booth while Julie Schatz plays violin beside him, between two speakers in a bright event room', position: '47% 50%', wide: true, square: true, credit: 'Llance Swanston' },
+  sections: [
+    {
+      h: 'Which company events does the duo suit?',
+      body: (
+        <>
+          <p>
+            Holiday parties, client receptions, galas, launches and the evening after a conference. Violin and
+            keys sit under the conversation while people arrive. When the speeches are done, DJ DX brings the
+            tempo up and Julie plays over songs the room already knows.
+          </p>
+          <p>
+            It gives colleagues and clients something to watch as well as dance to, and it takes up one booth
+            rather than a full band’s stage. The set runs through jazz, soul, R&amp;B, hip-hop and house, and
+            you can send us a list of what to leave out.
+          </p>
+        </>
+      ),
+    },
+    {
+      h: 'What will finance and the venue ask for?',
+      body: (
+        <>
+          <p>
+            Usually a certificate of insurance, a W-9 and a signed agreement. We send the first two on request,
+            and the agreement confirms your date. Give us the venue’s insurance wording and load-in times
+            with your inquiry and we’ll plan around them.
+          </p>
+          <p>
+            Holding the event in Manhattan instead? See{' '}
+            <a href="/corporate-event-entertainment-nyc">DJ + live violin for corporate events in New York</a>.
+          </p>
+        </>
+      ),
+    },
+  ],
+  formatsTitle: 'Corporate formats and starting prices',
+  formats: [
+    { name: 'DJ + Live Violin', bestFor: 'Holiday parties, receptions and galas, from arrivals to dancing.', price: 'From $3,500' },
+    { name: 'DJ DX, solo', bestFor: 'Office parties and after-work events that need a dance floor.', price: 'From $2,800' },
+    { name: 'Julie Schatz, solo violin or piano', bestFor: 'Client dinners and cocktail hours.', price: 'From $1,200' },
+  ],
+  events: [GLASSHOUSE_EVENT, ROOFTOP_EVENT, MET_EVENT],
+  eventsTitle: 'Recent corporate events in New York',
+  quotes: [HUTONG, ANNA, SUE, LS_POWER],
+  faqs: [
+    { q: 'How much does corporate event entertainment cost in Stamford or Greenwich?', a: 'The Soul Shades duo starts at $3,500. DJ DX on his own starts at $2,800 and Julie Schatz on violin or piano at $1,200. Any travel is listed on the written quote before you decide.' },
+    { q: 'Do you travel to Connecticut for company events?', a: 'Yes. We’re based in New York and available across Fairfield County, including Stamford, Greenwich, Norwalk, Westport, Darien and New Canaan. Elsewhere in Connecticut works by arrangement.' },
+    { q: 'Can the music stay quiet for networking?', a: 'Yes. The violin and the DJ set are balanced to the room, so both can sit under conversation until you want people dancing. Put the speeches and key moments in your run of show and we’ll plan the set around them.' },
+    { q: 'How early should we book a holiday party?', a: 'As soon as you have a date. Early December fills first, and Connecticut’s tax paperwork, if it applies to you, needs at least two weeks.' },
+    { q: 'How large an event can you play?', a: 'Recent corporate events ran from 175 guests at 620 Loft & Garden to more than 1,000 at The Glasshouse, both in Manhattan.' },
+  ].map(f => ({ ...f, text: f.a })),
+  ctaTitle: 'Have a date in Stamford or Greenwich?',
+  ctaText: 'Tell us the venue and the kind of event. We’ll confirm availability and send a written quote within 24–48 hours.',
+  related: [
+    { href: '/corporate-event-entertainment-nyc', label: 'Corporate events in New York', note: 'Formats, prices and recent clients' },
+    { href: '/private-estate-entertainment-ny-nj-ct', label: 'Private estates', note: 'Parties at home in Fairfield County' },
     { href: '/epk', label: 'Press kit', note: 'Bios, photos and logos' },
   ],
 };
@@ -790,7 +883,7 @@ function Body({ d }: { d: PageData }) {
     '@graph': [
       ...(g ? [{
         '@type': 'WebPage', '@id': `${url}#webpage`, url, name: d.title, description: d.description, inLanguage: 'en-US',
-        datePublished: '2026-12-19', dateModified: '2026-12-19',
+        datePublished: d.published ?? '2026-12-19', dateModified: d.published ?? '2026-12-19',
         isPartOf: { '@id': `${SITE}/#website` },
         primaryImageOfPage: { '@type': 'ImageObject', url: SITE + d.hero.src, contentUrl: SITE + d.hero.src, caption: d.hero.alt },
         breadcrumb: { '@id': `${url}#breadcrumb` },
@@ -807,7 +900,9 @@ function Body({ d }: { d: PageData }) {
         description: d.description,
         url: `${SITE}${d.path}`,
         provider: { '@id': `${SITE}/#soulshades` },
-        areaServed: ['New York', 'New Jersey', 'Connecticut'],
+        areaServed: d.areas
+          ? [...d.areas.map(name => ({ '@type': 'City', name, containedInPlace: { '@type': 'State', name: 'Connecticut' } })), { '@type': 'AdministrativeArea', name: 'Fairfield County, Connecticut' }]
+          : ['New York', 'New Jersey', 'Connecticut'],
         offers: { '@type': 'Offer', priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: d.priceFrom, priceCurrency: 'USD' } },
       },
       ...shown.map(s => mediaSchema(s, url)).filter(Boolean),
@@ -1010,3 +1105,4 @@ export const WeddingPage = make(WEDDING);
 export const ResidencyPage = make(RESIDENCY);
 export const EstatePage = make(ESTATE);
 export const CampusPage = make(CAMPUS);
+export const ConnecticutPage = make(CONNECTICUT);
