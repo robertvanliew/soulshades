@@ -92,7 +92,7 @@ export default function MusicStore({ catalog, title = "Music Store", subTitle = 
                       type="button"
                       className={`tl-buy${inCart ? ' tl-buy--added' : ''}`}
                       onClick={(e) => addToCart(e, track)}
-                      aria-label={inCart ? `${track.title} is in your cart` : `Buy ${track.title}, from $3`}
+                      aria-label={inCart ? `${track.title} is in your cart` : `Buy · From $3: ${track.title}`}
                     >
                       {inCart ? (
                         <>

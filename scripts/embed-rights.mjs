@@ -19,12 +19,15 @@ const LICENSE = 'https://soulshadesmusic.com/media-license';
 const RULES = [
   [/^(met-museum|hutong-nyc|glasshouse|nautadutilh)-/, 'DJ DX', 2026],
   [/^ss-hero[.-]/, 'Soul Shades', null],
+  // Guest photographers: credited by name, with no Soul Shades licence offer.
+  [/^soul-shades-(live-violin-and-dj-set|dj-booth-with-live-violin)[.-]/, 'Llance Swanston', 2025],
 ];
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function xmp(holder, year) {
   const notice = `© ${year ? `${year} ` : ''}${holder}. All rights reserved.`;
-  const credit = holder === 'Soul Shades' ? 'Soul Shades' : `${holder} / Soul Shades`;
+  const guest = !['DJ DX', 'Soul Shades'].includes(holder);
+  const credit = guest ? holder : holder === 'Soul Shades' ? 'Soul Shades' : `${holder} / Soul Shades`;
   return `<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?>
 <x:xmpmeta xmlns:x="adobe:ns:meta/">
  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
@@ -37,9 +40,9 @@ function xmp(holder, year) {
    <dc:rights><rdf:Alt><rdf:li xml:lang="x-default">${esc(notice)}</rdf:li></rdf:Alt></dc:rights>
    <photoshop:Credit>${esc(credit)}</photoshop:Credit>
    <xmpRights:Marked>True</xmpRights:Marked>
-   <xmpRights:WebStatement>${LICENSE}</xmpRights:WebStatement>
+${guest ? '' : `   <xmpRights:WebStatement>${LICENSE}</xmpRights:WebStatement>
    <plus:Licensor><rdf:Seq><rdf:li rdf:parseType="Resource"><plus:LicensorName>Soul Shades</plus:LicensorName><plus:LicensorURL>${LICENSE}#request</plus:LicensorURL></rdf:li></rdf:Seq></plus:Licensor>
-  </rdf:Description>
+`}  </rdf:Description>
  </rdf:RDF>
 </x:xmpmeta>
 <?xpacket end="w"?>`;

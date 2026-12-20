@@ -50,7 +50,7 @@ type PageData = {
   serviceType: string;
   priceFrom: number;
   /** wide: a landscape photo, cropped to the tall frame. */
-  hero: { src: string; alt: string; position?: string; wide?: boolean; credit?: string };
+  hero: { src: string; alt: string; position?: string; wide?: boolean; square?: boolean; credit?: string };
   /** The strip under the hero. Pages with a guide use its panel instead. */
   facts?: Fact[];
   /** Adds the fact panel, photos, sourced guide and details (laneGuides.tsx). */
@@ -155,11 +155,11 @@ const DUO: PageData = {
   facts: [['Starting at', '$3,500'], ['Artists', 'DJ DX and Julie Schatz'], ['Area', 'New York, New Jersey, Connecticut'], ['Reply', 'Within 24–48 hours']],
   sections: [
     {
-      h: 'What is a DJ + live violin duo?',
+      h: 'What is a violin and DJ duo?',
       body: (
         <>
           <p>
-            A DJ + live violin duo is a DJ set with a violinist playing over it in real time. The DJ carries the
+            A violin and DJ duo is a DJ set with a violinist playing over it in real time. The DJ carries the
             records and the dance floor; the violin adds a live performance on top, so a familiar song becomes
             something the room hasn’t heard before.
           </p>
@@ -196,7 +196,7 @@ const DUO: PageData = {
     { name: 'Violin + Piano Duo', bestFor: 'Ceremonies, cocktail hours and dinners, where the room should breathe.', price: 'Ceremony from $2,875' },
     { name: 'DJ + Live Piano', bestFor: 'A DJ set with live keys on top: jazz chords over house, soul over hip-hop.', price: 'Quoted per event' },
   ],
-  quotes: [SUE, HUTONG],
+  quotes: [HUTONG, SUE],
   faqs: [
     {
       q: 'How much does a DJ and violinist duo cost in NYC?',
@@ -300,7 +300,7 @@ const CORPORATE: PageData = {
     { name: 'DJ DX, solo', bestFor: 'Receptions, launches, holiday and office parties, with run-of-show planning.', price: 'From $2,800' },
     { name: 'Julie Schatz, solo violin or piano', bestFor: 'Client dinners, cocktail hours and galas, from background to feature performance.', price: 'From $1,200' },
   ],
-  quotes: [ANNA, SUE, LS_POWER],
+  quotes: [HUTONG, ANNA, SUE, LS_POWER],
   faqs: [
     {
       q: 'How much does a DJ and live violin duo cost for a corporate event?',
@@ -358,7 +358,7 @@ const WEDDING: PageData = {
   serviceName: 'Wedding DJ + Live Violin',
   serviceType: 'Live music and DJ entertainment for weddings',
   priceFrom: 2875,
-  hero: { src: '/julie-schatz-violin-cocktail-hour.jpg', alt: 'Julie Schatz in a black dress playing violin at an evening cocktail hour under string lights', position: '50% 18%' },
+  hero: { src: '/soul-shades-live-violin-and-dj-set.jpg', alt: 'Julie Schatz playing violin behind a keyboard while DJ DX, in headphones, works the decks beside her in a white brick event room', position: '63% 50%', wide: true, square: true, credit: 'Llance Swanston' },
   facts: [['Ceremony from', '$2,875'], ['Reception from', '$3,500'], ['Area', 'New York, New Jersey, Connecticut'], ['Reply', 'Within 24–48 hours']],
   sections: [
     {
@@ -404,7 +404,7 @@ const WEDDING: PageData = {
     { name: 'Reception: DJ + Live Violin', bestFor: 'The dance floor, with Julie on violin, keys and vocals over DJ DX’s set.', price: 'From $3,500' },
     { name: 'Ceremony to reception', bestFor: 'Both of the above, with one quote and one contact for the whole day.', price: 'Quoted per wedding' },
   ],
-  quotes: [SUE],
+  quotes: [HUTONG, SUE],
   faqs: [
     {
       q: 'How much does a DJ and violinist cost for a wedding in NYC?',
@@ -511,7 +511,7 @@ const RESIDENCY: PageData = {
   ],
   events: [ROOFTOP_EVENT, HUTONG_EVENT, MET_EVENT],
   eventsTitle: 'Rooms we’ve played',
-  quotes: [SUE],
+  quotes: [HUTONG, SUE],
   faqTitle: 'Questions venues ask',
   faqs: [
     { q: 'How much does a residency cost?', a: 'A trial evening starts at $3,500 for the duo. A run of dates is quoted as a whole, based on how many nights, the hours and what sound is already in the room.' },
@@ -675,7 +675,7 @@ const CAMPUS: PageData = {
   ],
   events: [GLASSHOUSE_EVENT, MET_EVENT, ROOFTOP_EVENT],
   eventsTitle: 'Rooms we’ve played',
-  quotes: [ANNA, SUE],
+  quotes: [HUTONG, ANNA, SUE],
   faqTitle: 'Questions organizers ask',
   faqs: [
     { q: 'What is the biggest crowd you have played for?', a: 'More than 1,000 guests, at Contentsquare’s CX Circle NYC in The Glasshouse, Manhattan, in October 2026.' },
@@ -811,6 +811,14 @@ function Body({ d }: { d: PageData }) {
         offers: { '@type': 'Offer', priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: d.priceFrom, priceCurrency: 'USD' } },
       },
       ...shown.map(s => mediaSchema(s, url)).filter(Boolean),
+      ...(d.hero.credit ? [{
+        '@type': 'ImageObject',
+        contentUrl: `${SITE}${d.hero.src}`,
+        caption: d.hero.alt,
+        creditText: d.hero.credit,
+        creator: { '@type': 'Person', name: d.hero.credit },
+        copyrightNotice: `Photo: ${d.hero.credit}`,
+      }] : []),
       {
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,
@@ -877,7 +885,7 @@ function Body({ d }: { d: PageData }) {
             <a href="#formats" className="ss-hero-btn ss-hero-btn--ghost">Formats &amp; pricing</a>
           </div>
         </div>
-        <div className="sp-hero-photo">
+        <div className={d.hero.square ? 'sp-hero-photo sp-hero-photo--square' : 'sp-hero-photo'}>
           <img {...responsive(d.hero.src, d.hero.wide ? '(min-width: 901px) 1280px, 200vw' : '(min-width: 901px) 520px, 100vw')} alt={d.hero.alt} style={{ objectPosition: d.hero.position }} fetchPriority="high" />
           {d.hero.credit && <p className="sp-hero-credit">Photo: {d.hero.credit}</p>}
         </div>

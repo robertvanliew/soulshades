@@ -80,8 +80,8 @@ export const ESTATE_GUIDE: Guide = {
   ],
   reelTitle: 'What guests see and hear',
   reel: ['hutong-dance-floor', 'rooftop-violin', 'from-the-violin-to-the-party', 'rooftop-dj-dx'],
-  title: 'Party permits and noise rules, town by town',
-  intro: 'A party at home can still need a permit. These are the published rules around New York that hosts run into first.',
+  title: 'Do you need a permit for a party in your backyard?',
+  intro: 'Sometimes. It depends on your town, the size of the tent and how loud it gets. These are the published rules around New York that hosts run into first.',
   items: [],
   table: {
     caption: 'Permit and noise rules for private parties at home',

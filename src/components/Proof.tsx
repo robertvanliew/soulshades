@@ -130,7 +130,7 @@ export default function Proof() {
           <Reveal className="proof-head">
             <span className="proof-kicker">Track record</span>
             <h2 className="proof-title" id="proof-title">
-              <span className="proof-wordmark" aria-label="Soul Shades">
+              <span className="proof-wordmark" role="img" aria-label="Soul Shades">
                 <span className="proof-wm-soul" aria-hidden="true">Soul</span>{' '}
                 <span className="proof-wm-shades" aria-hidden="true">Shades</span>
               </span>{' '}

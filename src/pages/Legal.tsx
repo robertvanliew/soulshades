@@ -11,7 +11,7 @@ import PageShell from '../components/PageShell';
 const OPERATOR = 'Soul Shades Music';
 const GOVERNING_LAW = 'the State of New York';
 const CONTACT = 'hello@soulshadesmusic.com';
-const UPDATED = 'November 13, 2026';
+const UPDATED = 'December 19, 2026';
 const SITE = 'https://soulshadesmusic.com';
 
 const Mail = () => <MailLink to={CONTACT} topic="privacy" />;
@@ -124,7 +124,7 @@ const PRIVACY: Section[] = [
           <li><strong>Cloudflare</strong>: stores purchased audio files and delivers time-limited download links. Where enabled, Cloudflare Turnstile checks that form submissions come from a person rather than a bot.</li>
           <li><strong>Google Fonts</strong>: serves the site’s typefaces; your browser requests them from Google.</li>
         </ul>
-        <p>Videos on the site are embedded from <strong>YouTube</strong> and <strong>TikTok</strong>, and merchandise is sold by our partner <strong>Spring (Creator-Spring)</strong> on its own site. When you play an embedded video or follow a link to another service, that service’s own privacy policy applies.</p>
+        <p>Videos on the site are embedded from <strong>YouTube</strong> and <strong>TikTok</strong>, and the YouTube player on our home page connects to YouTube when the page loads, before you press play. When you play an embedded video or follow a link to another service, that service’s own privacy policy applies.</p>
       </>
     ),
   },
@@ -135,7 +135,7 @@ const PRIVACY: Section[] = [
       <>
         <p>The site works without cookies of our own. Your browser’s local storage is used for two practical things: remembering your cookie choice, and stopping the same inquiry from being sent twice.</p>
         <p>With your permission, we may use <strong>Google Analytics</strong> and advertising tools from <strong>Google, Meta and TikTok</strong> to measure visits and the performance of our ads. These tools set cookies and may combine your visit with other information they hold. They load only after you choose “Accept” on the cookie notice. If you decline, they are not loaded at all.</p>
-        <p>You can change your mind at any time using “Cookie settings” at the bottom of any page. We also honor the Global Privacy Control signal: if your browser sends it, analytics and advertising tools stay off without your having to ask.</p>
+        <p>Whenever these tools are in use, you can change your mind at any time using “Cookie settings” at the bottom of any page. We also honor the Global Privacy Control signal: if your browser sends it, analytics and advertising tools stay off without your having to ask.</p>
       </>
     ),
   },
@@ -233,7 +233,7 @@ const TERMS: Section[] = [
     id: 'merch',
     title: 'Merchandise',
     body: (
-      <p>Soul Shades merchandise is printed, sold and shipped by our partner Spring (Creator-Spring) on its own website. Orders, payment, shipping and returns for merchandise are handled by Spring under its terms and policies.</p>
+      <p>Our merchandise store is closed while we move to a new provider. Earlier orders were printed, sold and shipped by Spring (Creator-Spring) on its own website, under its terms and policies.</p>
     ),
   },
   {
@@ -257,7 +257,7 @@ const TERMS: Section[] = [
     id: 'links',
     title: 'Other websites',
     body: (
-      <p>The site links to and embeds content from services we don’t control, including streaming platforms, YouTube, TikTok and Spring. We aren’t responsible for their content or practices.</p>
+      <p>The site links to and embeds content from services we don’t control, including streaming platforms, YouTube and TikTok. We aren’t responsible for their content or practices.</p>
     ),
   },
   {

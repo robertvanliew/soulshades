@@ -460,3 +460,9 @@ img, video { -webkit-touch-callout: none; -webkit-user-drag: none; }
 }
 .sp-hero-photo, .rp-photo { position: relative; }
 .sp-hero-credit { position: absolute; right: 14px; bottom: 12px; z-index: 2; margin: 0; padding: 3px 10px; border-radius: 999px; background: rgba(10,8,5,0.62); font-size: 13px; color: #fff; }
+
+/* Links inside sentences are underlined, so they don't rely on color alone. */
+.met-text p a, .met-box a, .mn p a, .pf-rights a, .ml p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* Landscape photos of the duo: a square keeps both of them in frame. */
+.sp-hero-photo--square { aspect-ratio: 1; }

@@ -38,7 +38,6 @@ const COLUMNS: { title: string; links: [label: string, href: string][] }[] = [
     ['Full live set', '/#listen'],
     ['Music store', '/#catalog'],
     ['Videos', '/#videos'],
-    ['Merch', '/#merch'],
   ] },
   { title: 'About', links: [
     ['About Soul Shades', '/#about'],

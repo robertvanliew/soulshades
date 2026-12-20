@@ -23,6 +23,9 @@ import { responsive } from './lib/img';
 import { useScrollReveal } from './lib/useScrollReveal';
 
 /* ── Merch — fulfilled by Creator-Spring, linked out rather than carted ── */
+// Spring closed every store in 2026. Set the new store and product links, then
+// turn this on and put Merch back in SiteNav.tsx and SiteFooter.tsx.
+const MERCH_OPEN: boolean = false;
 const MERCH_STORE = 'https://my-store-101bc91.creator-spring.com';
 const merch = [
   {
@@ -230,6 +233,7 @@ export default function App() {
         </section>
 
         {/* ── MERCH ── */}
+        {MERCH_OPEN && (
         <section className="ss-section" id="merch">
           <div className="ss-section-label">Merch</div>
           <h2 className="ss-section-title">Soul Shades <span>Merch</span></h2>
@@ -273,6 +277,7 @@ export default function App() {
             See the full shop <ExternalIcon />
           </a>
         </section>
+        )}
 
         {/* ── VIRAL MOMENTS ── */}
         <ViralMomentsSection subtitle="Moments that moved the crowd — now moving the internet." />
