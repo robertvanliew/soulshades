@@ -430,3 +430,31 @@ img, video { -webkit-touch-callout: none; -webkit-user-drag: none; }
   .sp-table tbody th { font-size: 17px; }
   .sp-table td { margin-top: 6px; }
 }
+
+/* ── No open holes: the panel's film takes up whatever height is left, and an
+   uneven number of notes shares the last row ── */
+@media (min-width: 901px) {
+  .met-cols--fill { align-items: stretch; }
+  .met-cols--fill .met-box { position: static; display: flex; flex-direction: column; }
+  .met-cols--fill .met-box-film { flex: 1 0 auto; aspect-ratio: auto; min-height: 300px; }
+  .met-cols--fill .met-box-film video { position: absolute; inset: 0; }
+  .sp.met .met-cols--fill .sp-block { margin-top: 56px; }
+}
+@media (min-width: 761px) {
+  .mn ul, .sg-items { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .mn ul > li, .sg-items > div { grid-column: span 2; }
+  /* two left over: halves. one left over: the last four go two by two */
+  .mn ul > li:first-child:nth-last-child(3n+2) ~ li:nth-last-child(-n+2),
+  .mn ul > li:first-child:nth-last-child(3n+1) ~ li:nth-last-child(-n+4),
+  .mn ul > li:first-child:nth-last-child(-n+2), .mn ul > li:first-child:nth-last-child(2) ~ li, .mn ul > li:first-child:nth-last-child(4),
+  .sg-items > div:first-child:nth-last-child(3n+2) ~ div:nth-last-child(-n+2),
+  .sg-items > div:first-child:nth-last-child(3n+1) ~ div:nth-last-child(-n+4),
+  .sg-items > div:first-child:nth-last-child(-n+2), .sg-items > div:first-child:nth-last-child(4) { grid-column: span 3; }
+}
+.faq-photo { display: none; }
+@media (min-width: 901px) {
+  .faq-side { display: flex; flex-direction: column; }
+  .faq-photo { position: relative; display: block; flex: 1 1 0; min-height: 300px; margin: 8px 0 0; overflow: hidden; border-radius: 20px; }
+  .faq-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+  .faq-photo figcaption { position: absolute; left: 16px; bottom: 12px; font-size: 13px; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
+}

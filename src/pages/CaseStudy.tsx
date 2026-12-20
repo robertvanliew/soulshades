@@ -110,7 +110,7 @@ const CONTENTSQUARE: Study = {
   related: [
     { href: '/events/live-violin-the-met-engelhard-court', label: 'Live violin at The Met', note: 'A holiday party in the Engelhard Court' },
     { href: '/events/nautadutilh-620-loft-garden', label: 'NautaDutilh at 620 Loft & Garden', note: 'A 175-guest rooftop reception' },
-    { href: '/corporate-event-entertainment-nyc', label: 'Corporate event entertainment', note: 'Formats, prices and how booking works' },
+    { href: '/corporate-event-entertainment-nyc', label: 'DJ + violin for corporate events', note: 'Formats, prices and how booking works' },
   ],
 };
 
@@ -190,7 +190,7 @@ const NAUTADUTILH: Study = {
   related: [
     { href: '/events/live-violin-the-met-engelhard-court', label: 'Live violin at The Met', note: 'A holiday party in the Engelhard Court' },
     { href: '/events/contentsquare-cx-circle-nyc', label: 'Contentsquare CX Circle NYC', note: '1,000+ guests at The Glasshouse' },
-    { href: '/corporate-event-entertainment-nyc', label: 'Corporate event entertainment', note: 'Formats, prices and how booking works' },
+    { href: '/corporate-event-entertainment-nyc', label: 'DJ + violin for corporate events', note: 'Formats, prices and how booking works' },
   ],
 };
 

@@ -92,6 +92,16 @@ const QUOTES = [
     event: 'NautaDutilh reception · 620 Loft & Garden',
   },
   {
+    // From the host's thank-you email. The Hutong client is never named.
+    text: 'Everyone loved the music and had a great time dancing! … [I] definitely would recommend you to any of my friends looking for a DJ and violin entertainment!',
+    name: 'Event host',
+    org: 'Private event at Hutong NYC',
+    photo: '/hutong-nyc-dj-booth-private-event.jpg',
+    photoAlt: 'DJ DX behind a glowing violet DJ booth with speakers and a keyboard, beside tall windows at Hutong in Bloomberg Tower, New York',
+    focus: '50% 55%',
+    event: 'Private event · Hutong NYC',
+  },
+  {
     // DJ DX played this one without Julie, so the card says so.
     text: 'The music selection was well suited for the event, you read the crowd perfectly, and everyone had a great time.',
     name: 'Senior Office Manager',

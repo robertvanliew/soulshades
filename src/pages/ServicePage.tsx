@@ -14,6 +14,14 @@ import { responsive } from '../lib/img';
    entertainment, residencies, private estates, and colleges and arenas. (Wedding-DJ and solo-violin searches stay with djdxmusic.com
    and julieschatzmusic.com; these pages link out to them.)
 
+   Who owns what, so the three sites don't compete (checked in Search Console,
+   December 2026). Don't aim a page here at a phrase on the first two lines:
+     djdxmusic.com         corporate event DJ, wedding DJ, private party DJ, Hamptons, office parties
+     julieschatzmusic.com  corporate event entertainment / music, wedding DJ with live violin (NYC, NJ),
+                           wedding musicians by county, galas, Hamptons and yachts
+     here                  DJ + live violin as a duo, residencies, private estates (Westchester,
+                           Fairfield County, Northern NJ), colleges and arenas
+
    Each page opens with a short, self-contained answer, uses question
    headings, and keeps prices in a real table, so both people and AI search
    can lift the facts cleanly. Every fact here is already stated elsewhere on
@@ -99,6 +107,13 @@ const ANNA: Quote = {
   org: 'NautaDutilh New York P.C.',
 };
 
+// From the host's thank-you email. The Hutong client is never named.
+const HUTONG: Quote = {
+  text: 'Everyone loved the music and had a great time dancing! … [I] definitely would recommend you to any of my friends looking for a DJ and violin entertainment!',
+  name: 'Event host',
+  org: 'Private event at Hutong NYC',
+};
+
 // DJ DX's solo booking: for the corporate page, which also books him alone.
 const LS_POWER: Quote = {
   text: 'The music selection was well suited for the event, you read the crowd perfectly, and everyone had a great time.',
@@ -180,7 +195,7 @@ const DUO: PageData = {
     { name: 'Violin + Piano Duo', bestFor: 'Ceremonies, cocktail hours and dinners, where the room should breathe.', price: 'Ceremony from $2,875' },
     { name: 'DJ + Live Piano', bestFor: 'A DJ set with live keys on top: jazz chords over house, soul over hip-hop.', price: 'Quoted per event' },
   ],
-  quotes: [SUE],
+  quotes: [SUE, HUTONG],
   faqs: [
     {
       q: 'How much does a DJ and violinist duo cost in NYC?',
@@ -210,7 +225,7 @@ const DUO: PageData = {
   ],
   related: [
     { href: '/wedding-dj-violin-duo-nyc', label: 'Weddings', note: 'Ceremony to reception, one act' },
-    { href: '/corporate-event-entertainment-nyc', label: 'Corporate event entertainment', note: 'Receptions, galas and launches' },
+    { href: '/corporate-event-entertainment-nyc', label: 'DJ + violin for corporate events', note: 'Receptions, galas and launches' },
     { href: '/private-estate-entertainment-ny-nj-ct', label: 'Private estates', note: 'Dinners, birthdays and house parties' },
     { href: '/dj-violin-residency-nyc', label: 'Residencies', note: 'A recurring night for hotels and lounges' },
     { href: '/college-arena-entertainment-ny-nj-ct', label: 'Colleges and arenas', note: 'Alumni galas, suites and sponsor parties' },
@@ -220,25 +235,25 @@ const DUO: PageData = {
 
 const CORPORATE: PageData = {
   path: '/corporate-event-entertainment-nyc',
-  title: 'Corporate Event Entertainment NYC | Soul Shades',
-  description: 'Live DJ + violin for NYC corporate events, trusted by Contentsquare and NautaDutilh. COI and W-9 on request. From $1,200 solo, $3,500 duo.',
+  title: 'DJ + Live Violin for Corporate Events NYC | Soul Shades',
+  description: 'DJ DX with Julie Schatz on live violin for NYC receptions, galas and client events. Booked by Contentsquare and NautaDutilh. COI and W-9. From $3,500.',
   crumb: 'Corporate Events',
   label: 'Corporate Events',
-  h1: <>Corporate Event Entertainment <span>in New York City</span></>,
+  h1: <>DJ + Live Violin <span>for corporate events in New York City</span></>,
   lead: (
     <>
-      Soul Shades provides live music for corporate events in New York: a DJ set with live violin, keys and
-      vocals, played by DJ DX and Julie Schatz. Recent clients include Baron Capital, at The Met; Contentsquare, with more than 1,000 guests
+      Soul Shades is a DJ and live violin duo for corporate events in New York. DJ DX plays the set and Julie Schatz
+      plays violin and keys and sings over it, live. Recent clients include Baron Capital, at The Met; Contentsquare, with more than 1,000 guests
       at The Glasshouse, and NautaDutilh New York P.C., with 175 guests at 620 Loft &amp; Garden in Rockefeller
-      Center. Corporate bookings start at $1,200 for a solo musician and $3,500 for the duo.
+      Center. The duo starts at $3,500.
     </>
   ),
   serviceId: 'duo-dj-violin',
-  serviceName: 'Corporate Event Entertainment',
-  serviceType: 'Live music and DJ entertainment for corporate events',
-  priceFrom: 1200,
+  serviceName: 'DJ + Live Violin for Corporate Events',
+  serviceType: 'DJ and live violin duo for corporate events',
+  priceFrom: 3500,
   hero: { src: '/nautadutilh-group-photo-cathedral-nyc.jpg', alt: 'Guests at the NautaDutilh corporate reception on the 620 Loft & Garden rooftop, Rockefeller Center', position: '64% 50%', wide: true },
-  facts: [['Starting at', '$1,200 solo · $3,500 duo'], ['Recent events', '175 to 1,000+ guests'], ['Paperwork', 'COI and W-9 on request'], ['Reply', 'Within 24–48 hours']],
+  facts: [['Starting at', '$3,500 for the duo'], ['Recent events', '175 to 1,000+ guests'], ['Paperwork', 'COI and W-9 on request'], ['Reply', 'Within 24–48 hours']],
   sections: [
     {
       h: 'What kind of corporate events does Soul Shades play?',
@@ -250,8 +265,9 @@ const CORPORATE: PageData = {
             violin as a featured moment in between.
           </p>
           <p>
-            For a smaller footprint, either artist plays solo: DJ DX for receptions and office parties, or Julie
-            Schatz on violin or piano for client dinners and cocktail hours.
+            Only need one of them? Book <Ext href="https://djdxmusic.com/corporate-event-dj-nyc-nj-ct">DJ DX for office parties
+            and receptions</Ext>, or <Ext href="https://julieschatzmusic.com/corporate-events/">Julie Schatz on violin or
+            piano for client dinners and cocktail hours</Ext>.
           </p>
         </>
       ),
@@ -281,9 +297,9 @@ const CORPORATE: PageData = {
   quotes: [ANNA, SUE, LS_POWER],
   faqs: [
     {
-      q: 'How much does corporate event entertainment cost in NYC?',
-      text: 'With Soul Shades, corporate bookings start at $1,200 for Julie Schatz on solo violin or piano, $2,800 for DJ DX, and $3,500 for the DJ + live violin duo. The final quote depends on the date, hours, location and production.',
-      a: <>With Soul Shades, corporate bookings start at $1,200 for Julie Schatz on solo violin or piano, $2,800 for DJ DX, and $3,500 for the DJ + live violin duo. The final quote depends on the date, hours, location and production.</>,
+      q: 'How much does a DJ and live violin duo cost for a corporate event?',
+      text: 'Soul Shades starts at $3,500 for the DJ + live violin duo at a corporate event. Booked solo, DJ DX starts at $2,800 and Julie Schatz on violin or piano at $1,200. The final quote depends on the date, hours, location and production.',
+      a: <>Soul Shades starts at $3,500 for the DJ + live violin duo at a corporate event. Booked solo, DJ DX starts at $2,800 and Julie Schatz on violin or piano at $1,200. The final quote depends on the date, hours, location and production.</>,
     },
     {
       q: 'Can you provide a certificate of insurance?',
@@ -509,15 +525,15 @@ const RESIDENCY: PageData = {
 
 const ESTATE: PageData = {
   path: '/private-estate-entertainment-ny-nj-ct',
-  title: 'Private Estate Entertainment NY, NJ & CT | Soul Shades',
-  description: 'A DJ and live violin duo for private homes and estates: milestone birthdays, anniversaries and dinners in NY, the Hamptons, NJ and CT. From $3,500.',
+  title: 'Private Estate Entertainment: Westchester, CT, NJ | Soul Shades',
+  description: 'A DJ and live violin duo for parties at private homes and estates in Westchester, Greenwich, Fairfield County and Northern New Jersey. From $3,500.',
   crumb: 'Private Estates',
   label: 'Private Estates',
-  h1: <>Private Estate Entertainment <span>New York, New Jersey &amp; Connecticut</span></>,
+  h1: <>Private Estate Entertainment <span>Westchester, Fairfield County &amp; Northern New Jersey</span></>,
   lead: (
     <>
-      Soul Shades is available for private parties at homes and estates across New York, the Hamptons, New Jersey
-      and Connecticut: milestone birthdays, anniversaries, engagement parties and dinners. DJ DX is on the decks,
+      Soul Shades is available for private parties at homes and estates in Westchester, Greenwich and the rest of
+      Fairfield County, and Northern New Jersey: milestone birthdays, anniversaries, engagement parties and dinners. DJ DX is on the decks,
       with Julie Schatz on violin, keys and vocals. Private bookings start at $3,500.
     </>
   ),
@@ -556,7 +572,8 @@ const ESTATE: PageData = {
           </p>
           <p>
             DJ DX has played an estate on his own: a private evening for Saks Fifth Avenue in Water Mill, New York, in
-            August 2026. <Ext href="https://djdxmusic.com/work/saks-fifth-avenue-water-mill">See that event on djdxmusic.com</Ext>.
+            August 2026. <Ext href="https://djdxmusic.com/work/saks-fifth-avenue-water-mill">See that event on djdxmusic.com</Ext>,
+            or <Ext href="https://djdxmusic.com/hamptons-luxury-dj">book him for the Hamptons</Ext>.
           </p>
         </>
       ),
@@ -570,12 +587,12 @@ const ESTATE: PageData = {
   ],
   events: [HUTONG_EVENT, ROOFTOP_EVENT, MET_EVENT],
   eventsTitle: 'Recent events',
-  quotes: [ANNA],
+  quotes: [HUTONG, ANNA],
   faqTitle: 'Questions hosts ask',
   faqs: [
     { q: 'How much does it cost to book a DJ and violinist for a private party?', a: 'The duo starts at $3,500. Travel outside New York City, longer hours and extra sound for a large property are listed on the written quote before you decide.' },
     { q: 'Can you keep our event private?', a: 'Yes. Tell us what should stay private when you inquire, such as names, the address or photos, and we’ll put it in the written agreement.' },
-    { q: 'Do you play in the Hamptons and Connecticut?', a: 'Yes. Both are available, along with New Jersey, Long Island and Westchester. Travel is quoted up front.' },
+    { q: 'Which areas do you cover for private parties?', a: 'Westchester, Greenwich and Fairfield County, Northern New Jersey and New York City, with Long Island and the Hamptons by arrangement. Travel is quoted up front.' },
     { q: 'Can you play outdoors?', a: 'Yes, with power within reach and a covered place to set up. We agree on a weather plan with you before the event.' },
     { q: 'Can we book just one of you?', a: 'Yes. DJ DX books private parties on his own from $2,800, and Julie Schatz plays solo violin and piano. One inquiry reaches both.' },
   ].map(f => ({ ...f, text: f.a })),
@@ -664,7 +681,7 @@ const CAMPUS: PageData = {
   ctaTitle: 'Have a date on the calendar?',
   ctaText: 'Tell us the event and the venue. We’ll confirm availability and send a written quote within 24–48 hours.',
   related: [
-    { href: '/corporate-event-entertainment-nyc', label: 'Corporate event entertainment', note: 'Receptions, galas and launches' },
+    { href: '/corporate-event-entertainment-nyc', label: 'DJ + violin for corporate events', note: 'Receptions, galas and launches' },
     { href: '/events/contentsquare-cx-circle-nyc', label: 'CX Circle at The Glasshouse', note: 'A reception for 1,000+ guests' },
     { href: '/epk', label: 'Press kit', note: 'Bios, photos and logos' },
   ],
@@ -799,6 +816,24 @@ function Body({ d }: { d: PageData }) {
     ],
   };
 
+  const formats = (
+    <section className="sp-block" id="formats" aria-labelledby="sp-formats">
+      <h2 id="sp-formats" className="sp-h2">{d.formatsTitle}</h2>
+      <div className="sp-table-wrap">
+        <table className="sp-table">
+          <thead>
+            <tr><th scope="col">Format</th><th scope="col">Best for</th><th scope="col">Starting price</th></tr>
+          </thead>
+          <tbody>
+            {d.formats.map(f => (
+              <tr key={f.name}><th scope="row">{f.name}</th><td>{f.bestFor}</td><td className="sp-price">{f.price}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="sp-note">Prices are starting rates in US dollars. Your quote depends on the date, hours, location and production, and always arrives in writing.</p>
+    </section>
+  );
   const page = (
     <article className={g ? 'sp met' : 'sp'}>
       <Helmet>
@@ -842,9 +877,11 @@ function Body({ d }: { d: PageData }) {
       </header>
 
       {g ? (
-        <div className="met-cols">
+        <div className="met-cols met-cols--fill">
           <div className="met-text">
             {d.sections.map(s => <section key={s.h}><h2>{s.h}</h2>{s.body}</section>)}
+            {/* Prices sit beside the panel, so the taller panel never leaves a hole here. */}
+            {formats}
           </div>
           <aside className="met-box" aria-label="At a glance">
             <PanelFilm slug={g.film} />
@@ -867,22 +904,7 @@ function Body({ d }: { d: PageData }) {
       </div>
       </>)}
 
-      <section className="sp-block" id="formats" aria-labelledby="sp-formats">
-        <h2 id="sp-formats" className="sp-h2">{d.formatsTitle}</h2>
-        <div className="sp-table-wrap">
-          <table className="sp-table">
-            <thead>
-              <tr><th scope="col">Format</th><th scope="col">Best for</th><th scope="col">Starting price</th></tr>
-            </thead>
-            <tbody>
-              {d.formats.map(f => (
-                <tr key={f.name}><th scope="row">{f.name}</th><td>{f.bestFor}</td><td className="sp-price">{f.price}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="sp-note">Prices are starting rates in US dollars. Your quote depends on the date, hours, location and production, and always arrives in writing.</p>
-      </section>
+      {!g && formats}
 
       {g && (
         <section className="met-stills" id="photos" aria-labelledby="sp-photos">

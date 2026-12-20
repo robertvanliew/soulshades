@@ -1,3 +1,4 @@
+import { responsive } from '../lib/img';
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -58,9 +59,14 @@ export default function FAQ() {
       </Helmet>
 
       <div className="faq-layout">
-        <div>
+        <div className="faq-side">
           <div className="ss-section-label">FAQ</div>
           <h2 className="ss-section-title" id="faq-title">Good to <span>know</span></h2>
+          {/* Fills the column beside the questions, whatever height they are. */}
+          <figure className="faq-photo">
+            <img {...responsive('/soul-shades-dj-dx-julie-schatz-press-kit.jpg', '(min-width: 901px) 420px, 1px')} alt="DJ DX in a black suit with a red rose and Julie Schatz in a white dress, laughing together indoors" loading="lazy" decoding="async" />
+            <figcaption>Photo: Morgan Kropilak</figcaption>
+          </figure>
         </div>
 
         <ul className="faq-list">

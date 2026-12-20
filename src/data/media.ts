@@ -271,7 +271,7 @@ export const MEDIA = {
   },
 
   'hutong-violin-over-the-set': {
-    kind: 'video', src: '/videos/hutong-nyc-violin-over-the-dj-set.mp4', preview: '/videos/hutong-nyc-violin-over-the-dj-set-preview.mp4', poster: '/hutong-nyc-violin-over-the-dj-set-poster.jpg', w: 720, h: 1280, seconds: 29, uploaded: '2026-11-29', event: 'hutong', people: ['julie', 'djdx'],
+    kind: 'video', src: '/videos/hutong-nyc-violin-over-the-dj-set.mp4', preview: '/videos/hutong-nyc-violin-over-the-dj-set-loop.mp4', poster: '/hutong-nyc-violin-over-the-dj-set-poster.jpg', w: 720, h: 1280, seconds: 29, uploaded: '2026-11-29', event: 'hutong', people: ['julie', 'djdx'],
     alt: 'Julie Schatz playing live violin beside DJ DX’s violet-lit booth and keyboard during a private event at Hutong NYC',
     cap: 'Julie Schatz over the set',
   },

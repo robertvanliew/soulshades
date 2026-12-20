@@ -38,13 +38,13 @@ const SHORT_BIO =
 /** Fills in the request form, so the sender only adds the details. */
 const photoRequest = (caption: string) => `I’d like to use this photo: ${caption}\n\nWhere it will appear: \nDates: \nOrganization: `;
 
-const PHOTOS: { src: string; alt: string; caption: string }[] = [
-  { src: '/ss-hero.jpg', alt: 'Soul Shades in profile wearing sunglasses and dark coats: DJ DX, left, and Julie Schatz, right', caption: 'Soul Shades, DJ DX and Julie Schatz' },
+const PHOTOS: { src: string; alt: string; caption: string; position?: string; credit?: string }[] = [
+  { src: '/soul-shades-dj-dx-julie-schatz-lakeside.jpg', alt: 'Julie Schatz in a white dress, veil and cream jacket beside DJ DX in a black suit with a red rose, both looking across a lake in autumn', caption: 'Soul Shades, DJ DX and Julie Schatz', position: '50% 21%', credit: 'Morgan Kropilak' },
   { src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', alt: 'DJ DX in headphones mixing on a turntable at The Glasshouse, New York, with the Hudson at dusk behind him, Contentsquare CX Circle NYC 2026', caption: 'DJ DX at The Glasshouse, NYC' },
   { src: '/nautadutilh-violin-skyline-nyc.jpg', alt: 'Julie Schatz smiling as she plays violin beside the keyboard and DJ booth on the 620 Loft & Garden rooftop, with St. Patrick’s Cathedral spires behind', caption: 'Julie Schatz, live violin, Rockefeller Center' },
   { src: '/julie-schatz-violin-cocktail-hour.jpg', alt: 'Julie Schatz in a black dress playing violin at an evening cocktail hour under string lights', caption: 'Julie Schatz at a cocktail hour' },
   { src: '/nautadutilh-dj-dx-620-loft-garden-nyc.jpg', alt: 'DJ DX in sunglasses and headphones beside his booth and keyboard on the 620 Loft & Garden rooftop, St. Patrick’s Cathedral behind', caption: 'DJ DX at 620 Loft & Garden' },
-  { src: '/nautadutilh-julie-violin-cathedral-nyc.jpg', alt: 'Julie Schatz playing violin beside the DJ booth on the 620 Loft & Garden rooftop, Rockefeller Center, New York', caption: 'On the rooftop, landscape' },
+  { src: '/nautadutilh-julie-violin-cathedral-nyc.jpg', alt: 'Julie Schatz playing violin beside the DJ booth on the 620 Loft & Garden rooftop, Rockefeller Center, New York', caption: 'On the rooftop, landscape', position: '68% 50%' },
 ];
 
 const LOGOS: { file: string; label: string; light?: boolean }[] = [
@@ -231,9 +231,9 @@ function Body() {
           {PHOTOS.map(p => (
             <li key={p.src}>
               <figure>
-                <img {...responsive(p.src, p.src.includes('violin-cathedral') ? '(min-width: 901px) 1380px, 300vw' : '(min-width: 901px) 420px, (min-width: 521px) 50vw, 100vw')} alt={p.alt} loading="lazy" decoding="async" />
+                <img {...responsive(p.src, p.src.includes('violin-cathedral') ? '(min-width: 901px) 1380px, 300vw' : '(min-width: 901px) 420px, (min-width: 521px) 50vw, 100vw')} alt={p.alt} style={{ objectPosition: p.position }} loading="lazy" decoding="async" />
                 <figcaption>
-                  <span>{p.caption}</span>
+                  <span>{p.caption}{p.credit && <>. Photo: {p.credit}</>}</span>
                   <MailLink topic="license" message={photoRequest(p.caption)} aria-label={`Request this photo: ${p.caption}`}>Request this photo</MailLink>
                 </figcaption>
               </figure>
