@@ -373,25 +373,51 @@ export const MEDIA = {
     ],
   },
 
+  'julie-schatz-620-loft-garden': {
+    kind: 'img', src: '/nautadutilh-julie-schatz-violin-portrait-nyc.jpg', w: 1152, h: 1440, event: 'nautadutilh', people: ['julie'],
+    alt: 'Julie Schatz smiling over her violin at NautaDutilh’s reception, with the hedges of the 620 Loft & Garden rooftop at Rockefeller Center behind her',
+    cap: 'Julie Schatz on the roof garden',
+    story: [
+      'Julie Schatz with her violin in the garden at 620 Loft & Garden, above Fifth Avenue.',
+      'She played violin and keys over DJ DX’s set, so guests heard songs they knew turned into something new in front of them.',
+      'Anna Naraine of NautaDutilh wrote afterwards that “the addition of the violin amplified our guests’ experience and made the evening memorable.”',
+    ],
+  },
   'nautadutilh-group-photo': {
     kind: 'img', src: '/nautadutilh-group-photo-cathedral-nyc.jpg', w: 1920, h: 960, event: 'nautadutilh',
     alt: 'NautaDutilh guests posing for a group photo in the 620 Loft & Garden rooftop garden at Rockefeller Center, St. Patrick’s Cathedral behind them',
     cap: 'The firm’s group photo, St. Patrick’s Cathedral behind',
+    story: [
+      'NautaDutilh’s people lined up on the lawn for a photo with St. Patrick’s Cathedral right across Fifth Avenue. There were 175 guests on the roof that evening.',
+      'One of our speakers is at the edge of the frame, on the left. Outdoors there are no walls to carry the sound, so where the speakers stand matters more than usual.',
+    ],
   },
   'rooftop-violin': {
     kind: 'img', src: '/nautadutilh-violin-skyline-nyc.jpg', w: 1600, h: 2133, event: 'nautadutilh', people: ['julie'],
     alt: 'Julie Schatz smiling as she plays violin beside the keyboard and DJ booth on the 620 Loft & Garden rooftop, with St. Patrick’s Cathedral spires behind',
     cap: 'Julie Schatz, live violin',
+    story: [
+      'Cocktail hour on the roof. Julie Schatz played violin and keys over DJ DX’s set, a few steps from the guests.',
+      'The keyboard in front of the booth is part of the act. Sue Krebs of NautaDutilh put it this way: “I love the uniqueness of keyboard and violin together with DJing.”',
+    ],
   },
   'rooftop-dj-dx': {
     kind: 'img', src: '/nautadutilh-dj-dx-620-loft-garden-nyc.jpg', w: 1600, h: 2133, event: 'nautadutilh', people: ['djdx'],
     alt: 'DJ DX in sunglasses and headphones beside his booth and keyboard on the 620 Loft & Garden rooftop, St. Patrick’s Cathedral behind',
     cap: 'DJ DX at the booth',
+    story: [
+      'DJ DX between songs, with the decks on one side and Julie’s keyboard on the other. The whole duo fits in this corner of the garden.',
+      'He played from cocktail hour through the after-party, and the music built as the evening went on.',
+    ],
   },
   'rooftop-after-dark': {
     kind: 'video', src: '/videos/nautadutilh-rooftop-night-nyc.mp4', poster: '/nautadutilh-rooftop-night-poster.jpg', w: 540, h: 960, seconds: 17, event: 'nautadutilh', uploaded: '2026-11-13',
     alt: 'DJ DX mixing at a violet-lit booth after dark on the 620 Loft & Garden rooftop, with Midtown Manhattan’s lit towers behind him',
     cap: 'After dark on the rooftop',
+    story: [
+      'The same booth, a few hours on. The cathedral view has given way to lit towers, and the booth glows violet.',
+      'This is the after-party end of the night, with DJ DX still at the decks. The clip walks around the booth and turns back towards the guests.',
+    ],
   },
 } satisfies Record<string, Media>;
 export type MediaSlug = keyof typeof MEDIA;

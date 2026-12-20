@@ -18,7 +18,7 @@ const TOP = {
   'violin-facing-the-court': 36, 'booth-and-tiffany-windows': 27, 'view-from-the-decks': 15, 'dj-dx-at-the-met': 33, 'the-met-christmas-tree': 12, 'the-met-at-night': 24,
   'hutong-violin-over-the-set': 14, 'hutong-booth': 36, 'hutong-dance-floor': 42,
   'dj-dx-at-the-glasshouse': 25, 'cx-circle-reception': 30.5, 'the-glasshouse-nyc': 28, 'glasshouse-booth': 46, 'event-contentsquare': 25,
-  'rooftop-violin': 47, 'rooftop-dj-dx': 31, 'rooftop-after-dark': 22,
+  'julie-schatz-620-loft-garden': 9, 'rooftop-violin': 47, 'rooftop-dj-dx': 31, 'rooftop-after-dark': 22,
 };
 for (const [slug, m] of Object.entries({ ...MEDIA, ...EXTRA })) {
   const src = fs.readFileSync(`public${m.poster ?? m.src}`);

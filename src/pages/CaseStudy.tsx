@@ -132,7 +132,8 @@ const NAUTADUTILH: Study = {
       Julie Schatz layered live violin and keys on top, from cocktail hour through the after-party.
     </>
   ),
-  hero: { src: '/nautadutilh-julie-schatz-violin-portrait-nyc.jpg', alt: 'Julie Schatz smiling over her violin at NautaDutilh’s reception, with the hedges of the 620 Loft & Garden rooftop at Rockefeller Center behind her' },
+  hero: { src: '/nautadutilh-julie-schatz-violin-portrait-nyc.jpg', alt: 'Julie Schatz smiling over her violin at NautaDutilh’s reception, with the hedges of the 620 Loft & Garden rooftop at Rockefeller Center behind her', slug: 'julie-schatz-620-loft-garden' },
+  layout: 'story',
   facts: [['Client', 'NautaDutilh New York P.C.'], ['Date', 'June 2, 2026'], ['Guests', '175'], ['Set', 'DJ set with live violin and keys']],
   sections: [
     {

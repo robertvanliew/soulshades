@@ -34,7 +34,7 @@ const ALL = ORDER.flatMap(id => (Object.keys(MEDIA) as MediaSlug[]).filter(s => 
 
 /** What a planner asks to see. Only what is visible in each picture. */
 const SHOWS = {
-  violin: ['live-violin-in-the-court', 'violin-by-the-reflecting-pool', 'from-the-violin-to-the-party', 'violin-facing-the-court', 'hutong-violin-over-the-set', 'rooftop-violin'],
+  violin: ['live-violin-in-the-court', 'violin-by-the-reflecting-pool', 'from-the-violin-to-the-party', 'violin-facing-the-court', 'hutong-violin-over-the-set', 'julie-schatz-620-loft-garden', 'rooftop-violin'],
   booth: ['the-booth-under-the-loggia', 'booth-and-tiffany-windows', 'dj-dx-at-the-met', 'hutong-violin-over-the-set', 'hutong-booth', 'dj-dx-at-the-glasshouse', 'cx-circle-reception', 'glasshouse-booth', 'rooftop-dj-dx', 'rooftop-after-dark'],
   room: ['the-met-engelhard-court-reception', 'from-the-violin-to-the-party', 'view-from-the-decks', 'the-met-christmas-tree', 'the-met-at-night', 'hutong-dance-floor', 'cx-circle-reception', 'the-glasshouse-nyc', 'nautadutilh-group-photo'],
 } satisfies Record<string, MediaSlug[]>;
