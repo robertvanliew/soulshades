@@ -28,8 +28,6 @@ type Study = {
   lead: ReactNode;
   /** slug: the hero opens in the viewer, ahead of the gallery. */
   hero: { src: string; alt: string; position?: string; slug?: MediaSlug };
-  /** The cream story panel in the viewer; every photo then needs a story (media.ts). */
-  layout?: 'story';
   facts: Fact[];
   sections: { h: string; body: ReactNode }[];
   gallery: MediaSlug[];
@@ -63,7 +61,6 @@ const CONTENTSQUARE: Study = {
     </>
   ),
   hero: { src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', alt: 'DJ DX in headphones mixing on a turntable at The Glasshouse, New York, with the Hudson at dusk behind him, Contentsquare CX Circle NYC 2026', position: '50% 40%', slug: 'dj-dx-at-the-glasshouse' },
-  layout: 'story',
   facts: [['Client', 'Contentsquare'], ['Date', 'October 13, 2026'], ['Guests', '1,000+'], ['Set', 'Evening reception, 5 to 7 pm']],
   sections: [
     {
@@ -133,7 +130,6 @@ const NAUTADUTILH: Study = {
     </>
   ),
   hero: { src: '/nautadutilh-julie-schatz-violin-portrait-nyc.jpg', alt: 'Julie Schatz smiling over her violin at NautaDutilh’s reception, with the hedges of the 620 Loft & Garden rooftop at Rockefeller Center behind her', slug: 'julie-schatz-620-loft-garden' },
-  layout: 'story',
   facts: [['Client', 'NautaDutilh New York P.C.'], ['Date', 'June 2, 2026'], ['Guests', '175'], ['Set', 'DJ set with live violin and keys']],
   sections: [
     {
@@ -253,7 +249,7 @@ function Body({ d }: { d: Study }) {
   };
 
   return (
-    <MediaGroup slugs={slugs} label={`${d.crumb}: photos and video`} layout={d.layout}>
+    <MediaGroup slugs={slugs} label={`${d.crumb}: photos and video`}>
     <article className="sp">
       <Helmet>
         <title>{d.title}</title>

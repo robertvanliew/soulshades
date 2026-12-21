@@ -187,7 +187,7 @@ function Body() {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      <MediaGroup slugs={ALL} label="Soul Shades at The Met: photos and video" layout="story">
+      <MediaGroup slugs={ALL} label="Soul Shades at The Met: photos and video">
         <nav className="sp-crumbs" aria-label="Breadcrumb">
           <a href="/">Soul Shades</a><span aria-hidden="true">/</span>
           <a href="/corporate-event-entertainment-nyc">Corporate Events</a><span aria-hidden="true">/</span>

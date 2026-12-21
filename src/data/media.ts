@@ -202,7 +202,7 @@ export type Media = {
   alt: string;
   cap: string;
   /** The story panel: two or three short paragraphs, confirmed facts only. */
-  story?: readonly string[];
+  story: readonly string[];
   event: EventId;
   people?: PersonId[];
   /** Where things are in the frame, in % from the left and top. */
@@ -322,16 +322,30 @@ export const MEDIA = {
     kind: 'video', src: '/videos/hutong-nyc-violin-over-the-dj-set.mp4', preview: '/videos/hutong-nyc-violin-over-the-dj-set-loop.mp4', poster: '/hutong-nyc-violin-over-the-dj-set-poster.jpg', w: 720, h: 1280, seconds: 29, uploaded: '2026-11-29', event: 'hutong', people: ['julie', 'djdx'],
     alt: 'Julie Schatz playing live violin beside DJ DX’s violet-lit booth and keyboard during a private event at Hutong NYC',
     cap: 'Julie Schatz over the set',
+    story: [
+      'Julie Schatz on live violin, an arm’s length from the booth, with her keyboard beside her.',
+      'DJ DX’s set runs underneath while she plays on top, so the two sound like one act. The clip starts close to the violin, then swings around the booth to show the whole corner.',
+      'The host wrote afterwards that they “definitely would recommend you to any of my friends looking for a DJ and violin entertainment!”',
+    ],
   },
   'hutong-booth': {
     kind: 'img', src: '/hutong-nyc-dj-booth-private-event.jpg', w: 1200, h: 1600, event: 'hutong',
     alt: 'DJ DX behind a glowing violet DJ booth with speakers and a keyboard, beside tall windows at Hutong in Bloomberg Tower, New York',
     cap: 'The booth by the windows',
+    story: [
+      'The booth stood in the corner by Hutong’s tall windows, glowing violet, with colored light showing through the shades behind DJ DX.',
+      'Julie Schatz’s keyboard is on the right. DJ, violin and keys all fit in this one corner, which left the floor in front of the bar clear for dancing.',
+    ],
   },
   'hutong-dance-floor': {
     kind: 'video', src: '/videos/hutong-nyc-dance-floor-opens.mp4', preview: '/videos/hutong-nyc-dance-floor-opens-preview.mp4', poster: '/hutong-nyc-dance-floor-opens-poster.jpg', w: 720, h: 1280, seconds: 23, uploaded: '2026-11-29', event: 'hutong',
     alt: 'Guests dancing in front of the bar at a private event at Hutong NYC, filmed from behind DJ DX’s laptop',
     cap: 'The dance floor opens',
+    story: [
+      'The speeches came first. Then the music took over, and guests filled the floor in front of the bar.',
+      'This is the view from behind the decks. Near the end, the camera drops to the turntable and mixer, then comes back up to the dancing.',
+      'The host put it simply: “Everyone loved the music and had a great time dancing!”',
+    ],
   },
 
   'dj-dx-at-the-glasshouse': {

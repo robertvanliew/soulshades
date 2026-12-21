@@ -12,9 +12,8 @@ import { creditOf, ENTRIES, eventOf, holderOf, media, PEOPLE, shareUrl, yearOf, 
 /* The full-screen photo and video viewer. Wrap a group of tiles in
    <MediaGroup slugs=…>; any <MediaTile> inside opens it, and it steps through
    that group. The side panel (a sheet on phones) says what is in the picture,
-   who is playing, where it was taken and who owns it. With layout="story" the
-   panel moves to the left in cream and opens with the photo's own story; every
-   photo in that group needs a `story` in media.ts.
+   who is playing, where it was taken and who owns it. It opens with the
+   photo's own `story` from media.ts.
 
    History: opening from a click adds one entry, so Back closes the viewer. A
    visitor who arrives on a shared #photo= link gets NO extra entry, so Back
@@ -160,7 +159,7 @@ function Stage({ m, active, onActive, onStep, onDismiss }: { m: Media; active: s
 }
 
 /* ── The info panel ── */
-function Panel({ slug, story, active, onActive, onBook }: { slug: MediaSlug; story?: boolean; active: string | null; onActive: (k: string | null) => void; onBook: () => void }) {
+function Panel({ slug, active, onActive, onBook }: { slug: MediaSlug; active: string | null; onActive: (k: string | null) => void; onBook: () => void }) {
   const m = media(slug);
   const ev = eventOf(m);
   const holder = holderOf(m);
@@ -181,8 +180,8 @@ function Panel({ slug, story, active, onActive, onBook }: { slug: MediaSlug; sto
   return (
     <div className="mv-info">
       <h2 className="mv-title">{m.cap}</h2>
-      {story && <p className="mv-when">{ev.date}<br />{ev.place}</p>}
-      {(story && m.story ? m.story : [ev.story]).map(p => <p key={p} className="mv-story">{p}</p>)}
+      <p className="mv-when">{ev.date}<br />{ev.place}</p>
+      {m.story.map(p => <p key={p} className="mv-story">{p}</p>)}
 
       {m.people && (
         <ul className="mv-people">
@@ -248,7 +247,7 @@ const Open = createContext<(slug: MediaSlug, from?: HTMLElement | null) => void>
 /** Opens a photo in the surrounding MediaGroup. */
 export const useOpenMedia = () => useContext(Open);
 
-export function MediaGroup({ slugs, label, layout, children }: { slugs: readonly MediaSlug[]; label: string; layout?: 'story'; children: ReactNode }) {
+export function MediaGroup({ slugs, label, children }: { slugs: readonly MediaSlug[]; label: string; children: ReactNode }) {
   const [slug, setSlug] = useState<MediaSlug | null>(null);
   const [info, setInfo] = useState(true);
   const [active, setActive] = useState<string | null>(null);
@@ -335,10 +334,9 @@ export function MediaGroup({ slugs, label, layout, children }: { slugs: readonly
   }, [index, slugs]);
 
   const m = slug ? media(slug) : null;
-  const story = layout === 'story';
   const panel = slug && (
     <aside key="panel" className="mv-panel" id="mv-panel" aria-label="About this picture" inert={!info}>
-      <Panel key={slug} slug={slug} story={story} active={active} onActive={setActive} onBook={() => close(() => openBooking('duo-dj-violin'))} />
+      <Panel key={slug} slug={slug} active={active} onActive={setActive} onBook={() => close(() => openBooking('duo-dj-violin'))} />
     </aside>
   );
   return (
@@ -349,7 +347,7 @@ export function MediaGroup({ slugs, label, layout, children }: { slugs: readonly
           <Dialog.Content
             className="mv"
             data-info={info || undefined}
-            data-layout={layout}
+            data-layout="story"
             aria-describedby={undefined}
             onEscapeKeyDown={e => { if (document.querySelector('.mv .shr-menu')) e.preventDefault(); }}
             onOpenAutoFocus={e => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }}
@@ -364,7 +362,7 @@ export function MediaGroup({ slugs, label, layout, children }: { slugs: readonly
             <Dialog.Title className="mv-sr">{label}</Dialog.Title>
             {slug && m && (
               <>
-                {story && panel}
+                {panel}
                 <div className="mv-main">
                   <div className="mv-bar">
                     <span className="mv-count">{index + 1} of {slugs.length}</span>
@@ -390,7 +388,6 @@ export function MediaGroup({ slugs, label, layout, children }: { slugs: readonly
                     </>
                   )}
                 </div>
-                {!story && panel}
               </>
             )}
           </Dialog.Content>
