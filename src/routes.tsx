@@ -14,12 +14,13 @@ import SharedPhoto from './pages/SharedPhoto';
 import GetUpPage from './pages/GetUp';
 import EpkPage from './pages/Epk';
 import VideoPage from './pages/VideoPage';
-import { CLIPS, clipPath } from './data/media';
+import PhotoPage from './pages/PhotoPage';
+import { CLIPS, clipPath, PHOTOS, photoPath } from './data/media';
 
 /* Every page on the site, in one place. The browser entry (main.tsx) and the
    build-time prerenderer (entry-server.tsx) both render this, so a page can't
    exist for visitors but be missing from the HTML that search engines get. */
-export const PRERENDER_PATHS = ['/', '/dj-violin-duo-nyc', '/wedding-dj-violin-duo-nyc', '/corporate-event-entertainment-nyc', '/corporate-event-entertainment-stamford-greenwich-ct', '/dj-violin-residency-nyc', '/private-estate-entertainment-ny-nj-ct', '/college-arena-entertainment-ny-nj-ct', '/epk', '/performances', '/events/live-violin-the-met-engelhard-court', '/events/contentsquare-cx-circle-nyc', '/events/nautadutilh-620-loft-garden', '/get-up', '/media-license', '/privacy', '/terms', '/thank-you', ...CLIPS.map(clipPath)];
+export const PRERENDER_PATHS = ['/', '/dj-violin-duo-nyc', '/wedding-dj-violin-duo-nyc', '/corporate-event-entertainment-nyc', '/corporate-event-entertainment-stamford-greenwich-ct', '/dj-violin-residency-nyc', '/private-estate-entertainment-ny-nj-ct', '/college-arena-entertainment-ny-nj-ct', '/epk', '/performances', '/events/live-violin-the-met-engelhard-court', '/events/contentsquare-cx-circle-nyc', '/events/nautadutilh-620-loft-garden', '/get-up', '/media-license', '/privacy', '/terms', '/thank-you', ...CLIPS.map(clipPath), ...PHOTOS.map(photoPath)];
 
 export default function AppRoutes() {
   return (
@@ -40,6 +41,7 @@ export default function AppRoutes() {
       <Route path="/events/contentsquare-cx-circle-nyc" element={<ContentsquarePage />} />
       <Route path="/events/nautadutilh-620-loft-garden" element={<NautaDutilhPage />} />
       <Route path="/videos/:slug" element={<VideoPage />} />
+      <Route path="/photos/:slug" element={<PhotoPage />} />
       <Route path="/get-up" element={<GetUpPage />} />
       <Route path="/media-license" element={<MediaLicensePage />} />
       <Route path="/privacy" element={<Privacy />} />

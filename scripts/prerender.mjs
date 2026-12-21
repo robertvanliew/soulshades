@@ -67,15 +67,15 @@ try {
   }
 
   /* /share/<photo>: what a link preview reads (that photo, its caption and
-     event), then straight on to the photo on /performances. Not for search:
+     event), then straight on to its own page (/photos/ or /videos/). Not for search:
      noindex, and absent from the sitemap, so they can't become thin pages. */
-  const { MEDIA, SHARE_H, SHARE_W, clipPath, creditOf, eventOf, shareCard, shareText, shareUrl } = await vite.ssrLoadModule('/src/data/media.ts');
+  const { MEDIA, SHARE_H, SHARE_W, creditOf, eventOf, pagePath, shareCard, shareText, shareUrl } = await vite.ssrLoadModule('/src/data/media.ts');
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   mkdirSync(join(dist, 'share'), { recursive: true });
   for (const [slug, m] of Object.entries(MEDIA)) {
     const card = `/share/${slug}.jpg`;
     if (!existsSync(join(dist, card))) throw new Error(`${card} is missing: run node scripts/make-share-cards.mjs`);
-    const ev = eventOf(m), to = m.kind === 'video' ? clipPath(slug) : `/performances#photo=${slug}`, title = esc(shareText(slug)), text = esc(`${m.alt}. Credit: ${creditOf(m)}.`), img = shareCard(slug);
+    const ev = eventOf(m), to = pagePath(slug), title = esc(shareText(slug)), text = esc(`${m.alt}. Credit: ${creditOf(m)}.`), img = shareCard(slug);
     writeFileSync(join(dist, 'share', `${slug}.html`), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title><meta name="description" content="${text}"><meta name="robots" content="noindex, follow">
@@ -98,6 +98,7 @@ try {
   xml = xml.replace(/(<url>\s*<loc>https:\/\/soulshadesmusic\.com([^<]*)<\/loc>[\s\S]*?)(\s*<\/url>)/g, (all, head, path, tail) => {
     const file = join(dist, path === '/' ? 'index.html' : `${path.slice(1)}.html`);
     if (!existsSync(file)) throw new Error(`sitemap lists ${path}, which was not built`);
+    if (/<meta name="robots" content="noindex/.test(readFileSync(file, 'utf8'))) throw new Error(`sitemap lists ${path}, which is noindex`);
     const seen = new Set(), vids = [];
     for (const [, json] of readFileSync(file, 'utf8').matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
       const walk = n => { if (Array.isArray(n)) return n.forEach(walk); if (!n || typeof n !== 'object') return;
@@ -120,8 +121,12 @@ try {
   });
   xml = xml.replace('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"', '$&\n        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"');
   if (!xml.includes('xmlns:video')) throw new Error('sitemap: no video namespace');
+  // Every photo page that's open to Google must be in the sitemap.
+  const { PHOTOS, photoIndexed, photoPath } = await vite.ssrLoadModule('/src/data/media.ts');
+  const unlisted = PHOTOS.filter(p => photoIndexed(p) && !xml.includes(`<loc>https://soulshadesmusic.com${photoPath(p)}</loc>`));
+  if (unlisted.length) throw new Error(`sitemap is missing photo pages: ${unlisted.join(', ')}`);
   writeFileSync(sm, xml);
-  console.log(`sitemap: ${clips} video entries`);
+  console.log(`sitemap: ${clips} video entries, ${PHOTOS.filter(photoIndexed).length} photo pages`);
 } catch (err) {
   failed = true;
   console.error('\nprerender failed:', err?.stack || err);

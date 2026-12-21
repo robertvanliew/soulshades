@@ -543,4 +543,31 @@ img, video { -webkit-touch-callout: none; -webkit-user-drag: none; }
   .clip-film { position: static; justify-self: center; max-width: 420px; }
   .clip-more { margin-top: 72px; }
   .clip-more ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pho--wide .clip-text { display: block; }
+  .clip-film.pho-pic { position: relative; top: auto; }
 }
+
+/* ── Photo pages (src/pages/PhotoPage.tsx): the clip page, with a photo ── */
+.pho-pic { margin: 0; }
+.pho-pic img { display: block; width: 100%; height: auto; max-height: calc(100svh - 140px); object-fit: contain; border-radius: 18px; background: #000; }
+.pho-pic .lb-hit { bottom: 40px; border-radius: 18px; cursor: zoom-in; }
+.pho-pic figcaption { margin-top: 12px; text-align: center; }
+.pho-pic figcaption button { border: 0; background: none; color: var(--text-2); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); cursor: pointer; }
+.pho-pic figcaption button:hover { color: var(--text-1); }
+.pho--wide .clip-main { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pho--wide .clip-film { position: relative; top: auto; max-width: none; justify-self: stretch; }
+/* Wide photos: story and record on the left, what's in the picture on the right. */
+.pho--wide .clip-text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; grid-template-areas: "a in" "rec in"; gap: 0 72px; align-items: start; }
+.pho--wide .pho-a { grid-area: a; }
+.pho--wide .pho-in { grid-area: in; margin-top: 44px; }
+.pho--wide .pho-rec { grid-area: rec; }
+.clip section { padding: 0 !important; }
+.pho-in { margin-top: 36px; }
+.pho-in h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: 28px; font-weight: 400; color: var(--text-1); }
+.pho-in ul { display: grid; gap: 22px; margin-top: 16px; list-style: none; }
+.pho-in strong { display: block; font-size: 16px; font-weight: 600; color: var(--text-1); }
+.pho-in li > span { display: block; margin-top: 2px; font-size: 13px; color: var(--text-3); }
+.pho-in li > p { max-width: 58ch; margin-top: 8px; font-size: 15px; line-height: 1.65; color: rgba(244,244,245,0.75); }
+.pho-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.pho-links a { font-size: 14px; color: var(--gold2); text-underline-offset: 4px; }
+.clip-facts dd a { margin-left: 4px; color: var(--gold2); text-underline-offset: 4px; }

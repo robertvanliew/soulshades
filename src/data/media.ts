@@ -221,6 +221,7 @@ export const MEDIA = {
     kind: 'img', src: WIDE, w: 2400, h: 1350, event: 'met',
     alt: 'Guests in evening wear under the gilded statue of Diana and the lit bank facade at Baron Capital’s holiday party, Charles Engelhard Court, The Met',
     cap: 'The holiday party under Diana',
+    title: 'Baron Capital’s holiday party under the gilded Diana in The Met’s Engelhard Court',
     story: [
       'Baron Capital’s holiday party gathered here, on the open floor below the gilded Diana, with an old Wall Street bank front lit up behind her.',
       'The music came from the far end of the court. DJ DX played from a booth across the reflecting pool, and Julie Schatz carried her violin out among the guests. Nothing had to be built in front of the art.',
@@ -231,6 +232,7 @@ export const MEDIA = {
     kind: 'img', src: '/met-museum-live-violin-and-dj-duo.jpg', w: 2062, h: 1563, event: 'met', people: ['julie', 'djdx'], courtesy: 'Scarlett Entertainment',
     alt: 'Julie Schatz playing violin beside DJ DX, smiling at a white DJ booth, under the lanterns of the Tiffany loggia and its stained glass at The Met',
     cap: 'Julie Schatz and DJ DX at The Met',
+    title: 'Julie Schatz on live violin beside DJ DX under the Tiffany loggia at The Met',
     story: [
       'This is Soul Shades: Julie Schatz with her violin up, DJ DX at the booth, a few steps apart.',
       'The clips from this night show Julie out in the court among the guests. Here she is back beside the booth, playing over the set with DJ DX next to her.',
@@ -242,6 +244,7 @@ export const MEDIA = {
     kind: 'img', src: '/met-museum-dj-booth-laurelton-hall-loggia.jpg', w: 1554, h: 1547, event: 'met', people: ['djdx'], courtesy: 'Scarlett Entertainment',
     alt: 'DJ DX at a white booth centered in the Tiffany loggia at The Met, seen across the reflecting pool, with flower-topped columns, lanterns, stained glass and bronze fountains',
     cap: 'The booth, framed by the loggia',
+    title: 'The Soul Shades booth framed by the Tiffany loggia, across the reflecting pool at The Met',
     story: [
       'Straight on from across the reflecting pool: four flower-topped columns, three hanging lanterns, stained glass, and DJ DX in the middle of it.',
       'The columns come from the entrance to Laurelton Hall, Louis Comfort Tiffany’s own house on Long Island.',
@@ -253,6 +256,7 @@ export const MEDIA = {
     kind: 'img', src: '/met-museum-engelhard-court-set-for-holiday-party.jpg', w: 2370, h: 1484, event: 'met', courtesy: 'Scarlett Entertainment',
     alt: 'The Met’s Charles Engelhard Court set for a holiday party, with green-draped tables among the sculptures, the gilded Diana and the lit bank facade under a glass roof',
     cap: 'The court, set for the party',
+    title: 'The Met’s Charles Engelhard Court set with tables for a holiday party',
     story: [
       'Green-draped tables stand among the sculpture, the bars are staffed and the bank facade is lit. All that is missing is the guests.',
       'Everything here fits around the art. So did the music: DJ DX’s booth stood across the reflecting pool, and Julie Schatz needed only room to walk.',
@@ -306,6 +310,7 @@ export const MEDIA = {
     kind: 'img', src: '/met-museum-live-violin-engelhard-court.jpg', w: 2400, h: 3200, event: 'met', people: ['julie'],
     alt: 'Julie Schatz from behind, playing violin beside the reflecting pool and facing the sculpture and bank facade of The Met’s Engelhard Court',
     cap: 'What Julie saw from the pool edge',
+    title: 'A violinist’s view of The Met’s Engelhard Court from the edge of the reflecting pool',
     story: [
       'This is the performer’s view. Julie is facing the court, with the sculpture spread out in front of her and the bank facade closing off the far end.',
       'The party was at that far end. Everything she played from this spot crossed the room towards it.',
@@ -316,6 +321,7 @@ export const MEDIA = {
     kind: 'img', src: '/met-museum-violinist-julie-schatz-engelhard-court.jpg', w: 2400, h: 3200, event: 'met', people: ['julie'],
     alt: 'Julie Schatz playing violin at the edge of the reflecting pool in The Met’s Engelhard Court, with bronze and marble sculpture and green-draped tables behind her',
     cap: 'Julie among the sculpture',
+    title: 'Julie Schatz playing live violin among the sculpture of The Met’s Engelhard Court',
     story: [
       'Here Julie faces the camera. She is at the edge of the reflecting pool, with bronze and marble sculpture behind her and the tables dressed in green.',
       'She played among the tables and the art, so the music reached guests wherever they stood.',
@@ -326,6 +332,7 @@ export const MEDIA = {
     kind: 'img', src: LOGGIA, w: 2400, h: 3200, event: 'met', people: ['djdx'],
     alt: 'DJ DX at a white booth between the flower-topped columns of the Tiffany loggia at The Met, with stained glass behind and a winged bronze fountain in the pool',
     cap: 'The booth under the loggia',
+    title: 'The Soul Shades booth between Tiffany’s columns and stained glass at The Met',
     story: [
       'The columns once stood at the entrance to Louis Comfort Tiffany’s own house on Long Island. For one night they framed a DJ booth.',
       'The booth was plain white, so it sat quietly among the stone and glass. DJ DX played from between the columns while Julie walked the room with her violin.',
@@ -337,6 +344,7 @@ export const MEDIA = {
     kind: 'img', src: '/met-museum-engelhard-court-diana-holiday-party.jpg', w: 2400, h: 3200, event: 'met',
     alt: 'View over DJ DX’s laptop across the reflecting pool to holiday party guests and the gilded Diana in The Met’s Engelhard Court',
     cap: 'The view from the decks',
+    title: 'From the Soul Shades booth across the reflecting pool to the party at The Met',
     story: [
       'Past the laptop and across the water, this is what DJ DX had in front of him: the pool, then the guests, then Diana above them.',
       'A DJ reads a room by watching it. Here that meant looking the full length of a museum court.',
@@ -347,6 +355,7 @@ export const MEDIA = {
     kind: 'img', src: '/met-museum-dj-dx-engelhard-court.jpg', w: 2400, h: 3200, event: 'met', people: ['djdx'],
     alt: 'DJ DX in a white shirt mixing at a white DJ booth beside a flower-topped Tiffany column and stained glass windows at The Met',
     cap: 'DJ DX at the booth',
+    title: 'DJ DX of Soul Shades at the booth beside the Tiffany stained glass at The Met',
     story: [
       'DJ DX at work, a Tiffany column on one side and stained glass behind him.',
       'He ran the music while Julie was out in the room with her violin, so the duo played from two places at once.',
@@ -356,6 +365,7 @@ export const MEDIA = {
     kind: 'img', src: '/met-museum-christmas-tree-2026.jpg', w: 2400, h: 3200, event: 'met',
     alt: 'The Met’s 2026 Christmas tree hung with angels above a Nativity scene, in front of a tall iron choir screen',
     cap: 'The museum’s tree, on the way in',
+    title: 'The Met’s 2026 Christmas tree and Nativity scene, on the way in to the party',
     story: [
       'The museum’s 2026 Christmas tree, hung with angels above a Nativity scene, in front of a tall iron choir screen.',
       'We passed it on the way to the party.',
@@ -365,6 +375,7 @@ export const MEDIA = {
     kind: 'img', src: '/met-museum-fifth-avenue-at-night.jpg', w: 2400, h: 3200, event: 'met',
     alt: 'The columned Fifth Avenue entrance of The Metropolitan Museum of Art lit gold at night, above its front steps',
     cap: 'The museum from Fifth Avenue',
+    title: 'The Metropolitan Museum of Art’s Fifth Avenue entrance lit up on the night of the party',
     story: [
       'The front of the museum at night, lit gold above the steps.',
       'The Charles Engelhard Court is inside, at the entrance to the American Wing.',
@@ -386,6 +397,7 @@ export const MEDIA = {
     kind: 'img', src: '/hutong-nyc-dj-booth-private-event.jpg', w: 1200, h: 1600, event: 'hutong',
     alt: 'DJ DX behind a glowing violet DJ booth with speakers and a keyboard, beside tall windows at Hutong in Bloomberg Tower, New York',
     cap: 'The booth by the windows',
+    title: 'The Soul Shades booth by the windows at Hutong NYC, Bloomberg Tower',
     story: [
       'The booth stood in the corner by Hutong’s tall windows, glowing violet, with colored light showing through the shades behind DJ DX.',
       'Julie Schatz’s keyboard is on the right. DJ, violin and keys all fit in this one corner, which left the floor in front of the bar clear for dancing.',
@@ -407,6 +419,7 @@ export const MEDIA = {
     kind: 'img', src: '/glasshouse-dj-dx-contentsquare-nyc.jpg', w: 1200, h: 1600, event: 'contentsquare', people: ['djdx'],
     alt: 'DJ DX in headphones mixing on a turntable at The Glasshouse, New York, with the Hudson at dusk behind him, Contentsquare CX Circle NYC 2026',
     cap: 'DJ DX as the sun went down',
+    title: 'DJ DX of Soul Shades as the sun went down over the Hudson at The Glasshouse NYC',
     story: [
       'The booth stood by the windows, so DJ DX played with the Hudson behind him as the sun went down.',
       'He mixed on turntables while Julie Schatz played live violin over the set. She isn’t in this picture, but she was part of the sound.',
@@ -428,6 +441,7 @@ export const MEDIA = {
     kind: 'img', src: '/glasshouse-event-space-hudson-nyc.jpg', w: 1200, h: 1600, event: 'contentsquare',
     alt: 'The Glasshouse event space in Hell’s Kitchen, New York: white columns, a red sofa and sunlight across the floor at Contentsquare CX Circle NYC',
     cap: 'The Glasshouse, 660 12th Avenue',
+    title: 'The Glasshouse at 660 12th Avenue on the day of Contentsquare CX Circle NYC',
     story: [
       'The same room with space to breathe: October sun across the floor, white columns, and windows that reach to the ceiling.',
       'Glass and hard floors throw sound around, and a room this size behaves differently once it is full. The sound was sized for it, then set up and tested before doors opened.',
@@ -437,6 +451,7 @@ export const MEDIA = {
     kind: 'img', src: '/glasshouse-dj-booth-setup-nyc.jpg', w: 1200, h: 1600, event: 'contentsquare',
     alt: 'DJ turntable, mixer and laptop on the Soul Shades booth at The Glasshouse, facing the sunlit room and Hudson River windows before the reception',
     cap: 'The Soul Shades booth before doors',
+    title: 'The Soul Shades booth facing the Hudson windows at The Glasshouse NYC, before doors',
     story: [
       'Two turntables, a mixer, a laptop and a clear view across the floor to the river. This is the booth before the guests came in.',
       'The set ran from 5 to 7 pm. Setting up early meant the sound was checked before anyone arrived.',
@@ -447,6 +462,7 @@ export const MEDIA = {
     kind: 'img', src: '/nautadutilh-julie-schatz-violin-portrait-nyc.jpg', w: 1152, h: 1440, event: 'nautadutilh', people: ['julie'],
     alt: 'Julie Schatz smiling over her violin at NautaDutilh’s reception, with the hedges of the 620 Loft & Garden rooftop at Rockefeller Center behind her',
     cap: 'Julie Schatz on the roof garden',
+    title: 'Julie Schatz with her violin on the 620 Loft & Garden roof garden at Rockefeller Center',
     story: [
       'Julie Schatz with her violin in the garden at 620 Loft & Garden, above Fifth Avenue.',
       'She played violin and keys over DJ DX’s set, so guests heard songs they knew turned into something new in front of them.',
@@ -457,6 +473,7 @@ export const MEDIA = {
     kind: 'img', src: '/nautadutilh-group-photo-cathedral-nyc.jpg', w: 1920, h: 960, event: 'nautadutilh',
     alt: 'NautaDutilh guests posing for a group photo in the 620 Loft & Garden rooftop garden at Rockefeller Center, St. Patrick’s Cathedral behind them',
     cap: 'The firm’s group photo, St. Patrick’s Cathedral behind',
+    title: 'NautaDutilh’s group photo on the 620 Loft & Garden rooftop, St. Patrick’s Cathedral behind',
     story: [
       'NautaDutilh’s people lined up on the lawn for a photo with St. Patrick’s Cathedral right across Fifth Avenue. There were 175 guests on the roof that evening.',
       'One of our speakers is at the edge of the frame, on the left. Outdoors there are no walls to carry the sound, so where the speakers stand matters more than usual.',
@@ -466,6 +483,7 @@ export const MEDIA = {
     kind: 'img', src: '/nautadutilh-violin-skyline-nyc.jpg', w: 1600, h: 2133, event: 'nautadutilh', people: ['julie'],
     alt: 'Julie Schatz smiling as she plays violin beside the keyboard and DJ booth on the 620 Loft & Garden rooftop, with St. Patrick’s Cathedral spires behind',
     cap: 'Julie Schatz, live violin',
+    title: 'Live violin by Julie Schatz on the 620 Loft & Garden rooftop at Rockefeller Center',
     story: [
       'Cocktail hour on the roof. Julie Schatz played violin and keys over DJ DX’s set, a few steps from the guests.',
       'The keyboard in front of the booth is part of the act. Sue Krebs of NautaDutilh put it this way: “I love the uniqueness of keyboard and violin together with DJing.”',
@@ -475,6 +493,7 @@ export const MEDIA = {
     kind: 'img', src: '/nautadutilh-dj-dx-620-loft-garden-nyc.jpg', w: 1600, h: 2133, event: 'nautadutilh', people: ['djdx'],
     alt: 'DJ DX in sunglasses and headphones beside his booth and keyboard on the 620 Loft & Garden rooftop, St. Patrick’s Cathedral behind',
     cap: 'DJ DX at the booth',
+    title: 'DJ DX of Soul Shades at the booth on the 620 Loft & Garden rooftop, Rockefeller Center',
     story: [
       'DJ DX between songs, with the decks on one side and Julie’s keyboard on the other. The whole duo fits in this corner of the garden.',
       'He played from cocktail hour through the after-party, and the music built as the evening went on.',
@@ -503,6 +522,15 @@ export const creditOf = (m: Media) => (m.courtesy ? `Courtesy of ${m.courtesy}` 
 /** A clip's own page, with the video as the main thing on it. */
 export const clipPath = (slug: string) => `/videos/${slug}`;
 export const CLIPS = (Object.keys(MEDIA) as MediaSlug[]).filter(s => MEDIA[s].kind === 'video');
+/** A photo's own page: the photo, its story, what is in it and its record. */
+export const photoPath = (slug: string) => `/photos/${slug}`;
+export const PHOTOS = (Object.keys(MEDIA) as MediaSlug[]).filter(s => MEDIA[s].kind === 'img');
+/** The page that belongs to a photo or clip. */
+export const pagePath = (slug: MediaSlug) => (MEDIA[slug].kind === 'video' ? clipPath(slug) : photoPath(slug));
+/** A photo page goes to Google only once its story says enough to stand on
+    its own; shorter ones are kept out (noindex) so they can't read as thin. */
+export const STORY_MIN_WORDS = 40;
+export const photoIndexed = (slug: MediaSlug) => MEDIA[slug].kind === 'img' && (MEDIA[slug].story ?? []).join(' ').split(/\s+/).filter(Boolean).length >= STORY_MIN_WORDS;
 
 export const shareUrl = (slug: MediaSlug) => `${SITE}/share/${slug}`;
 /** Its preview picture. Raise v when the pictures are remade: apps keep old ones. */
