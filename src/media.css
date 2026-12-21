@@ -195,6 +195,10 @@
 .met-box .ss-hero-btn { width: 100%; justify-content: center; margin-top: 12px; border: 0; cursor: pointer; }
 
 .met-films, .met-stills { margin-top: 104px; }
+.met-review { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; margin-top: 104px; }
+.met-review .sp-quote { margin: 0; }
+@media (max-width: 900px) { .met-review { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+@media (max-width: 640px) { .met-review { margin-top: 72px; } }
 .met-reel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
 .ss-page .met-reel .cb-shot, .ss-page .met-reel .cb-shot:first-child { grid-column: auto; aspect-ratio: 3 / 4; border: 0; border-radius: 16px; }
 .ss-page .met-reel .cb-shot:hover { transform: none; }

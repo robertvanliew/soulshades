@@ -89,6 +89,39 @@ try {
 `);
   }
   console.log(`wrote ${Object.keys(MEDIA).length} share pages`);
+
+  /* Video sitemap: each page's videos, read from the VideoObject markup the
+     page itself carries, so the sitemap can never list a clip that isn't there. */
+  const sm = join(dist, 'sitemap.xml');
+  let xml = readFileSync(sm, 'utf8');
+  let clips = 0;
+  xml = xml.replace(/(<url>\s*<loc>https:\/\/soulshadesmusic\.com([^<]*)<\/loc>[\s\S]*?)(\s*<\/url>)/g, (all, head, path, tail) => {
+    const file = join(dist, path === '/' ? 'index.html' : `${path.slice(1)}.html`);
+    if (!existsSync(file)) throw new Error(`sitemap lists ${path}, which was not built`);
+    const seen = new Set(), vids = [];
+    for (const [, json] of readFileSync(file, 'utf8').matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+      const walk = n => { if (Array.isArray(n)) return n.forEach(walk); if (!n || typeof n !== 'object') return;
+        if (n['@type'] === 'VideoObject' && n.contentUrl && !seen.has(n.contentUrl)) { seen.add(n.contentUrl); vids.push(n); }
+        Object.values(n).forEach(walk); };
+      walk(JSON.parse(json));
+    }
+    clips += vids.length;
+    const x = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    const sec = d => { const m = /^PT(\d+)S$/.exec(d || ''); return m ? `\n      <video:duration>${m[1]}</video:duration>` : ''; };
+    return head + vids.map(v => `
+    <video:video>
+      <video:thumbnail_loc>${x(v.thumbnailUrl)}</video:thumbnail_loc>
+      <video:title>${x(String(v.name).slice(0, 100))}</video:title>
+      <video:description>${x(v.description)}</video:description>
+      <video:content_loc>${x(v.contentUrl)}</video:content_loc>${sec(v.duration)}
+      <video:publication_date>${x(v.uploadDate)}</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>`).join('') + tail;
+  });
+  xml = xml.replace('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"', '$&\n        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"');
+  if (!xml.includes('xmlns:video')) throw new Error('sitemap: no video namespace');
+  writeFileSync(sm, xml);
+  console.log(`sitemap: ${clips} video entries`);
 } catch (err) {
   failed = true;
   console.error('\nprerender failed:', err?.stack || err);

@@ -293,6 +293,15 @@ function Body() {
           <MediaNotes slugs={ALL} />
         </section>
 
+        <section className="met-review" aria-labelledby="met-review">
+          <h2 id="met-review">What a host said after another night</h2>
+          {/* From the Hutong host's thank-you email. The client is never named. */}
+          <figure className="sp-quote">
+            <blockquote><p>“Everyone loved the music and had a great time dancing! … [I] definitely would recommend you to any of my friends looking for a DJ and violin entertainment!”</p></blockquote>
+            <figcaption><strong>Event host</strong><span>Private event at Hutong NYC, November 2026</span></figcaption>
+          </figure>
+        </section>
+
         <section className="gig-cta sp-cta">
           <div>
             <h2>Have a room like this?</h2>
