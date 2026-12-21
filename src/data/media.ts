@@ -218,7 +218,7 @@ export type Media = {
 
 export const MEDIA = {
   'the-met-engelhard-court-reception': {
-    kind: 'img', src: WIDE, w: 1536, h: 864, event: 'met',
+    kind: 'img', src: WIDE, w: 2400, h: 1350, event: 'met',
     alt: 'Guests in evening wear under the gilded statue of Diana and the lit bank facade at Baron Capital’s holiday party, Charles Engelhard Court, The Met',
     cap: 'The holiday party under Diana',
     story: [
@@ -303,7 +303,7 @@ export const MEDIA = {
     ],
   },
   'violin-facing-the-court': {
-    kind: 'img', src: '/met-museum-live-violin-engelhard-court.jpg', w: 1536, h: 2048, event: 'met', people: ['julie'],
+    kind: 'img', src: '/met-museum-live-violin-engelhard-court.jpg', w: 2400, h: 3200, event: 'met', people: ['julie'],
     alt: 'Julie Schatz from behind, playing violin beside the reflecting pool and facing the sculpture and bank facade of The Met’s Engelhard Court',
     cap: 'What Julie saw from the pool edge',
     story: [
@@ -311,6 +311,16 @@ export const MEDIA = {
       'The party was at that far end. Everything she played from this spot crossed the room towards it.',
     ],
     points: [{ x: 68, y: 52, person: 'julie' }, { x: 13, y: 26, entry: 'bank' }],
+  },
+  'julie-among-the-sculpture': {
+    kind: 'img', src: '/met-museum-violinist-julie-schatz-engelhard-court.jpg', w: 2400, h: 3200, event: 'met', people: ['julie'],
+    alt: 'Julie Schatz playing violin at the edge of the reflecting pool in The Met’s Engelhard Court, with bronze and marble sculpture and green-draped tables behind her',
+    cap: 'Julie among the sculpture',
+    story: [
+      'Here Julie faces the camera. She is at the edge of the reflecting pool, with bronze and marble sculpture behind her and the tables dressed in green.',
+      'She played among the tables and the art, so the music reached guests wherever they stood.',
+    ],
+    points: [{ x: 45, y: 62, person: 'julie' }],
   },
   'booth-and-tiffany-windows': {
     kind: 'img', src: LOGGIA, w: 2400, h: 3200, event: 'met', people: ['djdx'],
@@ -324,7 +334,7 @@ export const MEDIA = {
     points: [{ x: 34, y: 18, entry: 'loggia' }, { x: 78, y: 41, entry: 'window' }, { x: 45, y: 47, person: 'djdx' }],
   },
   'view-from-the-decks': {
-    kind: 'img', src: '/met-museum-engelhard-court-diana-holiday-party.jpg', w: 1536, h: 2048, event: 'met',
+    kind: 'img', src: '/met-museum-engelhard-court-diana-holiday-party.jpg', w: 2400, h: 3200, event: 'met',
     alt: 'View over DJ DX’s laptop across the reflecting pool to holiday party guests and the gilded Diana in The Met’s Engelhard Court',
     cap: 'The view from the decks',
     story: [
@@ -343,7 +353,7 @@ export const MEDIA = {
     ],
   },
   'the-met-christmas-tree': {
-    kind: 'img', src: '/met-museum-christmas-tree-2026.jpg', w: 1536, h: 2048, event: 'met',
+    kind: 'img', src: '/met-museum-christmas-tree-2026.jpg', w: 2400, h: 3200, event: 'met',
     alt: 'The Met’s 2026 Christmas tree hung with angels above a Nativity scene, in front of a tall iron choir screen',
     cap: 'The museum’s tree, on the way in',
     story: [

@@ -16,7 +16,7 @@ const EXTRA = { 'event-contentsquare': { src: '/glasshouse-dj-dx-contentsquare-n
 const TOP = {
   'soul-shades-at-the-met': 23, 'the-booth-framed-by-the-loggia': 30,
   'live-violin-in-the-court': 20, 'violin-by-the-reflecting-pool': 32.5, 'from-the-violin-to-the-party': 33, 'the-booth-under-the-loggia': 27,
-  'violin-facing-the-court': 36, 'booth-and-tiffany-windows': 27, 'view-from-the-decks': 15, 'dj-dx-at-the-met': 33, 'the-met-christmas-tree': 12, 'the-met-at-night': 24,
+  'violin-facing-the-court': 36, 'julie-among-the-sculpture': 30, 'booth-and-tiffany-windows': 27, 'view-from-the-decks': 15, 'dj-dx-at-the-met': 33, 'the-met-christmas-tree': 12, 'the-met-at-night': 24,
   'hutong-violin-over-the-set': 14, 'hutong-booth': 36, 'hutong-dance-floor': 42,
   'dj-dx-at-the-glasshouse': 25, 'cx-circle-reception': 30.5, 'the-glasshouse-nyc': 28, 'glasshouse-booth': 46, 'event-contentsquare': 25,
   'julie-schatz-620-loft-garden': 9, 'rooftop-violin': 47, 'rooftop-dj-dx': 31, 'rooftop-after-dark': 22,

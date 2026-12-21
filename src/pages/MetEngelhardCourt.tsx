@@ -27,7 +27,7 @@ const HERO: MediaSlug = 'soul-shades-at-the-met';
 const ROOM: MediaSlug[] = ['the-court-set-for-the-party', 'the-met-engelhard-court-reception'];
 const FILMS: MediaSlug[] = ['live-violin-in-the-court', 'violin-by-the-reflecting-pool', 'from-the-violin-to-the-party', 'the-booth-under-the-loggia'];
 const STILLS: MediaSlug[] = ['view-from-the-decks', 'dj-dx-at-the-met', 'the-met-christmas-tree', 'the-met-at-night'];
-const ALL: MediaSlug[] = [HERO, 'the-booth-framed-by-the-loggia', ...ROOM, ...FILMS, 'violin-facing-the-court', 'booth-and-tiffany-windows', ...STILLS];
+const ALL: MediaSlug[] = [HERO, 'the-booth-framed-by-the-loggia', ...ROOM, ...FILMS, 'violin-facing-the-court', 'julie-among-the-sculpture', 'booth-and-tiffany-windows', ...STILLS];
 
 const SOURCES = [
   { id: 'diana', text: 'The Met collection, “Diana,” accession 28.101', href: 'https://www.metmuseum.org/art/collection/search/11998' },
