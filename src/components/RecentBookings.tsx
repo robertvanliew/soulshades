@@ -131,6 +131,10 @@ function ViewAll({ slug, n }: { slug: MediaSlug; n: number }) {
   return <button type="button" className="ev-all" aria-haspopup="dialog" onClick={e => { e.currentTarget.focus(); open(slug); }}>View all {n}</button>;
 }
 
+const Arrow = ({ flip }: { flip?: boolean }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={flip ? { transform: 'scaleX(-1)' } : undefined}><path d="M4 12h16M13 5l7 7-7 7" /></svg>
+);
+
 export default function RecentBookings() {
   const openBooking = useBookingDialog();
   const [active, setActive] = useState(0);
@@ -142,6 +146,15 @@ export default function RecentBookings() {
     trackEvent('event_select', { event: GIGS[i].id, via });
     const el = rail.current, t = tabs.current[i]?.parentElement;
     if (el && t && el.scrollWidth > el.clientWidth + 1) el.scrollTo({ left: t.offsetLeft - 20, behavior: 'smooth' });
+  };
+  /** The phone arrows. After a swipe has left the chosen card out of view, the
+      first tap picks the card on screen instead of jumping back. */
+  const step = (d: 1 | -1) => {
+    const el = rail.current;
+    const slots = tabs.current.map(t => t?.parentElement);
+    const inView = (s?: HTMLElement | null) => !!el && !!s && s.offsetLeft >= el.scrollLeft - 8 && s.offsetLeft + s.offsetWidth <= el.scrollLeft + el.clientWidth + 8;
+    const seen = slots.findIndex(inView);
+    select(seen < 0 || inView(slots[active]) ? (active + d + GIGS.length) % GIGS.length : seen, 'arrow');
   };
   const onKey = (e: KeyboardEvent) => {
     const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
@@ -192,6 +205,13 @@ export default function RecentBookings() {
             </button>
           </Reveal>
         ))}
+      </div>
+
+      {/* Phones and tablets, where the row doesn't fit: buttons as well as the swipe. */}
+      <div className="ev-nav">
+        <button type="button" className="ev-arrow" aria-label="Previous event" onClick={() => step(-1)}><Arrow flip /></button>
+        <button type="button" className="ev-arrow" aria-label="Next event" onClick={() => step(1)}><Arrow /></button>
+        <p aria-live="polite"><span>{active + 1} of {GIGS.length}</span> {GIGS[active].venue}</p>
       </div>
 
       {GIGS.map((g, i) => {

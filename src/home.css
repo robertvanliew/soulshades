@@ -36,6 +36,7 @@
 }
 
 /* ── Where We've Played: the open event ── */
+.ev-nav { display: none; }
 .ev-stage { margin-top: 20px; padding: 44px; border: 1px solid var(--line); border-radius: 18px; background: var(--card-bg); }
 .ev-stage:not([hidden]) { animation: ev-in 0.45s cubic-bezier(0.23, 1, 0.32, 1); }
 @keyframes ev-in { from { opacity: 0; transform: translateY(14px); } }
@@ -123,9 +124,18 @@
 }
 @media (max-width: 999px) {
   /* Cards swipe sideways, with the next one peeking in. */
-  .ev-rail { display: flex; gap: 12px; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 20px; scrollbar-width: none; position: relative; }
+  .ev-rail { display: flex; gap: 12px; margin-inline: -20px; padding-inline: 20px; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; position: relative; }
   .ev-rail::-webkit-scrollbar { display: none; }
-  .ev-slot { flex: 0 0 min(64vw, 270px); scroll-snap-align: start; }
+  /* One card per swipe, and all in place from the start: cards rising into
+     view mid-swipe made the row jump. */
+  .ev-slot { flex: 0 0 min(72vw, 300px); scroll-snap-align: start; scroll-snap-stop: always; opacity: 1 !important; transform: none !important; }
+  .ev-card:active { transform: none; }
+  .ev-nav { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+  .ev-arrow { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line-strong); border-radius: 50%; background: none; color: var(--text-1); cursor: pointer; touch-action: manipulation; transition: transform 0.16s var(--ease-out); }
+  .ev-arrow:active { transform: scale(0.94); }
+  .ev-arrow:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .ev-nav p { margin-left: 8px; font-size: 15px; color: var(--text-1); }
+  .ev-nav p span { margin-right: 8px; color: var(--text-3); font-variant-numeric: tabular-nums; }
 }
 @media (max-width: 820px) {
   .ev-head { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-bottom: 28px; }
