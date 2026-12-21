@@ -4,7 +4,8 @@ import PageShell from '../components/PageShell';
 import { useBookingDialog } from '../components/BookingDialog';
 import MediaNotes from '../components/MediaNotes';
 import { MediaGroup, MediaTile, useOpenMedia } from '../components/MediaViewer';
-import { ENTRIES, EVENTS, media, mediaSchema, shareCard, type EventId, type MediaSlug } from '../data/media';
+import { ENTRIES, EVENTS, media, mediaSchema, shareCard, SHARE_H, SHARE_W, type EventId, type MediaSlug } from '../data/media';
+import ShareButton from '../components/ShareButton';
 import { responsive } from '../lib/img';
 
 /* One page per recent event: what the event was, the room, how the set ran,
@@ -262,8 +263,8 @@ function Body({ d }: { d: Study }) {
         <meta property="og:title" content={d.title} />
         <meta property="og:description" content={d.description} />
         <meta property="og:image" content={shareCard(d.event.card)} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+        <meta property="og:image:width" content={String(SHARE_W)} />
+        <meta property="og:image:height" content={String(SHARE_H)} />
         <meta property="og:image:alt" content={d.event.cardAlt ?? d.hero.alt} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={d.title} />
@@ -286,6 +287,7 @@ function Body({ d }: { d: Study }) {
           <div className="sp-actions">
             <button type="button" className="ss-hero-btn" aria-haspopup="dialog" onClick={book}>Check Your Date</button>
             <a href="#photos" className="ss-hero-btn ss-hero-btn--ghost">Photos &amp; video</a>
+            <ShareButton page={{ url, text: `${d.h1}: Soul Shades, DJ and live violin` }} />
           </div>
         </div>
         <div className="sp-hero-photo">

@@ -6,9 +6,10 @@ import Entry from '../components/Entry';
 import { LoopVideo, MediaGroup, MediaTile, useOpenMedia } from '../components/MediaViewer';
 import MediaNotes from '../components/MediaNotes';
 import MetRecord from '../components/MetRecord';
-import { responsive, webp } from '../lib/img';
+import { responsive } from '../lib/img';
 import { SITE } from '../lib/rights';
-import { ENTRIES, media, mediaSchema, PEOPLE, type MediaSlug } from '../data/media';
+import { ENTRIES, media, mediaSchema, PEOPLE, shareCard, SHARE_H, SHARE_W, type MediaSlug } from '../data/media';
+import ShareButton from '../components/ShareButton';
 
 /* Baron Capital's holiday party at The Met, December 16, 2026. An illustrated
    entry: the story on the left, a fact box on the right, then a guide to the
@@ -149,7 +150,7 @@ function Body() {
   const openBooking = useBookingDialog();
   const book = (e: React.MouseEvent<HTMLButtonElement>) => { e.currentTarget.focus(); openBooking('duo-dj-violin'); };
   const lead = media('violin-by-the-reflecting-pool');
-  const og = `${SITE}${webp(media(HERO).src)}`;
+  const og = shareCard(HERO);
 
   return (
     <article className="met">
@@ -164,8 +165,8 @@ function Body() {
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:image" content={og} />
-        <meta property="og:image:width" content={String(media(HERO).w)} />
-        <meta property="og:image:height" content={String(media(HERO).h)} />
+        <meta property="og:image:width" content={String(SHARE_W)} />
+        <meta property="og:image:height" content={String(SHARE_H)} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={TITLE} />
         <meta name="twitter:description" content={DESCRIPTION} />
@@ -182,10 +183,13 @@ function Body() {
 
         <header className="met-head">
           <h1>Live violin at The Met</h1>
-          <p>
-            On December 16, 2026, Soul Shades played Baron Capital’s holiday party in the{' '}
-            <Entry id="court">Charles Engelhard Court</Entry>: Julie Schatz on violin among the guests, DJ DX at the booth.
-          </p>
+          <div className="met-head-side">
+            <p>
+              On December 16, 2026, Soul Shades played Baron Capital’s holiday party in the{' '}
+              <Entry id="court">Charles Engelhard Court</Entry>: Julie Schatz on violin among the guests, DJ DX at the booth.
+            </p>
+            <ShareButton page={{ url: URL, text: 'Live violin at The Met’s Engelhard Court: Soul Shades, DJ and live violin' }} />
+          </div>
         </header>
 
         <Hero />

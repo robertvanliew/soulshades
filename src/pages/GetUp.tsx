@@ -4,7 +4,7 @@ import PageShell from '../components/PageShell';
 import NewRelease, { ALL_STORES, LISTEN, RELEASE_URL, releaseJsonLd } from '../components/NewRelease';
 import NewsletterSignup from '../components/NewsletterSignup';
 import { trackEvent } from '../lib/analytics';
-import { webp } from '../lib/img';
+import { shareCard, SHARE_H, SHARE_W } from '../data/media';
 
 /* /get-up: the release page for "Get Up", out since Friday, December 18, 2026.
    Listening links live in NewRelease.tsx. Lyrics and the vinyl link go in only
@@ -160,14 +160,16 @@ function Body() {
         <meta property="og:url" content={RELEASE_URL} />
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:image" content={`${SITE}${webp('/releases/get-up.jpg')}`} />
+        <meta property="og:image" content={shareCard('release-get-up')} />
+        <meta property="og:image:width" content={String(SHARE_W)} />
+        <meta property="og:image:height" content={String(SHARE_H)} />
         <meta property="music:release_date" content="2026-12-18" />
         <meta property="music:duration" content="183" />
         <meta property="music:musician" content={`${SITE}/`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={TITLE} />
         <meta name="twitter:description" content={DESCRIPTION} />
-        <meta name="twitter:image" content={`${SITE}${webp('/releases/get-up.jpg')}`} />
+        <meta name="twitter:image" content={shareCard('release-get-up')} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 

@@ -43,6 +43,8 @@ export default function MediaLicensePage() {
           <meta property="og:url" content={LICENSE_URL} />
           <meta property="og:type" content="website" />
           <meta property="og:image" content={`${SITE}/og-image.jpg`} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
           <script type="application/ld+json">{JSON.stringify({
             '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${LICENSE_URL}#webpage`, url: LICENSE_URL, name: TITLE, description: DESCRIPTION,
             isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#soulshades` },

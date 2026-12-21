@@ -506,7 +506,9 @@ export const CLIPS = (Object.keys(MEDIA) as MediaSlug[]).filter(s => MEDIA[s].ki
 
 export const shareUrl = (slug: MediaSlug) => `${SITE}/share/${slug}`;
 /** Its preview picture. Raise v when the pictures are remade: apps keep old ones. */
-export const shareCard = (slug: string) => `${SITE}/share/${slug}.jpg?v=2`;
+/** Link-preview picture size: the whole photo on a 1.91:1 frame (scripts/make-share-cards.mjs). */
+export const SHARE_W = 1600, SHARE_H = 840;
+export const shareCard = (slug: string) => `${SITE}/share/${slug}.jpg?v=3`;
 export const shareText = (slug: MediaSlug) => { const m = media(slug), ev = eventOf(m); return `${m.cap}. Soul Shades, ${ev.name}, ${ev.date}`; };
 
 /** ImageObject or VideoObject for one item, with Google's licence fields. A

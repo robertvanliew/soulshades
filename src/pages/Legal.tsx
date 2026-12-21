@@ -31,6 +31,8 @@ function LegalPage({ path, title, description, intro, sections }: { path: string
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Soul Shades" />
         <meta property="og:image" content={`${SITE}/og-image.jpg`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta property="og:title" content={`${title} | Soul Shades`} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={`${SITE}${path}`} />

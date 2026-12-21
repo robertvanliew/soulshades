@@ -69,7 +69,7 @@ try {
   /* /share/<photo>: what a link preview reads (that photo, its caption and
      event), then straight on to the photo on /performances. Not for search:
      noindex, and absent from the sitemap, so they can't become thin pages. */
-  const { MEDIA, clipPath, creditOf, eventOf, shareCard, shareText, shareUrl } = await vite.ssrLoadModule('/src/data/media.ts');
+  const { MEDIA, SHARE_H, SHARE_W, clipPath, creditOf, eventOf, shareCard, shareText, shareUrl } = await vite.ssrLoadModule('/src/data/media.ts');
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   mkdirSync(join(dist, 'share'), { recursive: true });
   for (const [slug, m] of Object.entries(MEDIA)) {
@@ -81,11 +81,11 @@ try {
 <title>${title}</title><meta name="description" content="${text}"><meta name="robots" content="noindex, follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Soul Shades"><meta property="og:url" content="${shareUrl(slug)}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${text}">
-<meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(m.alt)}">
+<meta property="og:image" content="${img}"><meta property="og:image:width" content="${SHARE_W}"><meta property="og:image:height" content="${SHARE_H}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${esc(m.alt)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${text}"><meta name="twitter:image" content="${img}">
 <script>location.replace(${JSON.stringify(to)})</script>
 <style>body{margin:0;padding:24px;background:#0a0805;color:#f4f4f5;font:17px/1.6 system-ui,sans-serif}img{max-width:100%;height:auto}a{color:#e2c8aa}</style></head>
-<body><h1>${title}</h1><img src="${card}" width="1200" height="630" alt="${esc(m.alt)}"><p>${text}</p><p>${esc(ev.place)}, ${esc(ev.area)}</p><p><a href="${to}">See it on soulshadesmusic.com</a></p></body></html>
+<body><h1>${title}</h1><img src="${card}" width="${SHARE_W}" height="${SHARE_H}" alt="${esc(m.alt)}"><p>${text}</p><p>${esc(ev.place)}, ${esc(ev.area)}</p><p><a href="${to}">See it on soulshadesmusic.com</a></p></body></html>
 `);
   }
   console.log(`wrote ${Object.keys(MEDIA).length} share pages`);

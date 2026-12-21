@@ -6,7 +6,8 @@ import { LoopVideo, MediaGroup, MediaTile, useOpenMedia } from '../components/Me
 import MediaNotes from '../components/MediaNotes';
 import MetRecord, { type RecordTab } from '../components/MetRecord';
 import { CAMPUS_GUIDE, CONNECTICUT_GUIDE, ESTATE_GUIDE, RESIDENCY_GUIDE, type Guide } from '../data/laneGuides';
-import { ENTRIES, EVENTS as NIGHTS, media, mediaSchema, PEOPLE, shareCard, type EventId, type EventInfo, type MediaSlug } from '../data/media';
+import { ENTRIES, EVENTS as NIGHTS, media, mediaSchema, PEOPLE, shareCard, SHARE_H, SHARE_W, type EventId, type EventInfo, type MediaSlug } from '../data/media';
+import ShareButton from '../components/ShareButton';
 import { responsive } from '../lib/img';
 
 /* Landing pages for the searches Soul Shades should own and that neither
@@ -956,8 +957,8 @@ function Body({ d }: { d: PageData }) {
         <meta property="og:title" content={d.title} />
         <meta property="og:description" content={d.description} />
         <meta property="og:image" content={og} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+        <meta property="og:image:width" content={g ? String(SHARE_W) : '1200'} />
+        <meta property="og:image:height" content={g ? String(SHARE_H) : '630'} />
         {g && <meta property="og:image:alt" content={g.cardAlt} />}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={d.title} />
@@ -978,6 +979,7 @@ function Body({ d }: { d: PageData }) {
           <div className="sp-actions">
             <button type="button" className="ss-hero-btn" aria-haspopup="dialog" onClick={book}>Check Your Date</button>
             <a href="#formats" className="ss-hero-btn ss-hero-btn--ghost">Formats &amp; pricing</a>
+            <ShareButton page={{ url, text: `${d.h1}: Soul Shades` }} />
           </div>
         </div>
         <div className={d.hero.square ? 'sp-hero-photo sp-hero-photo--square' : 'sp-hero-photo'}>

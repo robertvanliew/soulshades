@@ -5,7 +5,8 @@ import { useBookingDialog } from '../components/BookingDialog';
 import NotFound from './NotFound';
 import { small } from '../lib/img';
 import { SITE } from '../lib/rights';
-import { CLIPS, clipPath, creditOf, eventOf, media, mediaSchema, PEOPLE, type MediaSlug } from '../data/media';
+import { CLIPS, clipPath, creditOf, eventOf, media, mediaSchema, PEOPLE, shareCard, SHARE_H, SHARE_W, type MediaSlug } from '../data/media';
+import ShareButton from '../components/ShareButton';
 
 /* /videos/<clip>: one clip per page, with the video as the main thing on it.
    Google shows a video in its results (often as a Short, for vertical clips)
@@ -59,9 +60,9 @@ function Clip({ slug }: { slug: MediaSlug }) {
         <meta property="og:url" content={url} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:image" content={`${SITE}/share/${slug}.jpg`} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+        <meta property="og:image" content={shareCard(slug)} />
+        <meta property="og:image:width" content={String(SHARE_W)} />
+        <meta property="og:image:height" content={String(SHARE_H)} />
         <meta property="og:video" content={`${SITE}${m.src}`} />
         <meta property="og:video:type" content="video/mp4" />
         <meta property="og:video:width" content={String(m.w)} />
@@ -69,7 +70,7 @@ function Clip({ slug }: { slug: MediaSlug }) {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={`${SITE}/share/${slug}.jpg`} />
+        <meta name="twitter:image" content={shareCard(slug)} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
@@ -116,6 +117,7 @@ function Clip({ slug }: { slug: MediaSlug }) {
           <div className="clip-cta">
             <button type="button" className="ss-hero-btn" aria-haspopup="dialog" onClick={e => { e.currentTarget.focus(); openBooking('duo-dj-violin'); }}>Check Your Date</button>
             <a href={ev.href} {...(ev.external ? { target: '_blank', rel: 'noopener' } : {})}>{ev.hrefLabel} <span aria-hidden="true">{ev.external ? '↗' : '→'}</span></a>
+            <ShareButton page={{ url, text: title }} />
           </div>
         </div>
       </div>

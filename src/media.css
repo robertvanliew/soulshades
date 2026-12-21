@@ -419,6 +419,11 @@
 .shr-menu > *:hover { background: var(--hover); }
 @keyframes shr-in { from { opacity: 0; transform: scale(0.96); } }
 .mv-bar { position: relative; z-index: 5; }
+/* Page-level Share, beside a page's main buttons */
+.sp-actions > .shr, .clip-cta > .shr { align-self: center; }
+.clip-cta .shr-menu > a { font-size: 15px; color: var(--text-1); }
+.met-head-side { display: grid; justify-items: start; gap: 10px; }
+.met-head-side > p { padding-bottom: 0; }
 .pf-tools { display: inline-flex; flex: none; margin-right: -8px; }
 .pf-tools .cpl { width: 34px; }
 @media (max-width: 640px) { .pf-tools > .cpl-wrap { display: none; } .pf-tools .cpl { width: 40px; } } /* the share sheet has Copy */
