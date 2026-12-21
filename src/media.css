@@ -199,6 +199,11 @@
 .met-review .sp-quote { margin: 0; }
 @media (max-width: 900px) { .met-review { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 @media (max-width: 640px) { .met-review { margin-top: 72px; } }
+.met-pair { margin-top: 104px; }
+.met-pair > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.ss-page .met-pair .cb-shot, .ss-page .met-pair .cb-shot:first-child { grid-column: auto; aspect-ratio: 3 / 2; border: 0; border-radius: 16px; }
+.ss-page .met-pair .cb-shot:hover { transform: none; }
+@media (max-width: 640px) { .met-pair { margin-top: 72px; } .met-pair > div { grid-template-columns: minmax(0, 1fr); } }
 .met-reel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
 .ss-page .met-reel .cb-shot, .ss-page .met-reel .cb-shot:first-child { grid-column: auto; aspect-ratio: 3 / 4; border: 0; border-radius: 16px; }
 .ss-page .met-reel .cb-shot:hover { transform: none; }
@@ -263,7 +268,7 @@
 @media (max-width: 900px) {
   .met-head { grid-template-columns: 1fr; gap: 18px; margin-bottom: 24px; }
   .met-hero { margin-inline: -20px; }
-  .met-hero-frame > img { aspect-ratio: 4 / 3; border-radius: 0; object-position: 22% 50%; }
+  .met-hero-frame > img { aspect-ratio: 4 / 3; border-radius: 0; object-position: 40% 50%; }
   .met-pin span { font-size: 13px; padding: 5px 9px; }
   .met-hero .met-pin:nth-of-type(1) { left: 27% !important; }
   .met-hero .met-pin:nth-of-type(2) { left: 42% !important; top: 13% !important; }
@@ -500,3 +505,37 @@ img, video { -webkit-touch-callout: none; -webkit-user-drag: none; }
 
 /* Landscape photos of the duo: a square keeps both of them in frame. */
 .sp-hero-photo--square { aspect-ratio: 1; }
+
+/* ── A clip's own page (/videos/<clip>) ── */
+.clip { max-width: var(--wrap, 1200px); margin: 0 auto; }
+.clip-main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: start; }
+.clip-film { position: sticky; top: 96px; justify-self: end; width: 100%; max-width: 460px; }
+.clip-film video { display: block; width: 100%; height: auto; max-height: calc(100svh - 140px); object-fit: contain; border-radius: 18px; background: #000; }
+.clip-when { font-size: 14px; color: var(--text-3); }
+.clip-text h1 { margin-top: 14px; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(38px, 4.2vw, 60px); font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; color: var(--text-1); text-wrap: balance; }
+.clip-story { max-width: 58ch; margin-top: 18px; font-size: 18px; line-height: 1.7; color: rgba(244,244,245,0.8); }
+.clip-text h1 + .clip-story { margin-top: 28px; }
+.clip-people { margin-top: 28px; }
+.clip-facts { display: grid; gap: 0; margin-top: 32px; border-top: 1px solid var(--line); }
+.clip-facts div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.clip-facts dt { color: var(--text-3); }
+.clip-facts dd { color: var(--text-1); line-height: 1.5; }
+.clip-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 32px; }
+.clip-cta a { font-size: 15px; color: var(--gold2); text-decoration: none; }
+.clip-cta a:hover { text-decoration: underline; }
+.clip-more { margin-top: 104px; }
+.clip-more h2 { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(32px, 3.2vw, 44px); font-weight: 400; color: var(--text-1); }
+.clip-more ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; list-style: none; }
+.clip-more li a { display: block; text-decoration: none; }
+.clip-more img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; transition: opacity 0.2s ease; }
+.clip-more li a:hover img { opacity: 0.85; }
+.clip-more strong { display: block; margin-top: 12px; font-size: 15px; font-weight: 600; color: var(--text-1); }
+.clip-more span { display: block; margin-top: 2px; font-size: 13px; color: var(--text-3); }
+.clip-more > p { margin-top: 28px; font-size: 15px; }
+.clip-more > p a { color: var(--gold2); text-decoration: none; }
+@media (max-width: 900px) {
+  .clip-main { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .clip-film { position: static; justify-self: center; max-width: 420px; }
+  .clip-more { margin-top: 72px; }
+  .clip-more ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

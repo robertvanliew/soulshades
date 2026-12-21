@@ -7,7 +7,7 @@ import ShareButton from './ShareButton';
 import { trackEvent } from '../lib/analytics';
 import { responsive, small, webp } from '../lib/img';
 import { copyrightLine, LICENSE_PATH } from '../lib/rights';
-import { creditOf, ENTRIES, eventOf, holderOf, media, PEOPLE, shareUrl, yearOf, type Media, type MediaSlug, type Point } from '../data/media';
+import { clipPath, creditOf, ENTRIES, eventOf, holderOf, media, PEOPLE, shareUrl, yearOf, type Media, type MediaSlug, type Point } from '../data/media';
 
 /* The full-screen photo and video viewer. Wrap a group of tiles in
    <MediaGroup slugs=…>; any <MediaTile> inside opens it, and it steps through
@@ -224,10 +224,11 @@ function Panel({ slug, active, onActive, onBook }: { slug: MediaSlug; active: st
           <div><dt>Place</dt><dd>{ev.place}<br />{ev.area}</dd></div>
           {m.seconds && <div><dt>Length</dt><dd>{m.seconds} seconds</dd></div>}
           <div><dt>Credit</dt><dd>{creditOf(m)}</dd></div>
-          <div><dt>Rights</dt><dd>{copyrightLine(holder, yearOf(m))}</dd></div>
+          <div><dt>Rights</dt><dd>{m.courtesy ? 'Shown with permission. Not ours to license.' : copyrightLine(holder, yearOf(m))}</dd></div>
         </dl>
         <p className="mv-links">
-          <a href={`${LICENSE_PATH}?photo=${slug}#request`}>Request a license</a>
+          {!m.courtesy && <a href={`${LICENSE_PATH}?photo=${slug}#request`}>Request a license</a>}
+          {m.kind === 'video' && here !== clipPath(slug) && <a href={clipPath(slug)}>Open the clip’s page</a>}
           <button type="button" onClick={() => copy('credit')}>{copied === 'credit' ? 'Credit copied' : 'Copy credit'}</button>
           <button type="button" onClick={() => copy('link')}>{copied === 'link' ? 'Link copied' : 'Copy link'}</button>
         </p>

@@ -34,9 +34,9 @@ const ALL = ORDER.flatMap(id => (Object.keys(MEDIA) as MediaSlug[]).filter(s => 
 
 /** What a planner asks to see. Only what is visible in each picture. */
 const SHOWS = {
-  violin: ['live-violin-in-the-court', 'violin-by-the-reflecting-pool', 'from-the-violin-to-the-party', 'violin-facing-the-court', 'hutong-violin-over-the-set', 'julie-schatz-620-loft-garden', 'rooftop-violin'],
-  booth: ['the-booth-under-the-loggia', 'booth-and-tiffany-windows', 'dj-dx-at-the-met', 'hutong-violin-over-the-set', 'hutong-booth', 'dj-dx-at-the-glasshouse', 'cx-circle-reception', 'glasshouse-booth', 'rooftop-dj-dx', 'rooftop-after-dark'],
-  room: ['the-met-engelhard-court-reception', 'from-the-violin-to-the-party', 'view-from-the-decks', 'the-met-christmas-tree', 'the-met-at-night', 'hutong-dance-floor', 'cx-circle-reception', 'the-glasshouse-nyc', 'nautadutilh-group-photo'],
+  violin: ['soul-shades-at-the-met', 'live-violin-in-the-court', 'violin-by-the-reflecting-pool', 'from-the-violin-to-the-party', 'violin-facing-the-court', 'hutong-violin-over-the-set', 'julie-schatz-620-loft-garden', 'rooftop-violin'],
+  booth: ['soul-shades-at-the-met', 'the-booth-framed-by-the-loggia', 'the-booth-under-the-loggia', 'booth-and-tiffany-windows', 'dj-dx-at-the-met', 'hutong-violin-over-the-set', 'hutong-booth', 'dj-dx-at-the-glasshouse', 'cx-circle-reception', 'glasshouse-booth', 'rooftop-dj-dx', 'rooftop-after-dark'],
+  room: ['the-court-set-for-the-party', 'the-met-engelhard-court-reception', 'from-the-violin-to-the-party', 'view-from-the-decks', 'the-met-christmas-tree', 'the-met-at-night', 'hutong-dance-floor', 'cx-circle-reception', 'the-glasshouse-nyc', 'nautadutilh-group-photo'],
 } satisfies Record<string, MediaSlug[]>;
 
 type View = 'all' | keyof typeof SHOWS | 'video';
@@ -215,7 +215,7 @@ export default function PerformancesPage() {
         </div>
         <button type="button" className="ss-hero-btn" aria-haspopup="dialog" onClick={() => book('duo-dj-violin')}>Check Your Date</button>
       </section>
-      <p className="pf-rights">Photos and video: DJ DX / Soul Shades. <a href={LICENSE_PATH}>How to credit or license them</a>.</p>
+      <p className="pf-rights">Photos and video: DJ DX / Soul Shades, except three Met photos courtesy of Scarlett Entertainment. <a href={LICENSE_PATH}>How to credit or license them</a>.</p>
     </PageShell>
   );
 }

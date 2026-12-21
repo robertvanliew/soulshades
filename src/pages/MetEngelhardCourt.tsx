@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
 import { useBookingDialog } from '../components/BookingDialog';
-import Entry, { useEntryCard } from '../components/Entry';
+import Entry from '../components/Entry';
 import { LoopVideo, MediaGroup, MediaTile, useOpenMedia } from '../components/MediaViewer';
 import MediaNotes from '../components/MediaNotes';
 import MetRecord from '../components/MetRecord';
 import { responsive, webp } from '../lib/img';
 import { SITE } from '../lib/rights';
-import { ENTRIES, media, mediaSchema, PEOPLE, type MediaSlug, type Point } from '../data/media';
+import { ENTRIES, media, mediaSchema, PEOPLE, type MediaSlug } from '../data/media';
 
 /* Baron Capital's holiday party at The Met, December 16, 2026. An illustrated
    entry: the story on the left, a fact box on the right, then a guide to the
@@ -23,10 +23,11 @@ const PATH = '/events/live-violin-the-met-engelhard-court';
 const URL = `${SITE}${PATH}`;
 const TITLE = 'Live Violin at The Met’s Engelhard Court | Soul Shades';
 const DESCRIPTION = 'Julie Schatz played live violin among the guests at The Met’s Charles Engelhard Court, with DJ DX at the booth: photos, video and a guide to the room.';
-const HERO: MediaSlug = 'the-met-engelhard-court-reception';
+const HERO: MediaSlug = 'soul-shades-at-the-met';
+const ROOM: MediaSlug[] = ['the-court-set-for-the-party', 'the-met-engelhard-court-reception'];
 const FILMS: MediaSlug[] = ['live-violin-in-the-court', 'violin-by-the-reflecting-pool', 'from-the-violin-to-the-party', 'the-booth-under-the-loggia'];
 const STILLS: MediaSlug[] = ['view-from-the-decks', 'dj-dx-at-the-met', 'the-met-christmas-tree', 'the-met-at-night'];
-const ALL: MediaSlug[] = [HERO, ...FILMS, 'violin-facing-the-court', 'booth-and-tiffany-windows', ...STILLS];
+const ALL: MediaSlug[] = [HERO, 'the-booth-framed-by-the-loggia', ...ROOM, ...FILMS, 'violin-facing-the-court', 'booth-and-tiffany-windows', ...STILLS];
 
 const SOURCES = [
   { id: 'diana', text: 'The Met collection, “Diana,” accession 28.101', href: 'https://www.metmuseum.org/art/collection/search/11998' },
@@ -83,20 +84,6 @@ const jsonLd = {
   ],
 };
 
-/* ── A named pin on the opening photo ── */
-function HeroPin({ p }: { p: Point }) {
-  const { en, ref, cardId, open, show, hide, hover, card } = useEntryCard(p.entry!);
-  return (
-    <>
-      <button ref={ref as React.RefObject<HTMLButtonElement>} type="button" className="met-pin" style={{ left: `${p.x}%`, top: `${p.y}%` }} aria-expanded={open} aria-controls={open ? cardId : undefined}
-        {...hover} onClick={() => (open ? hide() : show())}>
-        <i aria-hidden="true" /><span>{en.name}</span>
-      </button>
-      {card}
-    </>
-  );
-}
-
 function Hero() {
   const m = media(HERO);
   const open = useOpenMedia();
@@ -104,7 +91,6 @@ function Hero() {
     <figure className="met-hero">
       <div className="met-hero-frame">
         <img data-tile={HERO} {...responsive(m.src, '(min-width: 1440px) 1360px, 100vw')} alt={m.alt} width={m.w} height={m.h} fetchPriority="high" />
-        {m.points?.map(p => <HeroPin key={p.entry} p={p} />)}
         <button type="button" className="met-expand" aria-haspopup="dialog" onClick={e => open(HERO, e.currentTarget.parentElement?.querySelector<HTMLElement>('[data-tile]'))}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
           All {ALL.length} photos and clips
@@ -129,7 +115,7 @@ function Plate({ slug, from, flip }: { slug: MediaSlug; from: number; flip?: boo
             <span key={i} className="met-num" data-on={on === i || undefined} style={{ left: `${p.x}%`, top: `${p.y}%` }} aria-hidden="true">{from + i}</span>
           ))}
         </div>
-        <figcaption>{m.cap}. Photo: DJ DX / Soul Shades</figcaption>
+        <figcaption>{m.cap}. {m.courtesy ? `Photo courtesy of ${m.courtesy}` : 'Photo: DJ DX / Soul Shades'}</figcaption>
       </figure>
       <ol start={from} className="met-legend">
         {m.points?.map((p, i) => {
@@ -178,8 +164,8 @@ function Body() {
         <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:image" content={og} />
-        <meta property="og:image:width" content="1536" />
-        <meta property="og:image:height" content="864" />
+        <meta property="og:image:width" content={String(media(HERO).w)} />
+        <meta property="og:image:height" content={String(media(HERO).h)} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={TITLE} />
         <meta name="twitter:description" content={DESCRIPTION} />
@@ -274,13 +260,20 @@ function Body() {
           </div>
         </section>
 
+        <section className="met-pair" aria-labelledby="met-pair">
+          <h2 id="met-pair">The court, before and during</h2>
+          <div>
+            {ROOM.map((s, i) => <MediaTile key={s} slug={s} className="cb-shot" sizes="(min-width: 901px) 580px, 100vw" delay={0.06 * i} />)}
+          </div>
+        </section>
+
         <section className="met-guide" id="room" aria-labelledby="met-room">
           <div className="met-guide-in">
             <header>
               <h2 id="met-room">A guide to the room</h2>
               <p>What guests were standing next to while the violin played. Every artwork here is named from the museum’s own records.</p>
             </header>
-            <Plate slug="booth-and-tiffany-windows" from={1} />
+            <Plate slug="the-booth-framed-by-the-loggia" from={1} />
             <Plate slug="violin-facing-the-court" from={4} flip />
           </div>
         </section>

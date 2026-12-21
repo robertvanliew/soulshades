@@ -17,6 +17,8 @@ sharp.cache(false); // Windows/OneDrive: don't hold files open between read and 
 
 const LICENSE = 'https://soulshadesmusic.com/media-license';
 const RULES = [
+  // Lent by the client through Scarlett Entertainment: not ours to stamp.
+  [/^met-museum-(live-violin-and-dj-duo|dj-booth-laurelton|engelhard-court-set)/, null, null],
   [/^(met-museum|hutong-nyc|glasshouse|nautadutilh)-/, 'DJ DX', 2026],
   [/^ss-hero[.-]/, 'Soul Shades', null],
   // Guest photographers: credited by name, with no Soul Shades licence offer.
@@ -110,7 +112,7 @@ let done = 0;
 for (const name of fs.readdirSync('public')) {
   if (!/\.(jpe?g|webp)$/i.test(name)) continue;
   const rule = RULES.find(([re]) => re.test(name));
-  if (!rule) { if (check) console.log(`left alone  ${name}`); continue; }
+  if (!rule?.[1]) { if (check) console.log(`left alone  ${name}`); continue; }
   const [, holder, year] = rule;
   done++;
   if (check) { console.log(`${holder.padEnd(11)} ${name}`); continue; }

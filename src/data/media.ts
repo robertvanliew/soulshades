@@ -201,6 +201,9 @@ export type Media = {
       One sentence, no keyword lists (Google treats those as spam). */
   alt: string;
   cap: string;
+  /** Video only: the full title for search results and the clip's own page.
+      Who or what, where, and the event; under 100 characters. */
+  title?: string;
   /** The story panel: two or three short paragraphs, confirmed facts only. */
   story: readonly string[];
   event: EventId;
@@ -208,6 +211,9 @@ export type Media = {
   /** Where things are in the frame, in % from the left and top. */
   points?: Point[];
   holder?: Holder;
+  /** Who lent us the picture. Not ours: shown with permission, credited to
+      them, never licensed or stamped with our rights. */
+  courtesy?: string;
 };
 
 export const MEDIA = {
@@ -221,10 +227,44 @@ export const MEDIA = {
     ],
     points: [{ x: 26, y: 27, entry: 'diana' }, { x: 47, y: 22, entry: 'bank' }],
   },
+  'soul-shades-at-the-met': {
+    kind: 'img', src: '/met-museum-live-violin-and-dj-duo.jpg', w: 2062, h: 1563, event: 'met', people: ['julie', 'djdx'], courtesy: 'Scarlett Entertainment',
+    alt: 'Julie Schatz playing violin beside DJ DX, smiling at a white DJ booth, under the lanterns of the Tiffany loggia and its stained glass at The Met',
+    cap: 'Julie Schatz and DJ DX at The Met',
+    story: [
+      'This is Soul Shades: Julie Schatz with her violin up, DJ DX at the booth, a few steps apart.',
+      'The clips from this night show Julie out in the court among the guests. Here she is back beside the booth, playing over the set with DJ DX next to her.',
+      'Around them are the lanterns and stone columns of the Tiffany loggia, and behind the booth a stained glass garden from Tiffany Studios.',
+    ],
+    points: [{ x: 25, y: 40, person: 'julie' }, { x: 53, y: 37, person: 'djdx' }, { x: 74, y: 25, entry: 'window' }],
+  },
+  'the-booth-framed-by-the-loggia': {
+    kind: 'img', src: '/met-museum-dj-booth-laurelton-hall-loggia.jpg', w: 1554, h: 1547, event: 'met', people: ['djdx'], courtesy: 'Scarlett Entertainment',
+    alt: 'DJ DX at a white booth centered in the Tiffany loggia at The Met, seen across the reflecting pool, with flower-topped columns, lanterns, stained glass and bronze fountains',
+    cap: 'The booth, framed by the loggia',
+    story: [
+      'Straight on from across the reflecting pool: four flower-topped columns, three hanging lanterns, stained glass, and DJ DX in the middle of it.',
+      'The columns come from the entrance to Laurelton Hall, Louis Comfort Tiffany’s own house on Long Island.',
+      'The booth is plain and white, with a slim speaker at each side, so the loggia is still the first thing you see.',
+    ],
+    points: [{ x: 38, y: 27, entry: 'loggia' }, { x: 27, y: 54, entry: 'window' }, { x: 57, y: 63, person: 'djdx' }],
+  },
+  'the-court-set-for-the-party': {
+    kind: 'img', src: '/met-museum-engelhard-court-set-for-holiday-party.jpg', w: 2370, h: 1484, event: 'met', courtesy: 'Scarlett Entertainment',
+    alt: 'The Met’s Charles Engelhard Court set for a holiday party, with green-draped tables among the sculptures, the gilded Diana and the lit bank facade under a glass roof',
+    cap: 'The court, set for the party',
+    story: [
+      'Green-draped tables stand among the sculpture, the bars are staffed and the bank facade is lit. All that is missing is the guests.',
+      'Everything here fits around the art. So did the music: DJ DX’s booth stood across the reflecting pool, and Julie Schatz needed only room to walk.',
+      'If you are planning a party in this room, this is the view to start from.',
+    ],
+    points: [{ x: 48, y: 55, entry: 'diana' }, { x: 69, y: 50, entry: 'bank' }],
+  },
   'live-violin-in-the-court': {
     kind: 'video', src: '/videos/met-museum-live-violin-julie-schatz.mp4', preview: '/videos/met-museum-live-violin-julie-schatz-preview.mp4', poster: '/met-museum-live-violin-julie-schatz-poster.jpg', w: 720, h: 1280, seconds: 22, uploaded: '2026-12-18', event: 'met', people: ['julie'],
     alt: 'Violinist Julie Schatz playing live beside the reflecting pool at The Met’s Engelhard Court, with sculpture and seated holiday party guests behind her',
     cap: 'Julie Schatz, live violin',
+    title: 'Julie Schatz on live violin at The Met’s Engelhard Court, Baron Capital holiday party',
     story: [
       'Julie wasn’t tied to a stage. She walked the court and played beside the tables and along the edge of the pool, so the violin arrived up close, a few guests at a time.',
       'DJ DX kept the set going from the booth while she moved. That is how the duo works: the records hold the room together, and the violin goes to meet people.',
@@ -235,6 +275,7 @@ export const MEDIA = {
     kind: 'video', src: '/videos/met-museum-violin-by-the-reflecting-pool.mp4', preview: '/videos/met-museum-violin-by-the-reflecting-pool-preview.mp4', poster: '/met-museum-violin-by-the-reflecting-pool-poster.jpg', w: 720, h: 1280, seconds: 16, uploaded: '2026-12-18', event: 'met', people: ['julie'],
     alt: 'Julie Schatz playing violin at the edge of The Met’s Engelhard Court reflecting pool, with bronze fountains, the gilded Diana and the bank facade behind her',
     cap: 'By the pool, with Diana behind',
+    title: 'Live violin by the reflecting pool at The Met, with the gilded Diana behind',
     story: [
       'The reflecting pool lies between the booth and the party. Julie played along its edge, with bronze fountains beside her and Diana over her shoulder.',
       'From here she could face either end of the court: DJ DX behind the pool, or the guests under the statue.',
@@ -245,6 +286,7 @@ export const MEDIA = {
     kind: 'video', src: '/videos/met-museum-violin-holiday-reception.mp4', preview: '/videos/met-museum-violin-holiday-reception-preview.mp4', poster: '/met-museum-violin-holiday-reception-poster.jpg', w: 720, h: 1280, seconds: 27, uploaded: '2026-12-18', event: 'met', people: ['julie'],
     alt: 'Slow pan across The Met’s Engelhard Court, from Julie Schatz on violin by the pool to holiday party guests gathered under the gilded Diana',
     cap: 'From the violin to the party',
+    title: 'From live violin to the holiday party: one pan across The Met’s Engelhard Court',
     story: [
       'One slow turn shows how the night was laid out. It starts on Julie at the pool and ends with the guests gathered under Diana.',
       'A violinist who can walk doesn’t need a platform, and in a sculpture court that matters. The view stays open and the music still reaches people.',
@@ -254,6 +296,7 @@ export const MEDIA = {
     kind: 'video', src: '/videos/met-museum-dj-booth-tiffany-loggia.mp4', preview: '/videos/met-museum-dj-booth-tiffany-loggia-preview.mp4', poster: '/met-museum-dj-booth-tiffany-loggia-poster.jpg', w: 1080, h: 1920, seconds: 28, uploaded: '2026-12-18', event: 'met', people: ['djdx'],
     alt: 'Walk around the reflecting pool to DJ DX mixing at a white booth under the Tiffany loggia, with stained glass windows behind him, at The Met',
     cap: 'Around the pool to the booth',
+    title: 'The Soul Shades DJ booth under the Tiffany loggia at The Met, Baron Capital holiday party',
     story: [
       'Follow the edge of the pool and you reach the booth. It stood under the Tiffany loggia, between columns topped with glass flowers, with stained glass glowing behind it.',
       'DJ DX played from here, with the water between him and the party.',
@@ -322,6 +365,7 @@ export const MEDIA = {
     kind: 'video', src: '/videos/hutong-nyc-violin-over-the-dj-set.mp4', preview: '/videos/hutong-nyc-violin-over-the-dj-set-loop.mp4', poster: '/hutong-nyc-violin-over-the-dj-set-poster.jpg', w: 720, h: 1280, seconds: 29, uploaded: '2026-11-29', event: 'hutong', people: ['julie', 'djdx'],
     alt: 'Julie Schatz playing live violin beside DJ DX’s violet-lit booth and keyboard during a private event at Hutong NYC',
     cap: 'Julie Schatz over the set',
+    title: 'Live violin over a DJ set at a private event at Hutong NYC, Bloomberg Tower',
     story: [
       'Julie Schatz on live violin, an arm’s length from the booth, with her keyboard beside her.',
       'DJ DX’s set runs underneath while she plays on top, so the two sound like one act. The clip starts close to the violin, then swings around the booth to show the whole corner.',
@@ -341,6 +385,7 @@ export const MEDIA = {
     kind: 'video', src: '/videos/hutong-nyc-dance-floor-opens.mp4', preview: '/videos/hutong-nyc-dance-floor-opens-preview.mp4', poster: '/hutong-nyc-dance-floor-opens-poster.jpg', w: 720, h: 1280, seconds: 23, uploaded: '2026-11-29', event: 'hutong',
     alt: 'Guests dancing in front of the bar at a private event at Hutong NYC, filmed from behind DJ DX’s laptop',
     cap: 'The dance floor opens',
+    title: 'The dance floor fills at a private event at Hutong NYC, seen from the DJ booth',
     story: [
       'The speeches came first. Then the music took over, and guests filled the floor in front of the bar.',
       'This is the view from behind the decks. Near the end, the camera drops to the turntable and mixer, then comes back up to the dancing.',
@@ -362,6 +407,7 @@ export const MEDIA = {
     kind: 'video', src: '/videos/glasshouse-contentsquare-nyc.mp4', preview: '/videos/glasshouse-contentsquare-nyc-preview.mp4', poster: '/glasshouse-contentsquare-poster.jpg', w: 720, h: 1280, seconds: 36, event: 'contentsquare', people: ['djdx'], uploaded: '2026-11-13',
     alt: 'The evening reception at Contentsquare CX Circle NYC: a full room of guests at The Glasshouse, then DJ DX at the decks by the windows at dusk',
     cap: 'On the floor during the reception',
+    title: 'DJ and live violin at Contentsquare CX Circle NYC, The Glasshouse, 1,000+ guests',
     story: [
       'The sessions were giving way to networking. More than 1,000 guests were at Contentsquare’s evening reception, moving between the stands, the bar and each other.',
       'DJ DX kept the music under the conversation, then let it lift as the room filled, with Julie Schatz playing live violin over the set.',
@@ -428,6 +474,7 @@ export const MEDIA = {
     kind: 'video', src: '/videos/nautadutilh-rooftop-night-nyc.mp4', poster: '/nautadutilh-rooftop-night-poster.jpg', w: 540, h: 960, seconds: 17, event: 'nautadutilh', uploaded: '2026-11-13',
     alt: 'DJ DX mixing at a violet-lit booth after dark on the 620 Loft & Garden rooftop, with Midtown Manhattan’s lit towers behind him',
     cap: 'After dark on the rooftop',
+    title: 'NautaDutilh’s reception after dark on the 620 Loft & Garden rooftop, Rockefeller Center',
     story: [
       'The same booth, a few hours on. The cathedral view has given way to lit towers, and the booth glows violet.',
       'This is the after-party end of the night, with DJ DX still at the decks. The clip walks around the booth and turns back towards the guests.',
@@ -440,9 +487,13 @@ export const media = (slug: MediaSlug): Media => MEDIA[slug];
 export const eventOf = (m: Media): EventInfo => EVENTS[m.event];
 export const yearOf = (m: Media) => Number(EVENTS[m.event].iso.slice(0, 4));
 export const holderOf = (m: Media): Holder => m.holder ?? 'DJ DX';
-export const creditOf = (m: Media) => creditLine(holderOf(m));
+export const creditOf = (m: Media) => (m.courtesy ? `Courtesy of ${m.courtesy}` : creditLine(holderOf(m)));
 
 /** The address to pass around. It has its own preview picture and text, then opens the photo on /performances. */
+/** A clip's own page, with the video as the main thing on it. */
+export const clipPath = (slug: string) => `/videos/${slug}`;
+export const CLIPS = (Object.keys(MEDIA) as MediaSlug[]).filter(s => MEDIA[s].kind === 'video');
+
 export const shareUrl = (slug: MediaSlug) => `${SITE}/share/${slug}`;
 /** Its preview picture. Raise v when the pictures are remade: apps keep old ones. */
 export const shareCard = (slug: string) => `${SITE}/share/${slug}.jpg?v=2`;
@@ -456,9 +507,9 @@ export function mediaSchema(slug: MediaSlug, pageUrl: string): Record<string, un
   const ev = eventOf(m);
   const shared = {
     '@id': `${pageUrl}#${slug}`,
-    name: m.cap,
+    name: m.title ?? m.cap,
     description: m.alt,
-    ...rightsSchema(holderOf(m), yearOf(m)),
+    ...(m.courtesy ? { creditText: `Courtesy of ${m.courtesy}` } : rightsSchema(holderOf(m), yearOf(m))),
     contentLocation: { '@type': 'Place', name: ev.place, address: ev.area },
   };
   if (m.kind === 'img') {

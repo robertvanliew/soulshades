@@ -74,6 +74,16 @@ function StatCard({ s, n, progress, still }: { s: Stat; n: number; progress: Mot
 
 const QUOTES = [
   {
+    // From Camille's email of December 21, 2026. "Our client" replaces "He".
+    text: '[Our client] said you were the perfect fit for The Met and made a point of mentioning how lovely you both were and how sharp you looked.',
+    name: 'Camille Baron',
+    org: 'Scarlett Entertainment, on a holiday party at The Met',
+    photo: '/met-museum-live-violin-and-dj-duo.jpg',
+    photoAlt: 'Julie Schatz playing violin beside DJ DX at a white DJ booth under the Tiffany loggia at The Met',
+    focus: '36% 50%',
+    event: 'Holiday party · The Met',
+  },
+  {
     // From the host's thank-you email. The Hutong client is never named.
     text: 'Everyone loved the music and had a great time dancing! … [I] definitely would recommend you to any of my friends looking for a DJ and violin entertainment!',
     name: 'Event host',

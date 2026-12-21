@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://soulshadesmusic.com/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <image:image>
       <image:loc>https://soulshadesmusic.com/met-museum-engelhard-court-holiday-reception.jpg</image:loc>
     </image:image>
@@ -120,7 +120,16 @@
   </url>
   <url>
     <loc>https://soulshadesmusic.com/performances</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-live-violin-and-dj-duo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-dj-booth-laurelton-hall-loggia.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-engelhard-court-set-for-holiday-party.jpg</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://soulshadesmusic.com/met-museum-engelhard-court-holiday-reception.jpg</image:loc>
     </image:image>
@@ -163,7 +172,16 @@
   </url>
   <url>
     <loc>https://soulshadesmusic.com/events/live-violin-the-met-engelhard-court</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-live-violin-and-dj-duo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-dj-booth-laurelton-hall-loggia.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-engelhard-court-set-for-holiday-party.jpg</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://soulshadesmusic.com/met-museum-engelhard-court-holiday-reception.jpg</image:loc>
     </image:image>
@@ -236,5 +254,37 @@
   <url>
     <loc>https://soulshadesmusic.com/terms</loc>
     <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://soulshadesmusic.com/videos/live-violin-in-the-court</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://soulshadesmusic.com/videos/violin-by-the-reflecting-pool</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://soulshadesmusic.com/videos/from-the-violin-to-the-party</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://soulshadesmusic.com/videos/the-booth-under-the-loggia</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://soulshadesmusic.com/videos/hutong-violin-over-the-set</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://soulshadesmusic.com/videos/hutong-dance-floor</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://soulshadesmusic.com/videos/cx-circle-reception</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://soulshadesmusic.com/videos/rooftop-after-dark</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>

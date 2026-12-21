@@ -53,7 +53,7 @@ const GIGS: Gig[] = [
     ],
     viewerLabel: 'Holiday party at The Met: photos and video',
     card: { src: '/met-museum-soul-shades-booth-tiffany-loggia.jpg', alt: media('booth-and-tiffany-windows').alt },
-    shots: ['the-met-engelhard-court-reception', 'booth-and-tiffany-windows', 'violin-by-the-reflecting-pool', 'live-violin-in-the-court'],
+    shots: ['soul-shades-at-the-met', 'the-booth-framed-by-the-loggia', 'violin-by-the-reflecting-pool', 'live-violin-in-the-court'],
   },
   // Hutong, November 21, 2026. Facts from djdxmusic src/data/venues.ts and
   // showcase.ts: private event, Bloomberg Tower, Julie on violin confirmed by
