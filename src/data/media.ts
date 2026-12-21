@@ -69,6 +69,31 @@ export const ENTRIES: Record<string, Entry> = {
     schema: { '@type': 'VisualArtwork', name: 'Garden Landscape', creator: { '@type': 'Person', name: 'Agnes F. Northrop', sameAs: `${DATA}Q102156729` }, url: `${MET}899795` },
     crop: { src: LOGGIA, x: 78, y: 41, zoom: 4 },
   },
+  tree: {
+    id: 'tree',
+    name: 'The Christmas Tree and Neapolitan Baroque Crèche',
+    meta: 'Medieval Sculpture Hall, a holiday tradition since 1957',
+    note: 'An evergreen hung with angels and cherubs, with a Nativity scene of 18th-century Neapolitan figures at its base. Most of the figures were given to the museum by the collector Loretta Hines Howard.',
+    links: [{ label: 'The Met', href: 'https://www.metmuseum.org/exhibitions/christmas-tree-and-neapolitan-baroque-creche' }],
+    schema: { '@type': 'CreativeWork', name: 'The Christmas Tree and Neapolitan Baroque Crèche', url: 'https://www.metmuseum.org/exhibitions/christmas-tree-and-neapolitan-baroque-creche' },
+  },
+  screen: {
+    id: 'screen',
+    name: 'Choir screen from the Cathedral of Valladolid',
+    meta: 'Spain, about 1763',
+    note: 'The tall screen behind the tree. It was made for the cathedral in Valladolid and now closes off one end of the Medieval Sculpture Hall, where the tree goes up each winter.',
+    links: [{ label: 'The Met', href: 'https://www.metmuseum.org/perspectives/holidays-at-the-met-christmas-tree-seasonal-decorations' }],
+    schema: { '@type': 'VisualArtwork', name: 'Choir screen from the Cathedral of Valladolid' },
+  },
+  facade: {
+    id: 'facade',
+    name: 'The Fifth Avenue facade',
+    meta: 'Richard Morris Hunt, opened 1902',
+    note: 'The museum’s Beaux-Arts front, with pairs of columns beside tall arches. Richard Morris Hunt designed it, and his son Richard Howland Hunt completed it after his father died in 1895.',
+    facts: [['Address', '1000 Fifth Avenue, New York, NY 10028']],
+    links: [{ label: 'The Met', href: 'https://www.metmuseum.org/about-the-met/history' }, { label: 'Wikipedia', href: `${WIKI}The_Met_Fifth_Avenue` }],
+    schema: { '@type': 'LandmarksOrHistoricalBuildings', name: 'The Met Fifth Avenue', url: `${WIKI}The_Met_Fifth_Avenue` },
+  },
   court: {
     id: 'court',
     name: 'Charles Engelhard Court',
@@ -357,9 +382,10 @@ export const MEDIA = {
     cap: 'DJ DX at the booth',
     title: 'DJ DX of Soul Shades at the booth beside the Tiffany stained glass at The Met',
     story: [
-      'DJ DX at work, a Tiffany column on one side and stained glass behind him.',
-      'He ran the music while Julie was out in the room with her violin, so the duo played from two places at once.',
+      'DJ DX at the Soul Shades booth during Baron Capital’s holiday party at The Met on December 16, 2026. The column beside him is one of four that once framed the entrance to Louis Comfort Tiffany’s house on Long Island, and stained glass glows on the wall behind him.',
+      'He ran the music from this corner while Julie Schatz took her violin out among the guests, so the duo played from two places in the Engelhard Court at once.',
     ],
+    points: [{ x: 34, y: 12, entry: 'loggia' }, { x: 45, y: 47, person: 'djdx' }],
   },
   'the-met-christmas-tree': {
     kind: 'img', src: '/met-museum-christmas-tree-2026.jpg', w: 2400, h: 3200, event: 'met',
@@ -367,9 +393,10 @@ export const MEDIA = {
     cap: 'The museum’s tree, on the way in',
     title: 'The Met’s 2026 Christmas tree and Nativity scene, on the way in to the party',
     story: [
-      'The museum’s 2026 Christmas tree, hung with angels above a Nativity scene, in front of a tall iron choir screen.',
-      'We passed it on the way to the party.',
+      'We passed The Met’s Christmas tree on our way through the museum to Baron Capital’s holiday party on December 16, 2026. It stands in the Medieval Sculpture Hall, in front of a Spanish choir screen made for the Cathedral of Valladolid around 1763.',
+      'Angels and cherubs hang in the branches, and a Nativity scene of 18th-century Neapolitan figures fills the base. Most of the figures came from the collector Loretta Hines Howard, and the display has been a holiday tradition at the museum since 1957.',
     ],
+    points: [{ x: 50, y: 38, entry: 'tree' }, { x: 78, y: 16, entry: 'screen' }],
   },
   'the-met-at-night': {
     kind: 'img', src: '/met-museum-fifth-avenue-at-night.jpg', w: 2400, h: 3200, event: 'met',
@@ -377,9 +404,10 @@ export const MEDIA = {
     cap: 'The museum from Fifth Avenue',
     title: 'The Metropolitan Museum of Art’s Fifth Avenue entrance lit up on the night of the party',
     story: [
-      'The front of the museum at night, lit gold above the steps.',
-      'The Charles Engelhard Court is inside, at the entrance to the American Wing.',
+      'The Met’s Fifth Avenue front on the night of Baron Capital’s holiday party, December 16, 2026, lit gold above the steps at 1000 Fifth Avenue. Richard Morris Hunt designed this central facade, and his son Richard Howland Hunt finished it after the elder Hunt died in 1895. It opened to the public in 1902.',
+      'The party was deeper inside, in the Charles Engelhard Court at the entrance to the American Wing, where Julie Schatz played violin and DJ DX ran the booth for the evening.',
     ],
+    points: [{ x: 68, y: 33, entry: 'facade' }],
   },
 
   'hutong-violin-over-the-set': {

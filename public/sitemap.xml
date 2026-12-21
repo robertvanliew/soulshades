@@ -405,4 +405,25 @@
       <image:loc>https://soulshadesmusic.com/nautadutilh-dj-dx-620-loft-garden-nyc.jpg</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://soulshadesmusic.com/photos/dj-dx-at-the-met</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-dj-dx-engelhard-court.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://soulshadesmusic.com/photos/the-met-christmas-tree</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-christmas-tree-2026.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://soulshadesmusic.com/photos/the-met-at-night</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/met-museum-fifth-avenue-at-night.jpg</image:loc>
+    </image:image>
+  </url>
 </urlset>
