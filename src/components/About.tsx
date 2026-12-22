@@ -83,7 +83,7 @@ export default function About() {
           one links to them instead of competing with them. */}
       <div className="about-members">
         <Reveal as="article" className="member">
-          <a className="member-link" href="https://julieschatzmusic.com/" target="_blank" rel="noopener" aria-label="Julie Schatz — visit julieschatzmusic.com (opens in a new tab)">
+          <a className="member-link" href="https://julieschatzmusic.com/" target="_blank" rel="noopener" aria-label="Julie Schatz: visit julieschatzmusic.com (opens in a new tab)">
             <img
               {...responsive('/nautadutilh-julie-violin-cathedral-nyc.jpg', '(min-width: 901px) 50vw, 100vw')}
               alt="Julie Schatz playing violin beside the DJ booth on the 620 Loft &amp; Garden rooftop, Rockefeller Center, New York"
@@ -101,7 +101,7 @@ export default function About() {
           </a>
         </Reveal>
         <Reveal as="article" className="member" delay={0.1}>
-          <a className="member-link" href="https://djdxmusic.com/" target="_blank" rel="noopener" aria-label="DJ DX — visit djdxmusic.com (opens in a new tab)">
+          <a className="member-link" href="https://djdxmusic.com/" target="_blank" rel="noopener" aria-label="DJ DX: visit djdxmusic.com (opens in a new tab)">
             <img
               {...responsive('/glasshouse-dj-dx-contentsquare-nyc.jpg', '(min-width: 901px) 50vw, 100vw')}
               alt="DJ DX in headphones mixing on a turntable at The Glasshouse, New York, with the Hudson at dusk behind him, Contentsquare CX Circle NYC 2026"

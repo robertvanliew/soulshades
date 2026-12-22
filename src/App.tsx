@@ -182,7 +182,7 @@ export default function App() {
         <script type="application/ld+json">{`{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          "name": "Soul Shades — Originals, Blends & Remixes",
+          "name": "Soul Shades: Originals, Blends & Remixes",
           "url": "https://soulshadesmusic.com/",
           "itemListElement": [
             {"@type": "ListItem", "position": 1,  "item": {"@type": "MusicRecording", "name": "Wait For Me",                          "datePublished": "2025", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
