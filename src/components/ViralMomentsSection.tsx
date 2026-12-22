@@ -66,7 +66,7 @@ function ShortCard({ s, onPlay }: { s: ViralShort; onPlay: () => void }) {
           className="short-poster"
           onClick={e => { e.currentTarget.focus(); onPlay(); }}
           aria-haspopup="dialog"
-          aria-label={`Play “${s.label}” — ${s.views} views on TikTok`}
+          aria-label={`Play “${s.label}”, ${s.views} views on TikTok`}
         >
           {hasCover && (
             <img
@@ -166,7 +166,7 @@ function ShortPlayer({ s }: { s: ViralShort }) {
           key={s.id}
           className={`sp-media sp-tiktok-frame${tiktokReady ? ' is-ready' : ''}`}
           src={playerUrl(s.id)}
-          title={`${s.label} — TikTok video`}
+          title={`TikTok video: ${s.label}`}
           allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
           aria-hidden={!tiktokReady}
@@ -198,7 +198,7 @@ function ShortPlayer({ s }: { s: ViralShort }) {
   );
 }
 
-export default function ViralMomentsSection({ subtitle = 'Moments that moved the crowd — now moving the internet.' }: { subtitle?: string }) {
+export default function ViralMomentsSection({ subtitle = 'Moments that moved the crowd, now moving the internet.' }: { subtitle?: string }) {
   const [open, setOpen] = useState<number | null>(null);
   // The cards aren't Radix triggers, so hand focus back to the one that opened the player.
   const opener = useRef<HTMLElement | null>(null);

@@ -191,7 +191,7 @@ export default function BookingForm({ autoFocus = false, initialService = '', in
     }
 
     setStatus('sending');
-    const service = serviceLabel(fields.service) || 'Not sure yet — recommend the right fit';
+    const service = serviceLabel(fields.service) || 'Not sure yet: recommend the right fit';
     const res = await sendInquiry(fields, service, elapsed, token);
     turnstile.current?.reset(); // tokens are single-use
 

@@ -34,7 +34,7 @@ export default function About() {
               differently on a run sheet than a DJ booking does.
             </p>
             <p>
-              Both came up digging in New York — DJ DX in the vinyl racks, Julie through the CD stacks — and
+              Both came up digging in New York, DJ DX in the vinyl racks and Julie through the CD stacks, and
               it shows in the catalogue. Originals like <cite>“Beyond Your Mind,”</cite> <cite>“Wait For Me”</cite> and{' '}
               <cite>“Buzz in London”</cite> sit beside blends like <cite>“I Only Smoke When I Drink x Englishman in
               New York”</cite>: pairings that look wrong on paper until the first eight bars land.
@@ -45,7 +45,7 @@ export default function About() {
             <p>
               Fourteen releases in, with more than 10 million views across TikTok and Instagram and a remix
               featured by Ninja Tune, Soul Shades plays clubs, corporate receptions and private events in New
-              York and worldwide — from a rooftop at Rockefeller Center to Contentsquare’s CX Circle at The
+              York and worldwide, from a rooftop at Rockefeller Center to Contentsquare’s CX Circle at The
               Glasshouse.
             </p>
           </div>

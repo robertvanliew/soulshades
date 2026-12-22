@@ -132,7 +132,7 @@ export const ROSTER: Act[] = [
 /** "Act — Service" labels for the booking form and the inquiry email. */
 export const SERVICE_OPTIONS = ROSTER.map(act => ({
   group: act.name,
-  options: act.services.map(s => ({ id: s.id, label: `${act.name} — ${s.title}` })),
+  options: act.services.map(s => ({ id: s.id, label: `${act.name}: ${s.title}` })),
 }));
 
 export const serviceLabel = (id: string) =>

@@ -61,8 +61,8 @@ const SEO = {
 
 /* ── Video Slider ───────────────────────────────────────── */
 const videos = [
-  { id: 'bji-ymxikUg', title: 'Soul Shades — I Only Smoke When I Drink x Englishman in New York' },
-  { id: 'uzwvCUrr__g', title: 'Soul Shades — Chill Deep House Jazz Mix & Live Improv' },
+  { id: 'bji-ymxikUg', title: 'Soul Shades: I Only Smoke When I Drink x Englishman in New York' },
+  { id: 'uzwvCUrr__g', title: 'Soul Shades: Chill Deep House Jazz Mix & Live Improv' },
 ];
 
 function VideoSlider() {
@@ -253,7 +253,7 @@ export default function App() {
                 <div className="ss-merch-shot">
                   <img
                     {...responsive(img, '(min-width: 901px) 33vw, 100vw')}
-                    alt={`${name} — Soul Shades merch`}
+                    alt={`${name}, Soul Shades merch`}
                     width={800}
                     height={800}
                     loading="lazy"
@@ -280,7 +280,7 @@ export default function App() {
         )}
 
         {/* ── VIRAL MOMENTS ── */}
-        <ViralMomentsSection subtitle="Moments that moved the crowd — now moving the internet." />
+        <ViralMomentsSection subtitle="Moments that moved the crowd, now moving the internet." />
 
         {/* ── VIDEO SLIDER ── */}
         <VideoSlider />

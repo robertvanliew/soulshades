@@ -30,7 +30,7 @@ const FAQS = [
   },
   {
     q: 'What kind of music does Soul Shades play?',
-    a: 'Deep house, Afro house, jazz, R&B, hip-hop and reggaeton — originals such as “Beyond Your Mind” and “Wait For Me,” plus blends that pair records from different genres.',
+    a: 'Deep house, Afro house, jazz, R&B, hip-hop and reggaeton: originals such as “Beyond Your Mind” and “Wait For Me,” plus blends that pair records from different genres.',
   },
   {
     q: 'Is “Get Up” out yet?',
