@@ -200,8 +200,8 @@ function Body() {
               <h2>What did Soul Shades play?</h2>
               <p>
                 A DJ set with live violin, the duo’s signature format. DJ DX ran the music from a booth under
-                the <Entry id="loggia">Tiffany loggia</Entry> at one end of the court. Julie wasn’t tied to
-                a stage: she walked the room and played beside the tables and along the edge of the reflecting pool.
+                the <Entry id="loggia">Tiffany loggia</Entry> at one end of the court. Julie played electric
+                violin on a wireless rig, so she wasn’t tied to a stage: she walked the room and played beside the tables and along the edge of the reflecting pool.
               </p>
               <p>
                 The party itself gathered at the other end, under the gilded <Entry id="diana">Diana</Entry> and
@@ -249,7 +249,7 @@ function Body() {
               <div><dt>Date</dt><dd>December 16, 2026</dd></div>
               <div><dt>Room</dt><dd>Charles Engelhard Court, American Wing</dd></div>
               <div><dt>Museum</dt><dd>The Metropolitan Museum of Art<br />1000 Fifth Avenue, New York</dd></div>
-              <div><dt>Violin</dt><dd><a href={PEOPLE.julie.href} target="_blank" rel="noopener">Julie Schatz</a></dd></div>
+              <div><dt>Electric violin</dt><dd><a href={PEOPLE.julie.href} target="_blank" rel="noopener">Julie Schatz</a></dd></div>
               <div><dt>DJ</dt><dd><a href={PEOPLE.djdx.href} target="_blank" rel="noopener">DJ DX</a></dd></div>
               <div><dt>Format</dt><dd><a href="/dj-violin-duo-nyc">DJ set with live violin</a></dd></div>
             </dl>

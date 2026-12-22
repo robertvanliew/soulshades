@@ -50,7 +50,7 @@ export default function SiteNav() {
         <a
           href="#"
           className="nav-logo"
-          aria-label="Soul Shades — back to top"
+          aria-label="Soul Shades, back to top"
           onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); close(); }}
         >
           <span className="nav-logo-soul" aria-hidden="true">Soul</span>

@@ -55,7 +55,7 @@ function CoverArt() {
       <img
         className="nr-cover"
         {...responsive(COVER, '(min-width: 901px) 440px, 90vw')}
-        alt="Get Up by Soul Shades — cover art: a blue New York skyline under a burst of orange light"
+        alt="Cover art for Get Up by Soul Shades: a blue New York skyline under a burst of orange light"
         width={1500}
         height={1500}
         decoding="async"

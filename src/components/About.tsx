@@ -30,7 +30,7 @@ export default function About() {
           <div>
             <p className="about-dropcap">
               Julie sings, writes and plays; DJ DX cuts, produces and raps. Mid-set, Julie lifts a violin
-              over DJ DX’s mix and the record stops being a record — which is why a Soul Shades booking reads
+              over DJ DX’s mix and the record stops being a record, which is why a Soul Shades booking reads
               differently on a run sheet than a DJ booking does.
             </p>
             <p>
