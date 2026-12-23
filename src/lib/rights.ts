@@ -18,6 +18,18 @@ const HOLDER_NODE: Record<Holder, object> = {
 export const creditLine = (h: Holder) => (h === 'Soul Shades' ? 'Soul Shades' : `${h} / Soul Shades`);
 export const copyrightLine = (h: Holder, year: number) => `© ${year} ${h}. All rights reserved.`;
 
+/** Portraits by an outside photographer: the photographer is always credited,
+    and any licence goes through us, so the request page is the same. */
+export function photographerRights(name: string) {
+  return {
+    creator: { '@type': 'Person', name },
+    creditText: name,
+    copyrightNotice: `© ${name}. Licensed through Soul Shades.`,
+    license: LICENSE_URL,
+    acquireLicensePage: `${LICENSE_URL}#request`,
+  };
+}
+
 /** The licence fields Google reads on ImageObject and VideoObject. */
 export function rightsSchema(holder: Holder, year: number) {
   return {

@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
 import { MailLink, useBookingDialog } from '../components/BookingDialog';
 import { responsive } from '../lib/img';
+import { photographerRights } from '../lib/rights';
 import { DownloadIcon, ExternalIcon } from '../components/icons';
 
 /* The printable press kit. Source: brand/epk/epk.html, printed to this path;
@@ -82,7 +83,7 @@ function Body() {
         isPartOf: { '@id': `${SITE}/#website` },
         about: { '@id': `${SITE}/#soulshades` },
         mainEntity: { '@id': `${SITE}/#soulshades` },
-        primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/soul-shades-dj-dx-julie-schatz-press-kit.jpg`, creditText: 'Morgan Kropilak', creator: { '@type': 'Person', name: 'Morgan Kropilak' } },
+        primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/soul-shades-dj-dx-julie-schatz-press-kit.jpg`, contentUrl: `${SITE}/soul-shades-dj-dx-julie-schatz-press-kit.jpg`, ...photographerRights('Morgan Kropilak') },
       },
       {
         '@type': 'BreadcrumbList',

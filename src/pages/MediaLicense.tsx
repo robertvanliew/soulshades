@@ -71,6 +71,7 @@ export default function MediaLicensePage() {
         <section>
           <h2>How to credit</h2>
           <p><strong>Photo: DJ DX / Soul Shades</strong> or <strong>Video: DJ DX / Soul Shades</strong>, linked to soulshadesmusic.com where links are possible. The credit and this page’s address are also stored inside each event photo file.</p>
+          <p>Portraits by <strong>Morgan Kropilak</strong> and <strong>Llance Swanston</strong> are licensed through us as well. Credit the photographer by name, for example <strong>Photo: Morgan Kropilak</strong>.</p>
           <p>Artworks, venues and company names that appear in a picture belong to their owners. A license from us covers the photograph, not the artwork or the people in it.</p>
         </section>
 

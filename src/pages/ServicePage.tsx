@@ -7,6 +7,7 @@ import MediaNotes from '../components/MediaNotes';
 import MetRecord, { type RecordTab } from '../components/MetRecord';
 import { CAMPUS_GUIDE, CONNECTICUT_GUIDE, ESTATE_GUIDE, RESIDENCY_GUIDE, type Guide } from '../data/laneGuides';
 import { ENTRIES, EVENTS as NIGHTS, media, mediaSchema, PEOPLE, shareCard, SHARE_H, SHARE_W, type EventId, type EventInfo, type MediaSlug } from '../data/media';
+import { photographerRights } from '../lib/rights';
 import ShareButton from '../components/ShareButton';
 import { responsive } from '../lib/img';
 
@@ -911,9 +912,7 @@ function Body({ d }: { d: PageData }) {
         '@type': 'ImageObject',
         contentUrl: `${SITE}${d.hero.src}`,
         caption: d.hero.alt,
-        creditText: d.hero.credit,
-        creator: { '@type': 'Person', name: d.hero.credit },
-        copyrightNotice: `Photo: ${d.hero.credit}`,
+        ...photographerRights(d.hero.credit),
       }] : []),
       {
         '@type': 'BreadcrumbList',

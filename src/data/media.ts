@@ -577,7 +577,9 @@ export function mediaSchema(slug: MediaSlug, pageUrl: string): Record<string, un
     '@id': `${pageUrl}#${slug}`,
     name: m.title ?? m.cap,
     description: m.alt,
-    ...(m.courtesy ? { creditText: `Courtesy of ${m.courtesy}` } : rightsSchema(holderOf(m), yearOf(m))),
+    // Courtesy photos are not ours to license, so they carry no rights fields:
+    // a credit without a licence makes Google flag them. The visible credit stays.
+    ...(m.courtesy ? {} : rightsSchema(holderOf(m), yearOf(m))),
     contentLocation: { '@type': 'Place', name: ev.place, address: ev.area },
   };
   if (m.kind === 'img') {
