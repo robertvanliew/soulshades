@@ -44,7 +44,7 @@ export default function Roster() {
   return (
     <section className="ss-section roster" id="services" aria-labelledby="roster-title">
       <div className="ss-section-label">Label &amp; Bookings</div>
-      <h2 className="ss-section-title" id="roster-title">Book the <span>Roster</span></h2>
+      <h2 className="ss-section-title" id="roster-title">Book the <span>roster</span></h2>
       <p className="ss-section-sub">
         Soul Shades Music is our label and booking home. Book the duo, or either of us on our own, for
         weddings, corporate events and private parties across New York, New Jersey and Connecticut.

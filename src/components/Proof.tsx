@@ -72,7 +72,7 @@ function StatCard({ s, n, progress, still }: { s: Stat; n: number; progress: Mot
   );
 }
 
-const QUOTES = [
+export const QUOTES = [
   {
     // From Camille's email of December 21, 2026. "Our client" replaces "He".
     text: '[Our client] said you were the perfect fit for The Met and made a point of mentioning how lovely you both were and how sharp you looked.',

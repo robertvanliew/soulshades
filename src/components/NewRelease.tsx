@@ -28,7 +28,7 @@ const saveData = () =>
    alt text, and what reduced-motion / data-saver visitors see). The video
    loads only when the card is near the screen, plays only while it is on
    screen, and fades in over the still once it is actually playing. */
-function CoverArt() {
+export function CoverArt() {
   const reduce = useReducedMotion();
   const [useVideo] = useState(() => !saveData());
   const [playing, setPlaying] = useState(false);

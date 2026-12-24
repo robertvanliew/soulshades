@@ -1,0 +1,307 @@
+/* Home page, set like a museum's collection pages.
+   The galleries (white walls, a stone stage, object labels) come first; the
+   page then turns to night at "After hours" and the existing dark sections
+   carry on below it. Everything here is scoped to .mx so other pages keep
+   their look. */
+
+.mx {
+  --mx-wall: #ffffff;
+  --mx-stone: #f4f1ec;
+  --mx-ink: #171513;
+  --mx-ink-2: #4d4740;
+  --mx-ink-3: #6b645b;
+  --mx-rule: #e3ded6;
+  --mx-rule-strong: #cfc8bd;
+  --mx-gold: #C6A07A;
+  --mx-gold-ink: #8a6240;
+  --mx-serif: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif;
+  --mx-sans: 'Schibsted Grotesk', 'Geist', system-ui, sans-serif;
+  --mx-pad: clamp(20px, 4vw, 56px);
+}
+
+/* ── The galleries: the dark theme's tokens remapped to the light walls, so
+      shared components (the event cards) follow along ── */
+.mx-galleries {
+  --text-1: var(--mx-ink);
+  --text-2: var(--mx-ink-2);
+  --text-3: var(--mx-ink-3);
+  --line: var(--mx-rule);
+  --line-strong: var(--mx-rule-strong);
+  --card-bg: var(--mx-wall);
+  --hover: var(--mx-stone);
+  --gold2: var(--mx-gold-ink);
+  background: var(--mx-wall);
+  color: var(--mx-ink);
+  font-family: var(--mx-sans);
+}
+.mx-galleries ::selection { background: rgba(198,160,122,0.38); color: var(--mx-ink); }
+.mx-galleries :focus-visible { outline: 2px solid var(--mx-gold-ink); outline-offset: 3px; }
+.mx-galleries a { text-decoration-color: rgba(138,98,64,0.45); text-underline-offset: 4px; }
+.mx-wrap { max-width: 1360px; margin: 0 auto; padding: 0 var(--mx-pad); }
+
+/* ── Top bar ── */
+.ss-page.mx .nav {
+  padding: 16px var(--mx-pad);
+  background: var(--mx-wall);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--mx-rule);
+}
+.ss-page.mx .nav-logo-soul { color: var(--mx-ink); }
+.ss-page.mx .nav-logo-shades { background: none; -webkit-text-fill-color: var(--mx-gold-ink); color: var(--mx-gold-ink); }
+.ss-page.mx .nav-links { gap: 26px; }
+.ss-page.mx .nav-links a:not(.nav-book):not(.nav-stream-btn) {
+  font: 500 14.5px/1 var(--mx-sans); letter-spacing: 0; text-transform: none; color: var(--mx-ink-2);
+  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.ss-page.mx .nav-links a:not(.nav-book):not(.nav-stream-btn):hover { color: var(--mx-ink); text-decoration-color: var(--mx-gold); }
+.ss-page.mx .nav-stream-group { border-color: var(--mx-rule); }
+.ss-page.mx .nav-links .nav-stream-btn { color: var(--mx-ink-3); }
+.ss-page.mx .nav-links .nav-stream-btn:hover { color: var(--mx-ink); background: var(--mx-stone); }
+.ss-page.mx .nav-book {
+  padding: 12px 20px; border-radius: 2px; background: var(--mx-ink); color: #fff;
+  font: 600 14.5px/1 var(--mx-sans); letter-spacing: 0; text-transform: none;
+}
+.ss-page.mx .nav-book:hover { background: var(--mx-gold-ink); color: #fff; }
+.ss-page.mx .nav-hamburger:hover { background: var(--mx-stone); }
+.ss-page.mx .nav-ham-line { background: var(--mx-ink); }
+
+/* ── Buttons ── */
+.mx-btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px;
+  border: 1px solid var(--mx-ink); border-radius: 2px; background: transparent; color: var(--mx-ink);
+  font: 600 15px/1 var(--mx-sans); text-decoration: none; cursor: pointer;
+  transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.16s var(--ease-out);
+}
+.mx-btn svg { width: 18px; height: 18px; flex: none; }
+.mx-btn:hover { background: var(--mx-ink); color: #fff; }
+.mx-btn--solid { background: var(--mx-ink); color: #fff; }
+.mx-btn--solid:hover { background: var(--mx-gold-ink); border-color: var(--mx-gold-ink); }
+.mx-btn:active { transform: scale(0.97); }
+.mx-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+/* ── Type ── */
+.mx-h2 {
+  margin: 0; font: 400 clamp(44px, 5.2vw, 84px)/0.98 var(--mx-serif); letter-spacing: -0.01em;
+  color: var(--mx-ink); text-wrap: balance;
+}
+.mx-h2--small { font-size: clamp(28px, 2.4vw, 36px); line-height: 1.1; }
+.mx-body { margin: 18px 0 0; max-width: 52ch; font-size: 17px; line-height: 1.65; color: var(--mx-ink-2); }
+
+/* The object label: bold term, then the value, rules between. */
+.mx-facts { margin: 30px 0 0; border-top: 2px solid var(--mx-gold); }
+.mx-facts > div {
+  display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px;
+  padding: 11px 0; border-bottom: 1px solid var(--mx-rule); font-size: 14.5px; line-height: 1.5;
+}
+.mx-facts dt { font-weight: 700; color: var(--mx-ink); }
+.mx-facts dd { margin: 0; color: var(--mx-ink-2); }
+.mx-facts cite { font-style: italic; }
+.mx-facts--tight { max-width: 440px; }
+
+/* ── Opening: the collection object ── */
+.mx-hero {
+  display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); align-items: center;
+  gap: clamp(32px, 4.5vw, 80px); max-width: 1520px; margin: 0 auto;
+  padding: 104px var(--mx-pad) 72px;
+}
+.mx-stage { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.mx-stage-frame {
+  position: relative; height: clamp(440px, calc(100svh - 236px), 780px);
+  background: var(--mx-stone); overflow: hidden;
+}
+.mx-stage-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  padding: clamp(14px, 2vw, 32px); box-sizing: border-box;
+  opacity: 0; filter: blur(6px); transform: scale(1.015);
+  transition: opacity 0.7s var(--ease-out), filter 0.7s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.mx-stage-img.is-on { opacity: 1; filter: none; transform: none; }
+.mx-stage-cap {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline;
+  font-size: 13.5px; line-height: 1.5; color: var(--mx-ink-2);
+}
+.mx-stage-link { color: var(--mx-gold-ink); font-weight: 600; text-decoration: underline; white-space: nowrap; }
+.mx-stage-credit { grid-column: 1 / -1; color: var(--mx-ink-3); font-size: 12.5px; }
+.mx-strip { display: flex; align-items: center; gap: 10px; }
+.mx-thumb {
+  width: 64px; height: 64px; padding: 0; border: 1px solid var(--mx-rule); border-radius: 0;
+  background: var(--mx-stone); cursor: pointer; overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.16s var(--ease-out);
+}
+.mx-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mx-thumb:hover { border-color: var(--mx-ink-3); }
+.mx-thumb[aria-pressed='true'] { border-color: var(--mx-ink); box-shadow: inset 0 -3px 0 var(--mx-gold); }
+.mx-thumb:active { transform: scale(0.96); }
+.mx-strip-count { margin-left: auto; font-size: 13px; color: var(--mx-ink-3); font-variant-numeric: tabular-nums; }
+
+.mx-label { padding: 8px 0; }
+.mx-title {
+  margin: 0; font: 400 clamp(60px, 6.6vw, 96px)/0.92 var(--mx-serif); letter-spacing: -0.015em; color: var(--mx-ink);
+}
+.mx-byline { margin: 16px 0 0; font: 500 21px/1.3 var(--mx-sans); color: var(--mx-ink); }
+.mx-lede { margin: 16px 0 0; max-width: 44ch; font-size: 17px; line-height: 1.6; color: var(--mx-ink-2); }
+
+/* ── The new release ── */
+.mx-release { padding: clamp(88px, 10vw, 140px) 0; background: var(--mx-stone); }
+.mx-release-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 6vw, 96px); }
+.mx-release-art .nr-art { position: relative; width: 100%; max-width: 580px; aspect-ratio: 1; margin-left: auto; box-shadow: 0 24px 48px -28px rgba(23,21,19,0.45); }
+.mx-release-art .nr-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.mx-release-line { margin: 14px 0 0; font: 600 17px/1.4 var(--mx-sans); color: var(--mx-ink); }
+.mx-more { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 22px 0 0; font-size: 15px; }
+.mx-more a { color: var(--mx-gold-ink); font-weight: 600; text-decoration: underline; }
+.mx-more a:hover { color: var(--mx-ink); }
+
+/* ── The artists ── */
+.mx-artists { padding: clamp(96px, 11vw, 150px) 0; }
+.mx-artists-text { max-width: 1120px; }
+.mx-wall { margin-top: 36px; }
+.mx-wall-lead { margin: 0; max-width: 34ch; font: 400 clamp(24px, 2.4vw, 34px)/1.3 var(--mx-serif); color: var(--mx-ink); text-wrap: pretty; }
+.mx-wall-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 40px; }
+.mx-wall-cols p { margin: 0; font-size: 15.5px; line-height: 1.7; color: var(--mx-ink-2); }
+.mx-wall-cols cite { font-style: italic; color: var(--mx-ink); }
+.mx-portraits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 44px); margin-top: clamp(56px, 6vw, 88px); }
+.mx-portrait a { display: block; color: inherit; text-decoration: none; }
+.mx-portrait-photo { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--mx-stone); }
+.mx-portrait-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease-out); }
+.mx-portrait a:hover .mx-portrait-photo img { transform: scale(1.03); }
+.mx-portrait-label { display: grid; gap: 4px; padding-top: 16px; border-top: 2px solid transparent; }
+.mx-portrait-name { font: 400 30px/1.1 var(--mx-serif); color: var(--mx-ink); }
+.mx-portrait-role { font-size: 15px; color: var(--mx-ink-2); }
+.mx-portrait-site { margin-top: 6px; font-size: 14.5px; font-weight: 600; color: var(--mx-gold-ink); }
+.mx-portrait a:hover .mx-portrait-site { text-decoration: underline; }
+
+/* ── Where we've played: the shared event cards on the white wall ── */
+.mx-rooms { border-top: 1px solid var(--mx-rule); }
+.ss-page.mx .mx-rooms > .ss-section {
+  max-width: calc(var(--wrap) + 64px); margin: 0 auto; padding: clamp(96px, 11vw, 140px) 32px; border: 0;
+}
+.ss-page.mx .mx-rooms .ss-section-label { display: none; }
+.ss-page.mx .mx-rooms .ss-section-title {
+  font: 400 clamp(44px, 5.2vw, 84px)/0.98 var(--mx-serif); letter-spacing: -0.01em; color: var(--mx-ink); margin-bottom: 20px;
+}
+.ss-page.mx .mx-rooms .ss-section-title span { background: none; -webkit-text-fill-color: currentColor; color: inherit; }
+.ss-page.mx .mx-rooms .ss-section-sub { color: var(--mx-ink-2); max-width: 62ch; }
+.ss-page.mx .mx-rooms .ss-section-sub a,
+.ss-page.mx .mx-rooms .gig-cta-link { color: var(--mx-gold-ink); }
+.ss-page.mx .mx-rooms .ev-card { border-radius: 0; box-shadow: none; }
+.ss-page.mx .mx-rooms .ev-card[aria-selected='true'] { border-color: var(--mx-ink); box-shadow: inset 0 -3px 0 var(--mx-gold); }
+.ss-page.mx .mx-rooms .ev-card-title { font: 400 22px/1.2 var(--mx-serif); }
+.ss-page.mx .mx-rooms .ev-title { font-family: var(--mx-serif); font-weight: 400; color: var(--mx-ink); }
+.ss-page.mx .mx-rooms .ev-title span { color: var(--mx-ink-2); }
+.ss-page.mx .mx-rooms .cb-shot { border-radius: 0; }
+.ss-page.mx .mx-rooms .ev-stage { border-radius: 0; }
+.ss-page.mx .mx-rooms .gig-specs dt { font: 700 14.5px/1.5 var(--mx-sans); letter-spacing: 0; text-transform: none; color: var(--mx-ink); }
+.ss-page.mx .mx-rooms .gig-specs dd { color: var(--mx-ink-2); }
+.ss-page.mx .mx-rooms .gig-cta { border-radius: 0; background: var(--mx-stone); border-color: var(--mx-rule); }
+.ss-page.mx .mx-rooms .gig-cta h3 { font-family: var(--mx-serif); font-weight: 400; color: var(--mx-ink); }
+.ss-page.mx .mx-rooms .ss-hero-btn { border-radius: 2px; background: var(--mx-ink); color: #fff; border-color: var(--mx-ink); }
+.ss-page.mx .mx-rooms .ss-hero-btn:hover { background: var(--mx-gold-ink); border-color: var(--mx-gold-ink); }
+.ss-page.mx .mx-rooms .ev-arrow { border-radius: 50%; border-color: var(--mx-rule-strong); color: var(--mx-ink); background: var(--mx-wall); }
+
+/* ── What clients say ── */
+.mx-quotes { padding: clamp(88px, 10vw, 140px) 0; background: var(--mx-stone); }
+.mx-quotes-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: clamp(40px, 6vw, 96px); }
+.mx-quote-stage { margin-top: 32px; min-height: 300px; }
+.mx-quote { margin: 0; }
+.mx-quote blockquote { margin: 0; font: 400 clamp(26px, 2.6vw, 38px)/1.28 var(--mx-serif); color: var(--mx-ink); text-wrap: pretty; }
+.mx-quote figcaption { display: grid; gap: 2px; margin-top: 26px; padding-top: 14px; border-top: 2px solid var(--mx-gold); max-width: 420px; }
+.mx-quote-name { font-weight: 700; font-size: 15px; }
+.mx-quote-org { font-size: 14.5px; color: var(--mx-ink-2); }
+.mx-quote-nav { display: flex; align-items: center; gap: 10px; margin-top: 30px; }
+.mx-round {
+  display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--mx-ink); border-radius: 50%;
+  background: transparent; color: var(--mx-ink); cursor: pointer; transition: background 0.2s, color 0.2s, transform 0.16s var(--ease-out);
+}
+.mx-round:hover { background: var(--mx-ink); color: #fff; }
+.mx-round:active { transform: scale(0.95); }
+.mx-quote-count { margin-left: 8px; font-size: 14px; color: var(--mx-ink-3); font-variant-numeric: tabular-nums; }
+.mx-quote-photo { position: relative; margin: 0; }
+.mx-quote-photo::before { content: ''; display: block; aspect-ratio: 4 / 5; background: var(--mx-wall); }
+.mx-quote-photo img { position: absolute; inset: 0; width: 100%; height: calc(100% - 34px); object-fit: cover; }
+.mx-quote-photo::before { margin-bottom: 34px; }
+.mx-quote-photo figcaption { position: absolute; left: 0; bottom: 0; font-size: 13.5px; color: var(--mx-ink-2); }
+
+/* ── After hours: The Met at night ── */
+.mx-night { position: relative; display: grid; align-items: end; min-height: min(92svh, 980px); overflow: hidden; background: #0a0805; isolation: isolate; }
+.mx-night-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; z-index: -2; }
+.mx-night::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(10,8,5,0.94) 8%, rgba(10,8,5,0.55) 42%, rgba(10,8,5,0.15) 75%); }
+.mx-night-text { max-width: 1360px; width: 100%; margin: 0 auto; padding: 0 var(--mx-pad) clamp(56px, 8vw, 104px); color: #f4f1ec; font-family: var(--mx-sans); }
+.mx-night-title { margin: 0; font: 400 clamp(60px, 8vw, 96px)/0.95 var(--mx-serif); letter-spacing: -0.01em; color: #f4f1ec; }
+.mx-night-text p { margin: 18px 0 0; max-width: 40ch; font-size: 18px; line-height: 1.55; color: rgba(244,241,236,0.82); }
+.mx-night-links { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 30px; }
+.mx-night-links a {
+  font: 600 15px/1.4 var(--mx-sans); color: #f4f1ec; text-decoration: underline;
+  text-decoration-color: rgba(198,160,122,0.7); text-underline-offset: 6px; transition: text-decoration-color 0.2s, color 0.2s;
+}
+.mx-night-links a:hover { color: var(--mx-gold); text-decoration-color: var(--mx-gold); }
+.mx-night-links a:focus-visible { outline: 2px solid var(--mx-gold); outline-offset: 4px; }
+
+/* ── Tablet and phone ── */
+@media (max-width: 999px) {
+  .mx-hero { grid-template-columns: 1fr; padding-top: 84px; gap: 28px; }
+  .mx-stage-frame { height: clamp(320px, 56svh, 560px); }
+  .mx-hero { row-gap: 0; }
+  .mx-label { display: contents; }
+  .mx-title { order: 1; }
+  .mx-byline { order: 2; }
+  .mx-lede { order: 3; }
+  .mx-label .mx-actions { order: 4; margin-top: 24px; }
+  .mx-stage { order: 5; margin-top: 32px; }
+  .mx-label .mx-facts { order: 6; margin-top: 32px; }
+  .mx-title { font-size: clamp(52px, 15vw, 72px); }
+  .mx-byline { font-size: 18px; margin-top: 10px; }
+  .mx-lede { font-size: 16px; }
+  .mx-release-grid, .mx-quotes-grid { grid-template-columns: 1fr; }
+  .mx-release-art .nr-art { margin: 0 auto; }
+  .mx-wall-cols { grid-template-columns: 1fr; gap: 18px; }
+  .mx-quote-photo { order: -1; max-width: 520px; }
+  .mx-quote-stage { min-height: 0; }
+}
+@media (max-width: 640px) {
+  .mx-portraits { grid-template-columns: 1fr; }
+  .mx-facts > div { grid-template-columns: 78px minmax(0, 1fr); gap: 12px; }
+  .mx-stage-cap { grid-template-columns: 1fr; }
+  .mx-btn { flex: 1 1 auto; justify-content: center; }
+  .ss-page.mx .mx-rooms > .ss-section { padding-left: 20px; padding-right: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mx-stage-img { transition: opacity 0.2s linear; filter: none; transform: none; }
+  .mx-portrait-photo img { transition: none; }
+}
+
+/* ── The night act: the gallery's lettering carried into the dark ── */
+.ss-page.mx .ss-main .ss-section-label,
+.ss-page.mx .ss-main .sec-label,
+.ss-page.mx .ss-main .sec-overline,
+.ss-page.mx .fullset-kicker,
+.ss-page.mx .book .ss-section-label { display: none; }
+.ss-page.mx .ss-main .ss-section-title,
+.ss-page.mx .ss-main .sec-title,
+.ss-page.mx .nl-title,
+.ss-page.mx .book-title {
+  font-family: var(--mx-serif); font-weight: 400; text-transform: none;
+  letter-spacing: -0.01em; line-height: 1; color: #f4f1ec;
+  font-size: clamp(40px, 4.6vw, 68px);
+}
+.ss-page.mx .ss-main .ss-section-title span,
+.ss-page.mx .ss-main .sec-title span,
+.ss-page.mx .book-title span { background: none; -webkit-text-fill-color: currentColor; color: inherit; }
+.ss-page.mx .roster-tab .rt-name,
+.ss-page.mx .roster-tab .rt-name *,
+.ss-page.mx .rp-name,
+.ss-page.mx .rp-name * {
+  font-family: var(--mx-serif) !important; font-weight: 400 !important; text-transform: none !important;
+  letter-spacing: 0 !important; background: none !important; -webkit-text-fill-color: currentColor !important; color: #f4f1ec;
+}
+.ss-page.mx .roster-tab .rt-name .wm-dx, .ss-page.mx .roster-tab .rt-name .wm-js { font-size: 1em; }
+@media (max-width: 640px) {
+  .ss-page.mx .rp-photo .sp-hero-credit { top: 12px; bottom: auto; }
+}
+.ss-page.mx .ss-main .ss-section-title span,
+.ss-page.mx .ss-main .sec-title span { text-transform: none; }
+/* Booking: museum label style, bold term then value, no tracked caps */
+.ss-page.mx .book-points span,
+.ss-page.mx .book .form-field label {
+  font-family: var(--mx-sans); font-weight: 700; letter-spacing: 0; text-transform: none; font-size: 14px; color: #f4f1ec;
+}

@@ -178,7 +178,7 @@ export default function RecentBookings() {
     <section className="ss-section ev" id="recent-booking" aria-labelledby="bookings-title">
       <Helmet><script type="application/ld+json">{JSON.stringify(MEDIA_LD)}</script></Helmet>
       <div className="ss-section-label">Recent Bookings</div>
-      <h2 className="ss-section-title" id="bookings-title">Where We’ve <span>Played</span></h2>
+      <h2 className="ss-section-title" id="bookings-title">Where we’ve <span>played</span></h2>
       <p className="ss-section-sub">
         Four recent events in Manhattan, from a sculpture court at The Met to a 1,000-guest conference reception. Pick an event, then open any photo or video to see where it was taken and what’s in it, or <a href="/performances">see them all on one page</a>.
       </p>

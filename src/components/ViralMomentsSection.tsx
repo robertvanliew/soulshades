@@ -209,7 +209,7 @@ export default function ViralMomentsSection({ subtitle = 'Moments that moved the
   return (
     <section className="ss-section shorts" id="viral" aria-labelledby="shorts-title">
       <div className="ss-section-label">Viral Moments</div>
-      <h2 className="ss-section-title" id="shorts-title">Soul Shades <span>Trending TikToks</span></h2>
+      <h2 className="ss-section-title" id="shorts-title">Soul Shades <span>trending TikToks</span></h2>
       <p className="ss-section-sub">{subtitle}</p>
 
       <ul className="shorts-row">

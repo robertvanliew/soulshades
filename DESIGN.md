@@ -1,0 +1,237 @@
+---
+name: Soul Shades
+description: Recording artists catalogued like a museum collection, white galleries by day and The Met after hours.
+colors:
+  gallery-wall: "#ffffff"
+  stone-stage: "#f4f1ec"
+  gallery-ink: "#171513"
+  ink-secondary: "#4d4740"
+  ink-tertiary: "#6b645b"
+  hairline-rule: "#e3ded6"
+  rule-strong: "#cfc8bd"
+  brand-gold: "#C6A07A"
+  deep-gold: "#8a6240"
+  night-black: "#0a0805"
+typography:
+  display:
+    fontFamily: "'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif"
+    fontSize: "clamp(60px, 6.6vw, 96px)"
+    fontWeight: 400
+    lineHeight: 0.92
+    letterSpacing: "-0.015em"
+  headline:
+    fontFamily: "'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif"
+    fontSize: "clamp(44px, 5.2vw, 84px)"
+    fontWeight: 400
+    lineHeight: 0.98
+    letterSpacing: "-0.01em"
+  title:
+    fontFamily: "'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif"
+    fontSize: "clamp(26px, 2.6vw, 38px)"
+    fontWeight: 400
+    lineHeight: 1.28
+  byline:
+    fontFamily: "'Schibsted Grotesk', 'Geist', system-ui, sans-serif"
+    fontSize: "21px"
+    fontWeight: 500
+    lineHeight: 1.3
+  body:
+    fontFamily: "'Schibsted Grotesk', 'Geist', system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.65
+  label:
+    fontFamily: "'Schibsted Grotesk', 'Geist', system-ui, sans-serif"
+    fontSize: "14.5px"
+    fontWeight: 700
+    lineHeight: 1.5
+    letterSpacing: "0em"
+  caption:
+    fontFamily: "'Schibsted Grotesk', 'Geist', system-ui, sans-serif"
+    fontSize: "13.5px"
+    fontWeight: 400
+    lineHeight: 1.5
+rounded:
+  none: "0px"
+  button: "2px"
+  round: "50%"
+spacing:
+  gutter: "clamp(20px, 4vw, 56px)"
+  section: "clamp(88px, 10vw, 140px)"
+  wrap: "1360px"
+  hero-wrap: "1520px"
+components:
+  button-primary:
+    backgroundColor: "{colors.gallery-ink}"
+    textColor: "{colors.gallery-wall}"
+    rounded: "{rounded.button}"
+    padding: "0 22px"
+    height: "48px"
+  button-primary-hover:
+    backgroundColor: "{colors.deep-gold}"
+    textColor: "{colors.gallery-wall}"
+  button-outline:
+    backgroundColor: "transparent"
+    textColor: "{colors.gallery-ink}"
+    rounded: "{rounded.button}"
+    padding: "0 22px"
+    height: "48px"
+  button-outline-hover:
+    backgroundColor: "{colors.gallery-ink}"
+    textColor: "{colors.gallery-wall}"
+  button-round:
+    backgroundColor: "transparent"
+    textColor: "{colors.gallery-ink}"
+    rounded: "{rounded.round}"
+    size: "46px"
+  nav-book:
+    backgroundColor: "{colors.gallery-ink}"
+    textColor: "{colors.gallery-wall}"
+    rounded: "{rounded.button}"
+    padding: "12px 20px"
+  thumb:
+    backgroundColor: "{colors.stone-stage}"
+    rounded: "{rounded.none}"
+    size: "64px"
+  stage-frame:
+    backgroundColor: "{colors.stone-stage}"
+    rounded: "{rounded.none}"
+---
+
+# Design System: Soul Shades
+
+Scope: this system is the home page only, everything inside the `.mx` page wrapper (src/home/museum.css). Every other route still runs the older dark system in src/index.css (black ground, Bebas Neue display, gold gradient). Do not apply these tokens to other pages until a page is deliberately moved into the museum world.
+
+## Overview
+
+**Creative North Star: "The Collection Object"**
+
+The act is presented the way a great museum presents a work: one photograph on a warm stone stage, a serif title, and a precise label of checkable facts. Daylight galleries come first, white walls with hairline rules, ink type and almost no color. Gold appears as a thin rule or a fill, never as decoration. Authority comes from restraint and exactness, not from scale effects or darkness.
+
+The page then turns to night. An "After hours" act opens on The Met's Fifth Avenue facade after dark and carries the existing dark modules (videos, store, services, FAQ, booking) with the gallery's Caslon lettering, so the two halves read as one building at two hours of the day.
+
+Density is generous: big gutters, long section padding, one idea per room. Photography is evidence of rooms played, never mood stock and never wedding-led.
+
+**Key Characteristics:**
+- White wall and stone stage, ink type, gold reserved for rules, fills and links.
+- Libre Caslon Display titles at weight 400, Schibsted Grotesk for everything else.
+- Object labels: bold term, then value, with rules between. Never tracked caps.
+- Square photographs and cards; only buttons carry a 2px corner.
+- A day-to-night turn at "After hours", lettering continuous across it.
+
+## Colors
+
+A near-monochrome gallery palette of warm whites and warm blacks, with one brand gold split into a fill tone and a text tone.
+
+### Primary
+- **Brand Gold** (#C6A07A): the established Soul Shades gold. In the galleries it is a material, not a text color: the 2px rule that opens a label list or a quote credit, the inset underline on a selected thumbnail or event card, link underlines on hover, the text-selection tint. On night black it may also color link text on hover.
+- **Deep Gold** (#8a6240): the text-safe gold for the light walls. Text links ("View this photo", artist sites, "more" links), the SHADES half of the wordmark on the white bar, focus outlines, and the hover fill of solid buttons.
+
+### Neutral
+- **Gallery Wall** (#ffffff): the default page and top-bar ground.
+- **Stone Stage** (#f4f1ec): the warm stage behind photographs, and alternating section grounds (new release, client quotes). Also the night act's text color.
+- **Gallery Ink** (#171513): titles, primary text, filled buttons, selected borders.
+- **Ink Secondary** (#4d4740): body copy, values in label lists, nav links at rest.
+- **Ink Tertiary** (#6b645b): credits, counters, quiet metadata.
+- **Hairline Rule** (#e3ded6): 1px dividers, the top bar's bottom edge, thumbnail borders.
+- **Rule Strong** (#cfc8bd): stronger strokes such as carousel arrow borders.
+- **Night Black** (#0a0805): the After hours ground and the base of its bottom-up photo scrim.
+
+### Named Rules
+**The Two Golds Rule.** Brand Gold is for rules and fills; Deep Gold is for text on light grounds. Brand Gold text on white or stone is not legible and is not used.
+
+**The Quiet Wall Rule.** In the galleries, color beyond ink and stone appears only as gold rules, gold links and photographs. No tinted panels and no gradient fills on panels or headings.
+
+Wordmark note: PRODUCT.md fixes the logo as Bebas Neue with SHADES in a gold gradient. The home build currently renders SHADES in flat Deep Gold on the white bar. That is a divergence from the brand commitment awaiting the owner's decision, not a rule of this system.
+
+## Typography
+
+**Display Font:** Libre Caslon Display (with Libre Caslon Text, Georgia)
+**Body Font:** Schibsted Grotesk (with Geist, system-ui)
+
+**Character:** a high-contrast museum serif for names and titles against a plain, sturdy grotesk for facts. The serif always sits at weight 400; emphasis in the sans comes from weight, never from case or tracking.
+
+### Hierarchy
+- **Display** (400, clamp(60px, 6.6vw, 96px), 0.92): the page title, "Soul Shades", in the hero label. The After hours title uses the same voice at clamp(60px, 8vw, 96px), 0.95.
+- **Headline** (400, clamp(44px, 5.2vw, 84px), 0.98): section titles in the galleries. A small variant runs clamp(28px, 2.4vw, 36px) at 1.1. In the night act, section titles run clamp(40px, 4.6vw, 68px) at 1.
+- **Title** (400 serif, clamp(26px, 2.6vw, 38px), 1.28): client quotes and the artists' wall-text lead (clamp(24px, 2.4vw, 34px), 1.3). Artist names in portraits at 30px, event card titles at 22px.
+- **Byline** (500 sans, 21px, 1.3): the line under the display title.
+- **Body** (400, 17px, 1.65): ledes and section copy, max 44 to 52ch. Wall-text columns at 15.5px, 1.7.
+- **Label** (700, 14.5px, no tracking, sentence case): the term in a label list; values sit beside it at 400 in Ink Secondary.
+- **Caption** (400, 13.5px, 1.5): photo captions; credits at 12.5px in Ink Tertiary. Counters use tabular figures.
+
+### Named Rules
+**The Object Label Rule.** Facts are set as a definition list: bold term, plain value, a 2px Brand Gold rule above the list and 1px hairlines between rows. Terms are sentence case at normal tracking. Titles of works are italic citations.
+
+**The No Overline Rule.** Section titles stand alone. No small label, kicker or tracked caps line sits above a heading; the night act hides the older dark components' labels for this reason.
+
+## Layout
+
+Content sits in a 1360px wrap with a fluid gutter of clamp(20px, 4vw, 56px); the hero runs wider at 1520px. Sections are separated by long vertical padding, clamp(88px, 10vw, 140px) and up to clamp(96px, 11vw, 150px), and by alternating wall and stone grounds rather than borders.
+
+The hero is a collection viewer: a two-column grid (about 1.32fr stage to 1fr label) with the photograph contained, centered and padded inside a stone frame sized to the viewport (clamp(440px, 100svh minus 236px, 780px)), a thumbnail strip and caption under it. Two-column splits repeat for the release and quotes; artist wall text runs as a serif lead over three sans columns; portraits sit in two columns at 4:3.
+
+Below 1000px every split stacks. The hero reorders so the title, byline, lede and buttons come before the photograph, and the label list follows it. Below 640px portraits go to one column, label-list term columns narrow from 92px to 78px, and buttons stretch to share the row.
+
+## Elevation & Depth
+
+The galleries are flat. Depth comes from ground changes (white wall to stone stage) and hairline rules, not shadows. The single exception is the album cover on the stone release section, which hangs like a framed object with a soft drop shadow. The night act gets its depth from photography under a bottom-up scrim.
+
+### Shadow Vocabulary
+- **Hung object** (`box-shadow: 0 24px 48px -28px rgba(23,21,19,0.45)`): the release cover only.
+- **Selected underline** (`box-shadow: inset 0 -3px 0 #C6A07A`): the selected state on thumbnails and event cards; a mark, not elevation.
+
+### Named Rules
+**The Flat Gallery Rule.** Cards, frames and panels carry no shadow. If something must stand out, change its ground or its rule, not its elevation.
+
+## Shapes
+
+Square by default. Photographs, stage frames, thumbnails, event cards and call-to-action panels have 0 radius. Rectangular buttons carry a barely softened 2px corner. Circular controls (carousel arrows, quote navigation) are full circles. Borders are 1px hairlines; the only heavier stroke is the 2px gold rule that opens a label or a credit.
+
+## Components
+
+### Buttons
+Precise and plain, like museum wayfinding.
+- **Shape:** nearly square (2px), 48px tall, 22px side padding, 600 weight at 15px, optional 18px icon with a 10px gap.
+- **Primary (solid):** Gallery Ink fill, white text. Used once per group for the booking action.
+- **Hover / Focus:** solid hover moves to Deep Gold fill; focus shows a 2px Deep Gold outline offset 3px. Press scales to 0.97.
+- **Outline:** 1px ink border, transparent fill; hover fills ink with white text.
+- **Round:** 46px circle, 1px ink border; hover fills ink. For previous and next.
+
+### Navigation
+White top bar with a hairline bottom edge, no blur. Links in Schibsted Grotesk 500 at 14.5px, Ink Secondary, sentence case; hover darkens to ink and reveals a Brand Gold underline offset 6px. A solid ink "Book" button (2px, 12px by 20px) ends the bar and turns Deep Gold on hover.
+
+### Collection Viewer (signature)
+A stone frame holding one contained photograph, a caption line with a Deep Gold "View this photo" link and the photographer credit, and a strip of 64px square thumbnails with a counter. Selecting a thumbnail crossfades the stage (opacity and a 6px blur clearing over 0.7s on the shared ease-out curve) and updates the caption and credit. The selected thumbnail gets an ink border and the gold inset underline. Reduced motion falls back to a 0.2s plain fade.
+
+### Object Label
+The definition list described in Typography: 92px term column, 16px gap, 11px row padding, 2px gold top rule, hairline rows. Also used for event specs in "Where we've played".
+
+### Cards / Containers
+- **Corner Style:** square (0).
+- **Background:** Gallery Wall on wall sections; Stone Stage for call-to-action panels.
+- **Shadow Strategy:** none (see Elevation).
+- **Border:** 1px hairline; selected cards take an ink border and the gold inset underline.
+
+### Portrait
+4:3 photograph on stone that slowly scales to 1.03 on hover (0.9s), then a serif name at 30px, role in Ink Secondary, and a Deep Gold site link that underlines on hover.
+
+### After Hours Panel
+Full-bleed night photograph (up to 92svh) under a Night Black scrim graded from 0.94 at the bottom to 0.15 near the top. Serif title and copy in Stone Stage, links in 600 sans with a gold underline that brightens to Brand Gold on hover.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** set every title in Libre Caslon Display at weight 400 with slight negative tracking (-0.01em to -0.015em).
+- **Do** present facts as object labels: bold term, plain value, gold rule on top, hairlines between.
+- **Do** use Deep Gold (#8a6240) for text links on white or stone, and Brand Gold (#C6A07A) only for rules, fills and underlines.
+- **Do** contain the hero photograph on the stone stage, with a caption and photographer credit beside every photograph.
+- **Do** alternate wall and stone grounds to separate sections.
+- **Do** keep photographs, frames and cards square; keep buttons at 2px.
+
+### Don't:
+- **Don't** place a small label, kicker or tracked-caps line above a heading.
+- **Don't** set labels or navigation in uppercase or with letter-spacing.
+- **Don't** add shadows to cards or frames; the release cover is the only hung object.
+- **Don't** lead with wedding photography; rooms played and the music are the imagery.
+- **Don't** apply this system outside the home page wrapper until that page is intentionally moved into it.

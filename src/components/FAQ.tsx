@@ -68,8 +68,8 @@ export default function FAQ() {
           <h2 className="ss-section-title" id="faq-title">Good to <span>know</span></h2>
           {/* Fills the column beside the questions, whatever height they are. */}
           <figure className="faq-photo">
-            <img {...responsive('/soul-shades-dj-dx-julie-schatz-press-kit.jpg', '(min-width: 901px) 420px, 1px')} alt="DJ DX in a black suit with a red rose and Julie Schatz in a white dress, laughing together indoors" loading="lazy" decoding="async" />
-            <figcaption>Photo: Morgan Kropilak</figcaption>
+            <img {...responsive('/soul-shades-live-violin-and-dj-set.jpg', '(min-width: 901px) 420px, 1px')} alt="Julie Schatz playing violin behind a keyboard while DJ DX, in headphones, works the decks beside her in a white brick event room" loading="lazy" decoding="async" style={{ objectPosition: '58% 50%' }} />
+            <figcaption>Photo: Llance Swanston</figcaption>
           </figure>
         </div>
 

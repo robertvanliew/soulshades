@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T00:00:00Z",
+  "title": "Design System: Soul Shades",
+  "scope": "Home page only (.mx wrapper, src/home/museum.css). Other routes still run the older dark system in src/index.css.",
+  "extensions": {
+    "colorMeta": {
+      "gallery-wall": { "role": "neutral", "displayName": "Gallery Wall", "canonical": "#ffffff", "tonalRamp": ["#2b2927", "#4a4744", "#6b6864", "#8f8c88", "#b4b1ad", "#d6d4d0", "#efeeec", "#ffffff"] },
+      "stone-stage": { "role": "neutral", "displayName": "Stone Stage", "canonical": "#f4f1ec", "tonalRamp": ["#2e2b27", "#4d4943", "#6e6962", "#928c84", "#b6b0a7", "#d6d1c9", "#ebe7e0", "#f9f7f3"] },
+      "gallery-ink": { "role": "neutral", "displayName": "Gallery Ink", "canonical": "#171513", "tonalRamp": ["#171513", "#2c2926", "#45413c", "#615c56", "#827c75", "#a6a099", "#cbc6c0", "#ece9e5"] },
+      "ink-secondary": { "role": "neutral", "displayName": "Ink Secondary", "canonical": "#4d4740", "tonalRamp": ["#1f1c19", "#35302b", "#4d4740", "#675f57", "#837a71", "#a39a90", "#c6beb5", "#e8e3dd"] },
+      "ink-tertiary": { "role": "neutral", "displayName": "Ink Tertiary", "canonical": "#6b645b", "tonalRamp": ["#221f1b", "#3a352f", "#524c45", "#6b645b", "#878076", "#a59e94", "#c7c1b8", "#e8e4de"] },
+      "hairline-rule": { "role": "neutral", "displayName": "Hairline Rule", "canonical": "#e3ded6", "tonalRamp": ["#2d2a26", "#4c4841", "#6d6860", "#918b82", "#b5afa6", "#cfc8bd", "#e3ded6", "#f5f2ee"] },
+      "rule-strong": { "role": "neutral", "displayName": "Rule Strong", "canonical": "#cfc8bd", "tonalRamp": ["#2d2a26", "#4c4841", "#6d6860", "#918b82", "#b5afa6", "#cfc8bd", "#e3ded6", "#f5f2ee"] },
+      "brand-gold": { "role": "primary", "displayName": "Brand Gold", "canonical": "#C6A07A", "tonalRamp": ["#33261a", "#523d29", "#73573b", "#8a6240", "#a9825d", "#c6a07a", "#ddc6ad", "#f3e9de"] },
+      "deep-gold": { "role": "primary", "displayName": "Deep Gold", "canonical": "#8a6240", "tonalRamp": ["#33261a", "#523d29", "#73573b", "#8a6240", "#a9825d", "#c6a07a", "#ddc6ad", "#f3e9de"] },
+      "night-black": { "role": "neutral", "displayName": "Night Black", "canonical": "#0a0805", "tonalRamp": ["#0a0805", "#1d1914", "#332d26", "#4c453c", "#6a6257", "#8d857a", "#b5aea4", "#ddd8d1"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The page title in the hero label and the After hours title." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles in the galleries; night-act titles run clamp(40px, 4.6vw, 68px)." },
+      "title": { "displayName": "Title", "purpose": "Client quotes, the artists' wall-text lead, portrait names, event card titles." },
+      "byline": { "displayName": "Byline", "purpose": "The line under the display title." },
+      "body": { "displayName": "Body", "purpose": "Ledes and section copy, 44 to 52ch." },
+      "label": { "displayName": "Label", "purpose": "Bold term in object-label lists. Sentence case, no tracking." },
+      "caption": { "displayName": "Caption", "purpose": "Photo captions; credits at 12.5px in Ink Tertiary." }
+    },
+    "shadows": [
+      { "name": "hung-object", "value": "0 24px 48px -28px rgba(23,21,19,0.45)", "purpose": "The release cover only, hung on the stone section." },
+      { "name": "selected-underline", "value": "inset 0 -3px 0 #C6A07A", "purpose": "Selected thumbnail or event card. A mark, not elevation." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Shared curve (--ease-out in src/index.css) for buttons, crossfades and portrait scale." },
+      { "name": "state", "value": "0.2s", "purpose": "Color, border and underline transitions." },
+      { "name": "press", "value": "0.16s, scale(0.97)", "purpose": "Button press; thumbs 0.96, round buttons 0.95." },
+      { "name": "stage-crossfade", "value": "opacity and blur(6px) 0.7s, scale(1.015) 0.9s", "purpose": "Collection viewer photo swap. Reduced motion: 0.2s linear fade." },
+      { "name": "portrait-scale", "value": "transform 0.9s, scale(1.03)", "purpose": "Portrait photo on hover. Off under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "stack", "value": "999px" },
+      { "name": "phone", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The booking action, once per group.",
+      "html": "<a class=\"ds-btn ds-btn-solid\" href=\"#\">Book Soul Shades</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid #171513; border-radius: 2px; background: transparent; color: #171513; font: 600 15px/1 'Schibsted Grotesk', system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: background 0.2s cubic-bezier(0.23,1,0.32,1), color 0.2s cubic-bezier(0.23,1,0.32,1), border-color 0.2s cubic-bezier(0.23,1,0.32,1), transform 0.16s cubic-bezier(0.23,1,0.32,1); } .ds-btn-solid { background: #171513; color: #fff; } .ds-btn-solid:hover { background: #8a6240; border-color: #8a6240; } .ds-btn:focus-visible { outline: 2px solid #8a6240; outline-offset: 3px; } .ds-btn:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action, such as listening.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Listen to Get Up</a>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid #171513; border-radius: 2px; background: transparent; color: #171513; font: 600 15px/1 'Schibsted Grotesk', system-ui, sans-serif; text-decoration: none; transition: background 0.2s, color 0.2s, transform 0.16s; } .ds-btn-outline:hover { background: #171513; color: #fff; } .ds-btn-outline:focus-visible { outline: 2px solid #8a6240; outline-offset: 3px; } .ds-btn-outline:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Round Button",
+      "kind": "button",
+      "refersTo": "button-round",
+      "description": "Previous and next controls.",
+      "html": "<button class=\"ds-round\" aria-label=\"Next\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M9 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-round { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid #171513; border-radius: 50%; background: transparent; color: #171513; cursor: pointer; transition: background 0.2s, color 0.2s, transform 0.16s; } .ds-round:hover { background: #171513; color: #fff; } .ds-round:focus-visible { outline: 2px solid #8a6240; outline-offset: 3px; } .ds-round:active { transform: scale(0.95); }"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "nav-book",
+      "description": "White bar, sentence-case links, solid Book button.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-logo\">SOUL <b>SHADES</b></span><div class=\"ds-links\"><a href=\"#\">Artists</a><a href=\"#\">Music</a><a href=\"#\">Videos</a><a class=\"ds-book\" href=\"#\">Book</a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 32px; background: #fff; border-bottom: 1px solid #e3ded6; } .ds-logo { font: 400 26px/1 'Bebas Neue', sans-serif; color: #171513; } .ds-logo b { font-weight: 400; color: #8a6240; } .ds-links { display: flex; align-items: center; gap: 26px; } .ds-links a { font: 500 14.5px/1 'Schibsted Grotesk', system-ui, sans-serif; color: #4d4740; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: color 0.2s, text-decoration-color 0.2s; } .ds-links a:hover { color: #171513; text-decoration-color: #C6A07A; } .ds-links a:focus-visible { outline: 2px solid #8a6240; outline-offset: 3px; } .ds-links .ds-book { padding: 12px 20px; border-radius: 2px; background: #171513; color: #fff; font-weight: 600; text-decoration: none; } .ds-links .ds-book:hover { background: #8a6240; color: #fff; }"
+    },
+    {
+      "name": "Object Label",
+      "kind": "custom",
+      "description": "Bold term, plain value, gold rule on top, hairlines between.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Artists</dt><dd>DJ DX and Julie Schatz</dd></div><div><dt>Formed</dt><dd>2024, New York City</dd></div><div><dt>Works</dt><dd>14 releases, including <cite>Get Up</cite> (2026)</dd></div></dl>",
+      "css": ".ds-facts { margin: 0; max-width: 440px; border-top: 2px solid #C6A07A; font-family: 'Schibsted Grotesk', system-ui, sans-serif; } .ds-facts > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-bottom: 1px solid #e3ded6; font-size: 14.5px; line-height: 1.5; } .ds-facts dt { font-weight: 700; color: #171513; } .ds-facts dd { margin: 0; color: #4d4740; } .ds-facts cite { font-style: italic; }"
+    },
+    {
+      "name": "Collection Viewer",
+      "kind": "custom",
+      "refersTo": "stage-frame",
+      "description": "Stone stage with a contained photo, caption and square thumbnail strip.",
+      "html": "<figure class=\"ds-stage\"><div class=\"ds-frame\"></div><figcaption class=\"ds-cap\"><span>Julie at the reflecting pool. The Met.</span><a href=\"#\">View this photo</a></figcaption><div class=\"ds-strip\"><button class=\"ds-thumb\" aria-pressed=\"true\"></button><button class=\"ds-thumb\" aria-pressed=\"false\"></button><button class=\"ds-thumb\" aria-pressed=\"false\"></button><span class=\"ds-count\">1 / 3</span></div></figure>",
+      "css": ".ds-stage { margin: 0; display: flex; flex-direction: column; gap: 14px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; } .ds-frame { height: 260px; background: #f4f1ec; } .ds-cap { display: flex; justify-content: space-between; gap: 24px; font-size: 13.5px; line-height: 1.5; color: #4d4740; } .ds-cap a { color: #8a6240; font-weight: 600; } .ds-strip { display: flex; align-items: center; gap: 10px; } .ds-thumb { width: 64px; height: 64px; padding: 0; border: 1px solid #e3ded6; border-radius: 0; background: #f4f1ec; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s, transform 0.16s; } .ds-thumb:hover { border-color: #6b645b; } .ds-thumb[aria-pressed='true'] { border-color: #171513; box-shadow: inset 0 -3px 0 #C6A07A; } .ds-thumb:focus-visible { outline: 2px solid #8a6240; outline-offset: 3px; } .ds-thumb:active { transform: scale(0.96); } .ds-count { margin-left: auto; font-size: 13px; color: #6b645b; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Quote with Credit",
+      "kind": "card",
+      "description": "Serif client quote with a gold-ruled credit.",
+      "html": "<figure class=\"ds-quote\"><blockquote>The room never sat down.</blockquote><figcaption><span class=\"ds-qn\">Client name</span><span class=\"ds-qo\">Organisation</span></figcaption></figure>",
+      "css": ".ds-quote { margin: 0; padding: 40px; background: #f4f1ec; } .ds-quote blockquote { margin: 0; font: 400 32px/1.28 'Libre Caslon Display', Georgia, serif; color: #171513; } .ds-quote figcaption { display: grid; gap: 2px; margin-top: 26px; padding-top: 14px; border-top: 2px solid #C6A07A; max-width: 420px; font-family: 'Schibsted Grotesk', system-ui, sans-serif; } .ds-qn { font-weight: 700; font-size: 15px; color: #171513; } .ds-qo { font-size: 14.5px; color: #4d4740; }"
+    },
+    {
+      "name": "After Hours Links",
+      "kind": "nav",
+      "description": "Underlined sans links on night black.",
+      "html": "<nav class=\"ds-night\"><a href=\"#\">Videos</a><a href=\"#\">Music store</a><a href=\"#\">Book</a></nav>",
+      "css": ".ds-night { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 32px; background: #0a0805; } .ds-night a { font: 600 15px/1.4 'Schibsted Grotesk', system-ui, sans-serif; color: #f4f1ec; text-decoration: underline; text-decoration-color: rgba(198,160,122,0.7); text-underline-offset: 6px; transition: text-decoration-color 0.2s, color 0.2s; } .ds-night a:hover { color: #C6A07A; text-decoration-color: #C6A07A; } .ds-night a:focus-visible { outline: 2px solid #C6A07A; outline-offset: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Collection Object",
+    "overview": "The act is presented the way a great museum presents a work: one photograph on a warm stone stage, a serif title, and a precise label of checkable facts. Daylight galleries come first, white walls with hairline rules, ink type and almost no color. Gold appears as a thin rule or a fill, never as decoration. Authority comes from restraint and exactness, not from scale effects or darkness.\n\nThe page then turns to night. An \"After hours\" act opens on The Met's Fifth Avenue facade after dark and carries the existing dark modules (videos, store, services, FAQ, booking) with the gallery's Caslon lettering, so the two halves read as one building at two hours of the day.\n\nDensity is generous: big gutters, long section padding, one idea per room. Photography is evidence of rooms played, never mood stock and never wedding-led.",
+    "keyCharacteristics": [
+      "White wall and stone stage, ink type, gold reserved for rules, fills and links.",
+      "Libre Caslon Display titles at weight 400, Schibsted Grotesk for everything else.",
+      "Object labels: bold term, then value, with rules between. Never tracked caps.",
+      "Square photographs and cards; only buttons carry a 2px corner.",
+      "A day-to-night turn at \"After hours\", lettering continuous across it."
+    ],
+    "rules": [
+      { "name": "The Two Golds Rule", "body": "Brand Gold is for rules and fills; Deep Gold is for text on light grounds. Brand Gold text on white or stone is not legible and is not used.", "section": "colors" },
+      { "name": "The Quiet Wall Rule", "body": "In the galleries, color beyond ink and stone appears only as gold rules, gold links and photographs. No tinted panels and no gradient fills on panels or headings.", "section": "colors" },
+      { "name": "The Object Label Rule", "body": "Facts are set as a definition list: bold term, plain value, a 2px Brand Gold rule above the list and 1px hairlines between rows. Terms are sentence case at normal tracking. Titles of works are italic citations.", "section": "typography" },
+      { "name": "The No Overline Rule", "body": "Section titles stand alone. No small label, kicker or tracked caps line sits above a heading; the night act hides the older dark components' labels for this reason.", "section": "typography" },
+      { "name": "The Flat Gallery Rule", "body": "Cards, frames and panels carry no shadow. If something must stand out, change its ground or its rule, not its elevation.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** set every title in Libre Caslon Display at weight 400 with slight negative tracking (-0.01em to -0.015em).",
+      "**Do** present facts as object labels: bold term, plain value, gold rule on top, hairlines between.",
+      "**Do** use Deep Gold (#8a6240) for text links on white or stone, and Brand Gold (#C6A07A) only for rules, fills and underlines.",
+      "**Do** contain the hero photograph on the stone stage, with a caption and photographer credit beside every photograph.",
+      "**Do** alternate wall and stone grounds to separate sections.",
+      "**Do** keep photographs, frames and cards square; keep buttons at 2px."
+    ],
+    "donts": [
+      "**Don't** place a small label, kicker or tracked-caps line above a heading.",
+      "**Don't** set labels or navigation in uppercase or with letter-spacing.",
+      "**Don't** add shadows to cards or frames; the release cover is the only hung object.",
+      "**Don't** lead with wedding photography; rooms played and the music are the imagery.",
+      "**Don't** apply this system outside the home page wrapper until that page is intentionally moved into it."
+    ]
+  }
+}

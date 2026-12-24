@@ -2,15 +2,17 @@ import { useEffect, useState, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import BookingForm from './components/BookingForm';
 import SiteNav from './components/SiteNav';
-import Hero from './components/Hero';
+import HomeHero from './home/HomeHero';
+import HomeRelease from './home/HomeRelease';
+import HomeArtists from './home/HomeArtists';
+import HomeQuotes from './home/HomeQuotes';
+import AfterHours from './home/AfterHours';
+import './home/museum.css';
 import StreamStrip from './components/StreamStrip';
 import FullSet from './components/FullSet';
 import NewsletterSignup from './components/NewsletterSignup';
-import About from './components/About';
 import FAQ from './components/FAQ';
 import { MailLink } from './components/BookingDialog';
-import NewRelease from './components/NewRelease';
-import Proof from './components/Proof';
 import Roster from './components/Roster';
 import RecentBookings from './components/RecentBookings';
 import Reveal from './components/Reveal';
@@ -86,7 +88,7 @@ function VideoSlider() {
   return (
     <section className="ss-section" id="videos">
       <div className="ss-section-label">Watch</div>
-      <h2 className="ss-section-title">Featured <span>Videos</span></h2>
+      <h2 className="ss-section-title">Featured <span>videos</span></h2>
 
       <div className="ss-vslider">
         {/* Main frame */}
@@ -159,7 +161,7 @@ export default function App() {
   const catalog = allTracks.filter(t => t.visible);
 
   return (
-    <div className="ss-page">
+    <div className="ss-page mx">
       <Helmet>
         <title>{SEO.title}</title>
         <meta name="description" content={SEO.description} />
@@ -206,30 +208,33 @@ export default function App() {
       {/* ── NAV ── */}
       <SiteNav />
 
-      {/* ── HERO ── */}
-      <Hero />
+      {/* ── THE GALLERIES: daylight, set like a museum's collection pages ── */}
+      <div className="mx-galleries">
+        <HomeHero />
+        <HomeRelease />
+        <HomeArtists />
+        {/* Where we've played: the event cards and photo walls */}
+        <div className="mx-rooms"><RecentBookings /></div>
+        <HomeQuotes />
+      </div>
 
+      {/* ── AFTER HOURS: the night side, for watching, listening and booking ── */}
+      <AfterHours />
 
       <main className="ss-main">
 
-        {/* ── NEW RELEASE ── */}
-        <NewRelease />
+        {/* ── VIRAL MOMENTS ── */}
+        <ViralMomentsSection subtitle="Moments that moved the crowd, now moving the internet." />
 
-        {/* ── ABOUT ── */}
-        <About />
+        {/* ── VIDEO SLIDER ── */}
+        <VideoSlider />
 
-        {/* ── NUMBERS + CLIENT QUOTES ── */}
-        <Proof />
-
-        {/* ── RECENT BOOKINGS ── */}
-        <RecentBookings />
-
-        {/* ── LABEL & BOOKINGS: THE ROSTER ── */}
-        <Roster />
+        {/* ── FULL LIVE SET ── */}
+        <FullSet />
 
         {/* ── EXCLUSIVE MUSIC STORE ── */}
         <section className="ss-section">
-          <MusicStore catalog={catalog} title={<>Soul Shades <span>Store</span></>} subTitle="Exclusive Music" shareType="soul-shades" />
+          <MusicStore catalog={catalog} title={<>Soul Shades <span>store</span></>} subTitle="Exclusive Music" shareType="soul-shades" />
         </section>
 
         {/* ── MERCH ── */}
@@ -279,14 +284,8 @@ export default function App() {
         </section>
         )}
 
-        {/* ── VIRAL MOMENTS ── */}
-        <ViralMomentsSection subtitle="Moments that moved the crowd, now moving the internet." />
-
-        {/* ── VIDEO SLIDER ── */}
-        <VideoSlider />
-
-        {/* ── FULL LIVE SET ── */}
-        <FullSet />
+        {/* ── LABEL & BOOKINGS: THE ROSTER (formats and prices) ── */}
+        <Roster />
 
         {/* ── FOLLOW & STREAM ── */}
         <StreamStrip />
