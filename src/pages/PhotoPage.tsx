@@ -100,8 +100,8 @@ function Photo({ slug }: { slug: MediaSlug }) {
 
         <div className="clip-text">
           <div className="pho-a">
-          <p className="clip-when">{ev.date} · {ev.place}</p>
           <h1>{title}</h1>
+          <p className="clip-when">{ev.date} · {ev.place}</p>
           {m.story.map(p => <p key={p} className="clip-story">{p}</p>)}
 
           {m.people && (
@@ -149,7 +149,7 @@ function Photo({ slug }: { slug: MediaSlug }) {
 
           <div className="clip-cta">
             <button type="button" className="ss-hero-btn" aria-haspopup="dialog" onClick={e => { e.currentTarget.focus(); openBooking('duo-dj-violin'); }}>Check Your Date</button>
-            <a href={ev.href} {...(ev.external ? { target: '_blank', rel: 'noopener' } : {})}>{ev.hrefLabel} <span aria-hidden="true">{ev.external ? '↗' : '→'}</span></a>
+            <a href={ev.href} {...(ev.external ? { target: '_blank', rel: 'noopener' } : {})}>{ev.hrefLabel}</a>
             <ShareButton page={{ url, text: title }} />
           </div>
           </div>
@@ -172,7 +172,7 @@ function Photo({ slug }: { slug: MediaSlug }) {
             );
           })}
         </ul>
-        <p><a href="/performances">Every photo and clip, on one page →</a></p>
+        <p><a href="/performances">Every photo and clip, on one page</a></p>
       </section>
     </article>
   );
@@ -182,7 +182,7 @@ export default function PhotoPage() {
   const { slug = '' } = useParams();
   if (!isPhoto(slug)) return <NotFound />;
   return (
-    <PageShell>
+    <PageShell tone="night">
       <MediaGroup slugs={[slug, ...PHOTOS.filter(s => s !== slug && media(s).event === media(slug).event)]} label="Soul Shades photos">
         <Photo slug={slug} />
       </MediaGroup>

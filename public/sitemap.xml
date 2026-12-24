@@ -8,6 +8,9 @@
       <image:loc>https://soulshadesmusic.com/met-museum-engelhard-court-holiday-reception.jpg</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://soulshadesmusic.com/ss-hero.jpg</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://soulshadesmusic.com/og-image.jpg</image:loc>
     </image:image>
     <image:image>
@@ -36,14 +39,14 @@
     <loc>https://soulshadesmusic.com/dj-violin-duo-nyc</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image>
-      <image:loc>https://soulshadesmusic.com/soul-shades-dj-dx-julie-schatz-lakeside.jpg</image:loc>
+      <image:loc>https://soulshadesmusic.com/soul-shades-live-violin-and-dj-set.jpg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://soulshadesmusic.com/wedding-dj-violin-duo-nyc</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image>
-      <image:loc>https://soulshadesmusic.com/soul-shades-live-violin-and-dj-set.jpg</image:loc>
+      <image:loc>https://soulshadesmusic.com/soul-shades-dj-dx-julie-schatz-lakeside.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -56,7 +59,7 @@
       <image:loc>https://soulshadesmusic.com/nautadutilh-violin-skyline-nyc.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://soulshadesmusic.com/soul-shades-dj-dx-julie-schatz-press-kit.jpg</image:loc>
+      <image:loc>https://soulshadesmusic.com/ss-hero.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -247,6 +250,9 @@
     <lastmod>2026-12-18</lastmod>
     <image:image>
       <image:loc>https://soulshadesmusic.com/releases/get-up.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://soulshadesmusic.com/soul-shades-get-up-visualizer-poster.jpg</image:loc>
     </image:image>
   </url>
   <url>

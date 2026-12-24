@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
+import BookBand from '../components/BookBand';
+import HearIt from '../components/HearIt';
 import { useBookingDialog } from '../components/BookingDialog';
 import { LoopVideo, MediaGroup, MediaTile, useOpenMedia } from '../components/MediaViewer';
 import MediaNotes from '../components/MediaNotes';
@@ -43,7 +45,6 @@ type PageData = {
   title: string;
   description: string;
   crumb: string;
-  label: string;
   h1: ReactNode;
   lead: ReactNode;
   serviceId: string;
@@ -144,7 +145,6 @@ const DUO: PageData = {
   title: 'DJ + Live Violin Duo NYC | Weddings & Events | Soul Shades',
   description: 'DJ DX on the decks and Julie Schatz on violin, keys and vocals: a New York DJ + live violin duo for weddings, galas and parties. From $3,500.',
   crumb: 'DJ + Live Violin Duo',
-  label: 'The Duo',
   h1: <>DJ + Live Violin Duo <span>in New York City</span></>,
   lead: (
     <>
@@ -158,7 +158,7 @@ const DUO: PageData = {
   serviceName: 'DJ + Live Violin Duo',
   serviceType: 'Live music and entertainment services: DJ and live violin duo for events',
   priceFrom: 3500,
-  hero: { src: '/soul-shades-dj-dx-julie-schatz-lakeside.jpg', alt: 'Julie Schatz in a white dress and cream jacket beside DJ DX in a black suit with a red rose, the New York duo Soul Shades, by a lake in autumn', position: '50% 21%', credit: 'Morgan Kropilak' },
+  hero: { src: '/soul-shades-live-violin-and-dj-set.jpg', alt: 'Julie Schatz playing violin behind a keyboard while DJ DX, in headphones, works the decks beside her in a white brick event room', position: '63% 50%', wide: true, credit: 'Llance Swanston' },
   facts: [['Starting at', '$3,500'], ['Artists', 'DJ DX and Julie Schatz'], ['Area', 'New York, New Jersey, Connecticut'], ['Reply', 'Within 24–48 hours']],
   sections: [
     {
@@ -251,7 +251,6 @@ const CORPORATE: PageData = {
   title: 'DJ + Live Violin for Corporate Events NYC | Soul Shades',
   description: 'DJ DX with Julie Schatz on live violin for NYC receptions, galas and client events. Booked by Contentsquare and NautaDutilh. COI and W-9. From $3,500.',
   crumb: 'Corporate Events',
-  label: 'Corporate Events',
   h1: <>DJ + Live Violin <span>for corporate events in New York City</span></>,
   lead: (
     <>
@@ -351,7 +350,6 @@ const WEDDING: PageData = {
   title: 'Wedding DJ + Violinist Duo NYC | Ceremony to Reception | Soul Shades',
   description: 'One act from the aisle to the last dance: violin and piano for the ceremony, then DJ DX with Julie Schatz on live violin for the reception. NYC, NJ, CT.',
   crumb: 'Weddings',
-  label: 'Weddings',
   h1: <>Wedding DJ + Violinist <span>in New York City</span></>,
   lead: (
     <>
@@ -365,7 +363,7 @@ const WEDDING: PageData = {
   serviceName: 'Wedding DJ + Live Violin',
   serviceType: 'Live music and DJ entertainment for weddings',
   priceFrom: 2875,
-  hero: { src: '/soul-shades-live-violin-and-dj-set.jpg', alt: 'Julie Schatz playing violin behind a keyboard while DJ DX, in headphones, works the decks beside her in a white brick event room', position: '63% 50%', wide: true, square: true, credit: 'Llance Swanston' },
+  hero: { src: '/soul-shades-dj-dx-julie-schatz-lakeside.jpg', alt: 'Julie Schatz in a white dress and cream jacket beside DJ DX in a black suit with a red rose, the New York duo Soul Shades, by a lake in autumn', position: '50% 21%', credit: 'Morgan Kropilak' },
   facts: [['Ceremony from', '$2,875'], ['Reception from', '$3,500'], ['Area', 'New York, New Jersey, Connecticut'], ['Reply', 'Within 24–48 hours']],
   sections: [
     {
@@ -460,7 +458,6 @@ const RESIDENCY: PageData = {
   title: 'DJ + Live Violin Residency NYC | Hotels & Clubs | Soul Shades',
   description: 'A recurring DJ and live violin night for New York hotels, rooftops, lounges and members’ clubs. Start with one trial evening, from $3,500.',
   crumb: 'Residencies',
-  label: 'Residencies',
   h1: <>DJ + Live Violin Residency <span>in New York City</span></>,
   lead: (
     <>
@@ -541,7 +538,6 @@ const ESTATE: PageData = {
   title: 'Private Estate Entertainment: Westchester, CT, NJ | Soul Shades',
   description: 'A DJ and live violin duo for parties at private homes and estates in Westchester, Greenwich, Fairfield County and Northern New Jersey. From $3,500.',
   crumb: 'Private Estates',
-  label: 'Private Estates',
   h1: <>Private Estate Entertainment <span>Westchester, Fairfield County &amp; Northern New Jersey</span></>,
   lead: (
     <>
@@ -623,7 +619,6 @@ const CAMPUS: PageData = {
   title: 'College & Arena Event Entertainment NY, NJ, CT | Soul Shades',
   description: 'DJ and live violin for alumni galas, donor events, stadium suites and sponsor parties in NY, NJ and CT. COI and W-9 on request. From $3,500.',
   crumb: 'Colleges & Arenas',
-  label: 'Colleges & Arenas',
   h1: <>College &amp; Arena <span>Event Entertainment</span></>,
   lead: (
     <>
@@ -709,7 +704,6 @@ const CONNECTICUT: PageData = {
   title: 'Corporate DJ + Live Violin: Stamford & Greenwich CT | Soul Shades',
   description: 'Corporate event entertainment in Stamford, Greenwich and Fairfield County: a DJ and live violin duo from $3,500. COI and W-9 on request.',
   crumb: 'Stamford & Greenwich',
-  label: 'Corporate Events, Connecticut',
   h1: <>Corporate Event Entertainment <span>in Stamford &amp; Greenwich, CT</span></>,
   lead: (
     <>
@@ -870,6 +864,17 @@ function recordTabs(slugs: readonly MediaSlug[]): RecordTab[] {
   ];
 }
 
+// The clip each page plays with its sound. Pages with a guide already show one, so theirs is different.
+const HEAR: Record<string, MediaSlug> = {
+  '/dj-violin-duo-nyc': 'hutong-violin-over-the-set',
+  '/corporate-event-entertainment-nyc': 'cx-circle-reception',
+  '/wedding-dj-violin-duo-nyc': 'live-violin-in-the-court',
+  '/dj-violin-residency-nyc': 'hutong-dance-floor',
+  '/private-estate-entertainment-ny-nj-ct': 'hutong-violin-over-the-set',
+  '/college-arena-entertainment-ny-nj-ct': 'hutong-dance-floor',
+  '/corporate-event-entertainment-stamford-greenwich-ct': 'from-the-violin-to-the-party',
+};
+
 // ── Layout ───────────────────────────────────────────────────────────────────
 function Body({ d }: { d: PageData }) {
   const openBooking = useBookingDialog();
@@ -970,10 +975,9 @@ function Body({ d }: { d: PageData }) {
         <a href="/">Soul Shades</a><span aria-hidden="true">/</span><span aria-current="page">{d.crumb}</span>
       </nav>
 
-      <header className="sp-hero">
+      <header className={d.hero.wide ? 'sp-hero sp-hero--wide' : 'sp-hero'}>
+        <h1 className="sp-h1">{d.h1}</h1>
         <div className="sp-hero-text">
-          <p className="ss-section-label">{d.label}</p>
-          <h1 className="sp-h1">{d.h1}</h1>
           <p className="sp-lead">{d.lead}</p>
           <div className="sp-actions">
             <button type="button" className="ss-hero-btn" aria-haspopup="dialog" onClick={book}>Check Your Date</button>
@@ -981,8 +985,8 @@ function Body({ d }: { d: PageData }) {
             <ShareButton page={{ url, text: `${d.h1}: Soul Shades` }} />
           </div>
         </div>
-        <div className={d.hero.square ? 'sp-hero-photo sp-hero-photo--square' : 'sp-hero-photo'}>
-          <img {...responsive(d.hero.src, d.hero.wide ? '(min-width: 901px) 1280px, 200vw' : '(min-width: 901px) 520px, 100vw')} alt={d.hero.alt} style={{ objectPosition: d.hero.position }} fetchPriority="high" />
+        <div className="sp-hero-photo">
+          <img {...responsive(d.hero.src, d.hero.wide ? '(min-width: 901px) 100vw, 180vw' : '(min-width: 901px) 46vw, 100vw')} alt={d.hero.alt} style={{ objectPosition: d.hero.position }} fetchPriority="high" />
           {d.hero.credit && <p className="sp-hero-credit">Photo: {d.hero.credit}</p>}
         </div>
       </header>
@@ -1015,6 +1019,8 @@ function Body({ d }: { d: PageData }) {
       </div>
       </>)}
 
+      <HearIt slug={HEAR[d.path] ?? 'hutong-violin-over-the-set'} title={d.path.includes('residency') ? 'Hear the room' : 'Hear the duo'} />
+
       {!g && formats}
 
       {g && (
@@ -1036,12 +1042,12 @@ function Body({ d }: { d: PageData }) {
             <article className="sp-event" key={ev.title}>
               <div className="sp-event-photo"><img {...responsive(media(ev.photo).src, '(min-width: 901px) 560px, 100vw')} alt={media(ev.photo).alt} loading="lazy" decoding="async" /></div>
               <div className="sp-event-body">
-                <p className="gig-meta">{ev.meta}</p>
                 <h3><a href={ev.href} className="sp-event-link">{ev.title} <span>at {ev.venue}</span></a></h3>
+                <p className="gig-meta">{ev.meta}</p>
                 <dl className="gig-specs">
                   {ev.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
                 </dl>
-                <a href={ev.href} className="gig-cta-link sp-event-more">Read the full event write-up →</a>
+                <a href={ev.href} className="gig-cta-link sp-event-more">Read about the night</a>
               </div>
             </article>
           ))}
@@ -1074,13 +1080,11 @@ function Body({ d }: { d: PageData }) {
         </dl>
       </section>
 
-      <section className="gig-cta sp-cta">
-        <div>
-          <h2>{d.ctaTitle ?? 'Ready to check your date?'}</h2>
-          <p>{d.ctaText ?? 'Tell us about your event. We’ll confirm availability and send a written quote within 24–48 hours.'}</p>
-        </div>
-        <button type="button" className="ss-hero-btn" aria-haspopup="dialog" onClick={book}>Check Your Date</button>
-      </section>
+      <BookBand
+        title={d.ctaTitle ?? 'Ready to check your date?'}
+        text={d.ctaText ?? 'Tell us about your event. We’ll confirm availability and send a written quote within 24–48 hours.'}
+        service={d.serviceId} eventType={d.eventType}
+      />
 
       <nav className="sp-related" aria-label="Related">
         {d.related.map(r => (

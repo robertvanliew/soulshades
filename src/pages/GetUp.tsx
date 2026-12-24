@@ -1,8 +1,13 @@
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
-import NewRelease, { ALL_STORES, LISTEN, RELEASE_URL, releaseJsonLd } from '../components/NewRelease';
+import { ALL_STORES, CoverArt, LISTEN, RELEASE_URL, releaseJsonLd } from '../components/NewRelease';
 import NewsletterSignup from '../components/NewsletterSignup';
+import SoundFilm, { type LevelAt } from '../components/SoundFilm';
+import KeyMoments from '../components/KeyMoments';
+import { clipParts, momentsOf } from '../data/moments';
+import SoundTitle from '../components/SoundTitle';
+import { GET_UP_FILM } from '../home/films';
 import { trackEvent } from '../lib/analytics';
 import { shareCard, SHARE_H, SHARE_W } from '../data/media';
 
@@ -86,6 +91,11 @@ function SpotifyPlayer() {
 }
 
 function Body() {
+  const letters = useRef<((level: LevelAt | null) => void) | null>(null);
+  const glow = useRef<HTMLCanvasElement>(null);
+  const seek = useRef<((at: number) => void) | null>(null);
+  const [moment, setMoment] = useState(-1);
+  const move = useCallback((level: LevelAt | null) => letters.current?.(level), []);
   const sameAs = FOLLOW.map(([, href]) => href);
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -113,9 +123,10 @@ function Body() {
           description: v.description,
           uploadDate: v.uploadDate,
           duration: v.duration,
-          url: watchUrl(v.id),
+          url: v === VISUALIZER ? RELEASE_URL : watchUrl(v.id),
+          ...(v === VISUALIZER ? { '@id': `${RELEASE_URL}#visualizer`, sameAs: watchUrl(v.id), ...clipParts(GET_UP_FILM.src, GET_UP_FILM.seconds, RELEASE_URL), contentUrl: SITE + GET_UP_FILM.src, width: GET_UP_FILM.w, height: GET_UP_FILM.h } : {}),
           embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
-          thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+          thumbnailUrl: v === VISUALIZER ? SITE + GET_UP_FILM.poster : `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
           creator: { '@id': `${SITE}/#soulshades` },
         })),
       },
@@ -154,7 +165,7 @@ function Body() {
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={RELEASE_URL} />
-        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
         <meta property="og:type" content="music.song" />
         <meta property="og:site_name" content="Soul Shades" />
         <meta property="og:url" content={RELEASE_URL} />
@@ -177,31 +188,31 @@ function Body() {
         <a href="/">Soul Shades</a><span aria-hidden="true">/</span><span aria-current="page">Get Up</span>
       </nav>
 
-      <NewRelease asPage />
+      <header className="gu-top" id="watch">
+        <canvas ref={glow} className="hear-glow" width={32} height={18} aria-hidden="true" />
+        <div className="gu-stage"><SoundFilm film={GET_UP_FILM} onFrame={move} glow={glow} seek={seek} onMoment={setMoment} fromLink /></div>
+        <SoundTitle as="h1" text="Get Up" className="gu-title" link={letters} />
+        <div className="gu-lead">
+          <p className="sp-lead">The new Soul Shades song: a soul house duet sung by Julie Schatz and DJ DX, out December 18, 2026. Press play for the official visualizer.</p>
+          <div className="sp-actions">
+            <a className="ss-hero-btn" href={LISTEN.spotify} target="_blank" rel="noopener noreferrer">Play on Spotify</a>
+            <a className="ss-hero-btn ss-hero-btn--ghost" href={LISTEN.apple} target="_blank" rel="noopener noreferrer">Apple Music</a>
+            <a className="ss-hero-btn ss-hero-btn--ghost" href={ALL_STORES} target="_blank" rel="noopener noreferrer">All services</a>
+          </div>
+        </div>
+        <div className="gu-cover"><CoverArt /></div>
+      </header>
+
+      <KeyMoments moments={momentsOf(GET_UP_FILM.src)} current={moment} onPick={at => { seek.current?.(at); document.getElementById('watch')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }} />
 
       <section className="sp-block" id="listen" aria-labelledby="gu-listen-h">
         <h2 id="gu-listen-h" className="sp-h2">Listen</h2>
         <SpotifyPlayer />
         <ul className="epk-links gu-services">
           {SERVICES.map(([name, href]) => (
-            <li key={name}><a href={href} target="_blank" rel="noopener noreferrer">{name} <span aria-hidden="true">↗</span></a></li>
+            <li key={name}><a href={href} target="_blank" rel="noopener noreferrer">{name}</a></li>
           ))}
         </ul>
-      </section>
-
-      <section className="sp-block" id="watch" aria-labelledby="gu-watch-h">
-        <h2 id="gu-watch-h" className="sp-h2">Watch the visualizer</h2>
-        <div className="gu-video">
-          <div className="ss-video-ratio">
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${VISUALIZER.id}?rel=0`}
-              title={VISUALIZER.title}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              loading="lazy"
-            />
-          </div>
-        </div>
       </section>
 
       <section className="sp-block" aria-labelledby="gu-track-h">
@@ -239,7 +250,7 @@ function Body() {
         <h2 id="gu-follow-h" className="sp-h2">Follow Soul Shades</h2>
         <ul className="epk-links">
           {FOLLOW.map(([name, href]) => (
-            <li key={name}><a href={href} target="_blank" rel="noopener noreferrer">{name} <span aria-hidden="true">↗</span></a></li>
+            <li key={name}><a href={href} target="_blank" rel="noopener noreferrer">{name}</a></li>
           ))}
         </ul>
       </section>
@@ -254,6 +265,6 @@ function Body() {
 
 export default function GetUpPage() {
   return (
-    <PageShell><Body /></PageShell>
+    <PageShell tone="night"><Body /></PageShell>
   );
 }

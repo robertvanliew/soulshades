@@ -1,12 +1,14 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import BookingForm from './components/BookingForm';
 import SiteNav from './components/SiteNav';
 import HomeHero from './home/HomeHero';
 import HomeRelease from './home/HomeRelease';
+import HomeVisit from './home/HomeVisit';
 import HomeArtists from './home/HomeArtists';
 import HomeQuotes from './home/HomeQuotes';
 import AfterHours from './home/AfterHours';
+import ScreeningRoom from './home/ScreeningRoom';
 import './home/museum.css';
 import StreamStrip from './components/StreamStrip';
 import FullSet from './components/FullSet';
@@ -60,84 +62,6 @@ const SEO = {
   description: 'NYC DJ + live violin duo DJ DX and Julie Schatz, for weddings, corporate events and private parties. Book the duo or either artist. From $3,500.',
   social: 'DJ DX and Julie Schatz: DJ sets with live violin, keys and vocals for weddings, corporate events and private parties in New York and beyond.',
 };
-
-/* ── Video Slider ───────────────────────────────────────── */
-const videos = [
-  { id: 'bji-ymxikUg', title: 'Soul Shades: I Only Smoke When I Drink x Englishman in New York' },
-  { id: 'uzwvCUrr__g', title: 'Soul Shades: Chill Deep House Jazz Mix & Live Improv' },
-];
-
-function VideoSlider() {
-  const [active, setActive] = useState(0);
-  const [transitioning, setTransitioning] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const goTo = (idx: number) => {
-    if (idx === active || transitioning) return;
-    setTransitioning(true);
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => {
-      setActive(idx);
-      setTransitioning(false);
-    }, 280);
-  };
-
-  const prev = () => goTo((active - 1 + videos.length) % videos.length);
-  const next = () => goTo((active + 1) % videos.length);
-
-  return (
-    <section className="ss-section" id="videos">
-      <div className="ss-section-label">Watch</div>
-      <h2 className="ss-section-title">Featured <span>videos</span></h2>
-
-      <div className="ss-vslider">
-        {/* Main frame */}
-        <div className="ss-vslider-stage">
-          <div className="ss-video-glow" aria-hidden="true" />
-          <div className={`ss-vslider-frame ${transitioning ? 'ss-vslider-frame--out' : 'ss-vslider-frame--in'}`}>
-            <div className="ss-video-corner ss-video-corner--tl" aria-hidden="true" />
-            <div className="ss-video-corner ss-video-corner--tr" aria-hidden="true" />
-            <div className="ss-video-corner ss-video-corner--bl" aria-hidden="true" />
-            <div className="ss-video-corner ss-video-corner--br" aria-hidden="true" />
-            <div className="ss-video-ratio">
-              <iframe
-                key={videos[active].id}
-                src={`https://www.youtube-nocookie.com/embed/${videos[active].id}`}
-                title={videos[active].title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Controls row */}
-        <div className="ss-vslider-controls">
-          <button className="ss-vslider-arrow" onClick={prev} aria-label="Previous video">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-
-          <div className="ss-vslider-dots">
-            {videos.map((v, i) => (
-              <button
-                key={v.id}
-                className={`ss-vslider-dot ${i === active ? 'ss-vslider-dot--active' : ''}`}
-                onClick={() => goTo(i)}
-                aria-label={`Video ${i + 1}`}
-              />
-            ))}
-          </div>
-
-          <button className="ss-vslider-arrow" onClick={next} aria-label="Next video">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-
-      </div>
-    </section>
-  );
-}
 
 export default function App() {
   useScrollReveal();
@@ -211,6 +135,7 @@ export default function App() {
       {/* ── THE GALLERIES: daylight, set like a museum's collection pages ── */}
       <div className="mx-galleries">
         <HomeHero />
+        <HomeVisit />
         <HomeRelease />
         <HomeArtists />
         {/* Where we've played: the event cards and photo walls */}
@@ -224,10 +149,10 @@ export default function App() {
       <main className="ss-main">
 
         {/* ── VIRAL MOMENTS ── */}
-        <ViralMomentsSection subtitle="Moments that moved the crowd, now moving the internet." />
+        <ViralMomentsSection />
 
-        {/* ── VIDEO SLIDER ── */}
-        <VideoSlider />
+        {/* ── SCREENING ROOM ── */}
+        <ScreeningRoom />
 
         {/* ── FULL LIVE SET ── */}
         <FullSet />

@@ -4,6 +4,8 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { useBookingDialog } from './BookingDialog';
 import Reveal from './Reveal';
 import ShareButton from './ShareButton';
+import SoundFilm from './SoundFilm';
+import SoundBars from './SoundBars';
 import { trackEvent } from '../lib/analytics';
 import { responsive, small, webp } from '../lib/img';
 import { copyrightLine, LICENSE_PATH } from '../lib/rights';
@@ -95,7 +97,7 @@ function Stage({ m, active, onActive, onStep, onDismiss }: { m: Media; active: s
   }, [apply]);
 
   const down = (e: PointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest('button, a') || (!isImg && e.pointerType === 'mouse')) return;
+    if ((e.target as HTMLElement).closest('button, a, input') || (!isImg && e.pointerType === 'mouse')) return;
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const pts = [...pointers.current.values()];
     start.current = { x: e.clientX, y: e.clientY, z: view.current.z, vx: view.current.x, vy: view.current.y, t: e.timeStamp, gap: pts.length === 2 ? Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) : 0 };
@@ -137,7 +139,7 @@ function Stage({ m, active, onActive, onStep, onDismiss }: { m: Media; active: s
       <div className="mv-frame" ref={frame} style={ratio}>
         {isImg
           ? <img {...responsive(m.src, '100vw')} alt={m.alt} width={m.w} height={m.h} draggable={false} />
-          : <video src={m.src} poster={m.poster && webp(m.poster)} aria-label={m.alt} controls controlsList="nodownload" autoPlay loop playsInline />}
+          : <SoundFilm film={{ src: m.src, poster: webp(m.poster!), name: m.cap, alt: m.alt, w: m.w, h: m.h, seconds: m.seconds! }} autoPlay loop />}
         {isImg && m.points?.map(p => {
           const k = pointKey(p);
           return (
@@ -350,11 +352,11 @@ export function MediaGroup({ slugs, label, children }: { slugs: readonly MediaSl
             data-info={info || undefined}
             data-layout="story"
             aria-describedby={undefined}
-            onEscapeKeyDown={e => { if (document.querySelector('.mv .shr-menu')) e.preventDefault(); }}
+            onEscapeKeyDown={e => { if (document.querySelector('.mv :is(.shr-menu, .film-moments)')) e.preventDefault(); }}
             onOpenAutoFocus={e => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }}
             onCloseAutoFocus={e => { e.preventDefault(); if (opener.current?.isConnected) opener.current.focus({ preventScroll: true }); }}
             onKeyDown={e => {
-              if ((e.target as HTMLElement).tagName === 'VIDEO' || e.metaKey || e.ctrlKey || e.altKey) return;
+              if (['VIDEO', 'INPUT'].includes((e.target as HTMLElement).tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
               if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
               if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
               if (e.key === 'i') setInfo(v => !v);
@@ -403,17 +405,33 @@ const PlayGlyph = () => (
   <svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 1l7 4-7 4z" /></svg>
 );
 
-/** A silent loop that only downloads and plays while it is on screen. */
+/** A silent loop that only downloads and plays while it is on screen, with the
+    full clip's sound as bars that fill to the moment on screen. */
 export function LoopVideo({ m, tile }: { m: Media; tile?: MediaSlug }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const done = useRef<HTMLSpanElement>(null);
+  const hasSound = Boolean(m.preview); // the one clip without a preview was filmed without sound
   useEffect(() => {
     const v = ref.current;
     if (!v || reducedMotion()) return;
+    let raf = 0;
+    const tick = () => {
+      if (v.paused) { raf = 0; return; }
+      done.current?.style.setProperty('clip-path', `inset(0 ${100 - Math.min(1, (v.currentTime + (m.previewFrom ?? 0)) / (m.seconds || v.duration || 1)) * 100}% 0 0)`);
+      raf = requestAnimationFrame(tick);
+    };
+    const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    v.addEventListener('playing', run);
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { rootMargin: '80px 0px' });
     io.observe(v);
-    return () => io.disconnect();
-  }, []);
-  return <video ref={ref} data-tile={tile} src={m.preview ?? m.src} poster={m.poster && webp(m.poster)} width={m.w} height={m.h} muted loop playsInline preload="none" aria-label={m.alt} />;
+    return () => { cancelAnimationFrame(raf); v.removeEventListener('playing', run); io.disconnect(); };
+  }, [m.seconds, m.previewFrom]);
+  return (
+    <>
+      <video ref={ref} data-tile={tile} src={m.preview ?? m.src} poster={m.poster && webp(m.poster)} width={m.w} height={m.h} muted loop playsInline preload="none" aria-label={m.alt} />
+      {hasSound && <SoundBars src={m.src} done={done} className="loop-bars" />}
+    </>
+  );
 }
 
 export function MediaTile({ slug, className, sizes, delay, duration, eager }: { slug: MediaSlug; className: string; sizes: string; delay?: number; duration?: number; eager?: boolean }) {

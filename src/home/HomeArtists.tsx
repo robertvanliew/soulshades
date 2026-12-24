@@ -37,6 +37,14 @@ export default function HomeArtists() {
               </p>
             </div>
           </Reveal>
+          <dl className="mx-facts mx-artists-facts">
+            <div><dt>Artists</dt><dd>DJ DX, DJ, turntablist and producer. Julie Schatz, violin, piano and vocals.</dd></div>
+            <div><dt>Formed</dt><dd>2024, New York City</dd></div>
+            <div><dt>Medium</dt><dd>Deep House, Afro House, Jazz, R&amp;B and Hip-Hop, with electric violin, keys and vocals</dd></div>
+            <div><dt>Works</dt><dd>14 releases, including <cite>Get Up</cite> (2026). A remix featured by Ninja Tune.</dd></div>
+            <div><dt>On view</dt><dd>The Met, Rockefeller Center, The Glasshouse and private rooms across Manhattan</dd></div>
+            <div><dt>Reach</dt><dd>More than 10 million views across TikTok and Instagram</dd></div>
+          </dl>
         </div>
 
         <div className="mx-portraits">

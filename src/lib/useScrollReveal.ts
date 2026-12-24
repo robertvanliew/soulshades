@@ -5,7 +5,6 @@ import { useEffect } from 'react';
    flashes on load, and with reduced motion nothing is hidden at all. */
 const TARGETS = [
   '.ss-section-label', '.ss-section-title', '.ss-section-sub', '.ss-merch-sub', '.ss-merch-all', '.ss-vslider',
-  '.page-main .sp-h2', '.page-main .sp-block > *', '.page-main .sp-cta', '.page-main .ml section',
 ].join();
 
 export function useScrollReveal() {

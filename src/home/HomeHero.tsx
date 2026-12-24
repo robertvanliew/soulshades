@@ -1,97 +1,153 @@
-import { useState } from 'react';
-import { media, creditOf, type MediaSlug } from '../data/media';
-import { responsive } from '../lib/img';
+import { useEffect, useRef, useState } from 'react';
 import { SpotifyIcon } from '../components/icons';
 import { LISTEN } from '../components/NewRelease';
 
-/* The opening, set like an object page in a museum's online collection: one
-   photograph from The Met on a stone stage, a strip to change it, and a label
-   of plain facts beside it. Every fact here is in PRODUCT.md and llms.txt. */
+/* The opening is the work itself. The Get Up visualizer plays across the full
+   screen, from a blank canvas to the painted city to the real skyline, and the
+   Soul Shades wordmark is set on it like a title on a gallery wall. A label in
+   the corner names the piece, and a rail along the foot follows its three
+   chapters, the way a museum audio guide does. On scroll the film settles back
+   into a framed work on the stone wall. Every fact here is in PRODUCT.md. */
 
-type View = { slug: MediaSlug; caption: string; fit?: 'cover' | 'contain'; focus?: string };
+const V = '/videos/get-up-visualizer-loop';
 
-const VIEWS: View[] = [
-  { slug: 'violin-facing-the-court', caption: 'Julie Schatz on live violin at the reflecting pool, Charles Engelhard Court', focus: '50% 40%' },
-  { slug: 'dj-dx-at-the-met', caption: 'DJ DX at the booth under the Tiffany loggia', focus: '50% 45%' },
-  { slug: 'soul-shades-at-the-met', caption: 'Soul Shades together at the booth, violin over the set', focus: '36% 50%' },
+// Chapter starts in seconds, measured on the 27.2 second loop.
+const CHAPTERS = [
+  { label: 'Studio', at: 0 },
+  { label: 'Canvas', at: 6 },
+  { label: 'Skyline', at: 13 },
 ];
+const LENGTH = 27.2;
 
 export default function HomeHero() {
-  const [i, setI] = useState(0);
-  const v = VIEWS[i];
+  const vid = useRef<HTMLVideoElement>(null);
+  const fills = useRef<(HTMLSpanElement | null)[]>([]);
+  const [playing, setPlaying] = useState(false);
+  const [chapter, setChapter] = useState(0);
+
+  useEffect(() => {
+    const el = vid.current;
+    if (!el) return;
+    // Visitors who ask for reduced motion get the still and a play button.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) el.play().catch(() => {});
+
+    // Drive the rail from the video clock, writing transforms straight to the
+    // fills so a 60fps loop never re-renders React.
+    let raf = 0;
+    const tick = () => {
+      const t = el.currentTime;
+      const total = el.duration || LENGTH;
+      let current = 0;
+      CHAPTERS.forEach((c, n) => {
+        const end = CHAPTERS[n + 1]?.at ?? total;
+        const p = Math.min(1, Math.max(0, (t - c.at) / (end - c.at)));
+        const f = fills.current[n];
+        if (f) f.style.transform = `scaleX(${p})`;
+        if (t >= c.at) current = n;
+      });
+      setChapter(prev => (prev === current ? prev : current));
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    // Other sections can send the visitor back to a chapter ("ss:chapter").
+    const onChapter = (e: Event) => {
+      const n = (e as CustomEvent<number>).detail;
+      if (!CHAPTERS[n]) return;
+      el.currentTime = CHAPTERS[n].at + 0.05;
+      el.play().catch(() => {});
+    };
+    window.addEventListener('ss:chapter', onChapter);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('ss:chapter', onChapter); };
+  }, []);
+
+  const toggle = () => {
+    const el = vid.current;
+    if (!el) return;
+    if (el.paused) el.play().catch(() => {}); else el.pause();
+  };
+
+  const seek = (n: number) => {
+    const el = vid.current;
+    if (!el) return;
+    el.currentTime = CHAPTERS[n].at + 0.05;
+    if (el.paused) el.play().catch(() => {});
+  };
 
   return (
     <header className="mx-hero" aria-labelledby="mx-title">
-      <figure className="mx-stage">
-        <div className="mx-stage-frame">
-          {VIEWS.map((view, n) => {
-            const m = media(view.slug);
-            return (
-              <img
-                key={view.slug}
-                {...responsive(m.src, '(min-width: 1000px) 56vw, 100vw')}
-                alt={m.alt}
-                width={m.w}
-                height={m.h}
-                className={`mx-stage-img${n === i ? ' is-on' : ''}`}
-                style={{ objectPosition: view.focus }}
-                fetchPriority={n === 0 ? 'high' : 'low'}
-                loading={n === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-                aria-hidden={n === i ? undefined : true}
-              />
-            );
-          })}
-        </div>
-        <figcaption className="mx-stage-cap">
-          <span className="mx-stage-text">
-            {v.caption}. The Metropolitan Museum of Art, December 16, 2026.
-          </span>
-          <a className="mx-stage-link" href={`/photos/${v.slug}`}>View this photo</a>
-          <span className="mx-stage-credit">{creditOf(media(v.slug))}</span>
-        </figcaption>
-        <div className="mx-strip" role="group" aria-label="Choose a photo from The Met">
-          {VIEWS.map((view, n) => {
-            const m = media(view.slug);
-            return (
-              <button
-                key={view.slug}
-                type="button"
-                className="mx-thumb"
-                aria-pressed={n === i}
-                aria-label={`Show photo ${n + 1} of ${VIEWS.length}: ${view.caption}`}
-                onClick={() => setI(n)}
-              >
-                <img {...responsive(m.src, '96px')} alt="" width={96} height={96} loading="lazy" decoding="async" style={{ objectPosition: view.focus }} />
-              </button>
-            );
-          })}
-          <span className="mx-strip-count" aria-hidden="true">{i + 1} / {VIEWS.length}</span>
-        </div>
-      </figure>
+      <div className="mx-film">
+        <div className="mx-film-plate">
+          <picture className="mx-film-still">
+            <source srcSet={`${V}-portrait.jpg`} media="(max-width: 599px)" />
+            <img src={`${V}.jpg`} alt="" width={1920} height={740} fetchPriority="high" decoding="async" />
+          </picture>
+          <video
+            ref={vid}
+            className="mx-film-video"
+            muted
+            loop
+            playsInline
+            preload="auto"
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            aria-label="A loop from the Get Up visualizer: a painter turns a blank canvas into the New York skyline, which dissolves into the real lower Manhattan skyline at sunrise"
+          >
+            <source src={`${V}-portrait.mp4`} type="video/mp4" media="(max-width: 599px)" />
+            <source src={`${V}-1920.mp4`} type="video/mp4" media="(min-width: 1000px)" />
+            <source src={`${V}.mp4`} type="video/mp4" />
+          </video>
+          <div className="mx-film-scrim" aria-hidden="true" />
 
-      <div className="mx-label">
-        <h1 className="mx-title" id="mx-title">Soul Shades</h1>
-        <p className="mx-byline">DJ DX and Julie Schatz</p>
-        <p className="mx-lede">
-          Recording artists, producers and songwriters from New York. On stage, a DJ set with live violin,
-          keys and vocals played over the mix.
-        </p>
+          <div className="mx-film-body">
+            <div className="mx-film-title-block">
+              <h1 className="mx-mark" id="mx-title">
+                <span className="mx-mark-soul">Soul</span>{' '}
+                <span className="mx-mark-shades">Shades</span>
+              </h1>
+              <p className="mx-film-lede">
+                <span className="mx-film-names">DJ DX and Julie Schatz</span>, recording artists, producers and
+                songwriters from New York. On stage, a DJ set with live violin, keys and vocals played over the mix.
+              </p>
+              <div className="mx-film-actions">
+                <a href="#ss-booking" className="mx-btn mx-btn--light">Book Soul Shades</a>
+                <a href={LISTEN.spotify} className="mx-btn mx-btn--ghost" target="_blank" rel="noopener noreferrer">
+                  <SpotifyIcon /> Listen to Get Up
+                </a>
+              </div>
+            </div>
 
-        <dl className="mx-facts">
-          <div><dt>Artists</dt><dd>DJ DX, DJ, turntablist and producer. Julie Schatz, violin, piano and vocals.</dd></div>
-          <div><dt>Formed</dt><dd>2024, New York City</dd></div>
-          <div><dt>Medium</dt><dd>Deep House, Afro House, Jazz, R&amp;B and Hip-Hop, with electric violin, keys and vocals</dd></div>
-          <div><dt>Works</dt><dd>14 releases, including <cite>Get Up</cite> (2026). A remix featured by Ninja Tune.</dd></div>
-          <div><dt>On view</dt><dd>The Met, Rockefeller Center, The Glasshouse and private rooms across Manhattan</dd></div>
-          <div><dt>Reach</dt><dd>More than 10 million views across TikTok and Instagram</dd></div>
-        </dl>
+          </div>
 
-        <div className="mx-actions">
-          <a href="#ss-booking" className="mx-btn mx-btn--solid">Book Soul Shades</a>
-          <a href={LISTEN.spotify} className="mx-btn" target="_blank" rel="noopener noreferrer">
-            <SpotifyIcon /> Listen to Get Up
-          </a>
+          <div className="mx-rail">
+            <button
+              type="button"
+              className="mx-rail-play"
+              onClick={toggle}
+              aria-label={playing ? 'Pause the film' : 'Play the film'}
+            >
+              {playing
+                ? <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" /><rect x="9.5" y="2.5" width="3" height="11" /></svg>
+                : <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" /></svg>}
+            </button>
+            <ol className="mx-rail-chapters" aria-label="Chapters of the film">
+              {CHAPTERS.map((c, n) => (
+                <li key={c.label}>
+                  <button
+                    type="button"
+                    className="mx-rail-chapter"
+                    aria-current={chapter === n ? 'step' : undefined}
+                    onClick={() => seek(n)}
+                  >
+                    <span className="mx-rail-track" aria-hidden="true">
+                      <span className="mx-rail-fill" ref={el => { fills.current[n] = el; }} />
+                    </span>
+                    <span className="mx-rail-name">{c.label}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </header>

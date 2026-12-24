@@ -8,6 +8,12 @@
         "value": "instrument serif",
         "createdAt": "2026-12-19T04:39:52.443Z",
         "reason": "Existing site heading font, used across src/index.css before this change; new pages match it (decided by Claude, not user confirmed)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "mona sans",
+        "createdAt": "2026-12-24T20:57:25.070Z",
+        "reason": "Chosen for its width axis: title letters widen with the film's sound (see DESIGN.md, Typography)"
       }
     ]
   }

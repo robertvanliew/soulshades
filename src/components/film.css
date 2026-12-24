@@ -1,0 +1,101 @@
+/* The Soul Shades player (SoundFilm.tsx). */
+.film {
+  position: relative; overflow: hidden; isolation: isolate; background: #0a0805; color: #f4f1ec;
+  font-family: 'Mona Sans', system-ui, sans-serif;
+}
+.film-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.film--tall .film-video { object-fit: contain; }
+/* The picture itself, wherever it lands inside the player. Everything on the
+   video is placed and sized from this box. */
+.film-view { position: absolute; inset: 0; z-index: 1; container-type: size; display: grid; place-items: center; pointer-events: none; }
+.film-picture { position: relative; container: picture / size; width: 100%; height: 100%; }
+.film--tall .film-picture, .film:fullscreen .film-picture { width: min(100cqw, 100cqh * var(--r)); height: min(100cqh, 100cqw / var(--r)); }
+.film-picture :is(button, input, a) { pointer-events: auto; }
+.film-picture::after {
+  content: ''; position: absolute; inset: auto 0 0; height: min(220px, 60%); z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(10,8,5,0.86), rgba(10,8,5,0.62) 34%, rgba(10,8,5,0.22) 70%, rgba(10,8,5,0));
+}
+.film-picture::before {
+  content: ''; position: absolute; inset: 0 0 auto; height: 96px; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(10,8,5,0.6), rgba(10,8,5,0));
+}
+.film-mark {
+  position: absolute; top: clamp(16px, 2vw, 26px); left: clamp(16px, 2.4vw, 32px); z-index: 2; margin: 0; pointer-events: none;
+  font-size: 30px; line-height: 1; filter: drop-shadow(0 2px 10px rgba(10,8,5,0.55));
+}
+.film-mark .wm-ss-soul { color: #f4f1ec; -webkit-text-fill-color: #f4f1ec; }
+.film-start {
+  position: absolute; left: 50%; top: 44%; z-index: 3; width: 96px; height: 96px; margin: -48px 0 0 -48px;
+  display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #f4f1ec; color: #171513; cursor: pointer;
+  transition: background-color 0.2s, transform 0.3s cubic-bezier(0.23,1,0.32,1);
+}
+.film-start svg { width: 34px; height: 34px; margin-left: 4px; }
+.film-start:active { transform: scale(0.96); }
+.film-bar { position: absolute; inset: auto clamp(10px, 2.4vw, 32px) clamp(10px, 1.6vw, 20px); z-index: 3; display: flex; align-items: center; gap: 4px; height: 52px; }
+.film-btn { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: background-color 0.2s; }
+.film-btn svg { width: 22px; height: 22px; }
+.film-line { position: relative; flex: 1 1 0; min-width: 0; height: 44px; margin: 0 6px; }
+/* What is on screen now; opens the list of key moments. */
+.film .film-now {
+  position: absolute; left: 0; bottom: 100%; max-width: 100%; height: 44px; display: flex; align-items: center; gap: 9px; padding: 0 12px;
+  border: 0; border-radius: 2px; background: none; color: #f4f1ec; cursor: pointer; font: 600 16px/1.2 'Mona Sans', system-ui, sans-serif; font-stretch: 110%; letter-spacing: -0.012em;
+  transition: opacity 0.15s, color 0.2s;
+}
+.film-now svg { flex: none; width: 20px; height: 20px; }
+.film .film-now span { font-weight: 600; font-stretch: 110%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.film .film-now[aria-expanded='true'] { color: #E3BE86; }
+.film-moments {
+  position: absolute; left: clamp(10px, 2.4vw, 32px); bottom: calc(clamp(10px, 1.6vw, 20px) + 100px); z-index: 4; width: 348px; max-height: calc(100cqh - 190px);
+  display: flex; flex-direction: column; border-radius: 2px; background: rgba(15,11,7,0.94); pointer-events: auto;
+  animation: filmMoments 0.22s cubic-bezier(0.23,1,0.32,1);
+}
+@keyframes filmMoments { from { opacity: 0; transform: translateY(10px); } }
+.film-moments-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 2px 16px; }
+.film-moments-head p { margin: 0; font-size: 17px; font-weight: 600; font-stretch: 116%; letter-spacing: -0.02em; color: #f4f1ec; }
+.film-moments ol { margin: 0; padding: 0 8px 8px; list-style: none; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(244,241,236,0.35) transparent; }
+.film-moments li button { display: flex; align-items: center; gap: 13px; width: 100%; padding: 7px 8px; border: 0; border-radius: 2px; background: none; color: #f4f1ec; text-align: left; font-family: inherit; cursor: pointer; transition: background-color 0.15s; }
+.film .film-moments li button img { flex: none; max-width: none; max-height: none; margin: 0; display: block; width: 66px; height: 50px; object-fit: cover; border-radius: 0; }
+.film-moments span { min-width: 0; }
+.film-moments b { display: block; font-size: 15.5px; font-weight: 600; line-height: 1.25; letter-spacing: -0.012em; }
+.film-moments i { display: block; margin-top: 3px; font-size: 14px; font-style: normal; font-variant-numeric: tabular-nums; color: rgba(244,241,236,0.72); }
+.film-moments [aria-current] :is(b, i) { color: #E3BE86; }
+/* The sound, drawn as bars (SoundBars.tsx) */
+.bars { position: absolute; inset: 6px 0; pointer-events: none; }
+.bars span { position: absolute; inset: 0; fill: rgba(244,241,236,0.62); }
+.bars svg { display: block; width: 100%; height: 100%; }
+.bars .bars-done { fill: #E3BE86; clip-path: inset(0 100% 0 0); }
+.film-line input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.film-line:has(input:focus-visible) { outline: 2px solid #C6A07A; outline-offset: 4px; }
+/* Key moments: a small mark under the wave where each begins, and its name under the pointer. */
+.film-tick { position: absolute; bottom: 1px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #f4f1ec; pointer-events: none; }
+.film-tip { position: absolute; left: 0; bottom: calc(100% + 10px); padding: 7px 11px; border-radius: 2px; background: #f4f1ec; color: #171513; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: pre; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+.film-line:active .film-tip { opacity: 1; }
+.film-time { flex: none; margin: 0 4px 0 2px; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.film button:focus-visible { outline: 2px solid #C6A07A; outline-offset: 3px; border-radius: 2px; }
+.film .film-moments li button:focus-visible { outline-offset: -2px; }
+.film-error { position: absolute; left: 50%; top: 42%; z-index: 3; transform: translate(-50%, -50%); margin: 0; text-align: center; }
+.film-error a { color: #E2C8AA; }
+.film:fullscreen { width: 100vw; height: 100vh; aspect-ratio: auto; }
+.film:fullscreen .film-video { object-fit: contain; }
+@media (hover: hover) and (pointer: fine) {
+  .film-start:hover { background: #E2C8AA; transform: scale(1.05); }
+  .film-line:hover .film-tip { opacity: 1; }
+  .film-line:hover .bars > span:first-child { fill: rgba(244,241,236,0.85); }
+  .film-bar:has(.film-line:hover) .film-now { opacity: 0; }
+  .film .film-now:hover { color: #E3BE86; }
+  .film-moments li button:hover { background: rgba(244,241,236,0.1); }
+  .film-btn:hover { background: rgba(244,241,236,0.16); }
+}
+@container picture (max-width: 640px) {
+  .film-mark { top: 16px; left: 16px; font-size: 24px; }
+  .film-start { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
+  .film-bar { inset: auto 6px 6px; gap: 0; height: 48px; }
+  .film-moments { left: 10px; right: 10px; bottom: 100px; width: auto; max-height: calc(100cqh - 160px); }
+  .film-time { font-size: 13px; }
+}
+@container picture (max-width: 300px) { .film-time { display: none; } }
+/* The small silent loops: the same bars, low in the picture. */
+.loop-bars { inset: auto 14px 42px; height: 28px; filter: drop-shadow(0 1px 5px rgba(10,8,5,0.6)); }
+.pf-pic .loop-bars { inset: auto 12px 12px 78px; }
+.met-box-film .loop-bars { bottom: 16px; }
+@media (prefers-reduced-motion: reduce) { .film-start, .film-moments { transition: none; animation: none; } }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
+import BookBand from '../components/BookBand';
 import { useBookingDialog } from '../components/BookingDialog';
 import Entry from '../components/Entry';
 import { LoopVideo, MediaGroup, MediaTile, useOpenMedia } from '../components/MediaViewer';
@@ -299,13 +300,10 @@ function Body() {
           </figure>
         </section>
 
-        <section className="gig-cta sp-cta">
-          <div>
-            <h2>Have a room like this?</h2>
-            <p>Tell us your date, venue and guest count. We’ll confirm availability and send a written quote within 24–48 hours.</p>
-          </div>
-          <button type="button" className="ss-hero-btn" aria-haspopup="dialog" onClick={book}>Check Your Date</button>
-        </section>
+        <BookBand
+          title="Have a room like this?"
+          text="Tell us your date, venue and guest count. We’ll confirm availability and send a written quote within 24–48 hours."
+        />
 
         <nav className="sp-related" aria-label="Related">
           <a href="/dj-violin-duo-nyc"><strong>The DJ + live violin duo</strong><span>How the format works, and what it costs</span></a>

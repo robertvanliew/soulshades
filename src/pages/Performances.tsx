@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useBookingDialog } from '../components/BookingDialog';
 import CopyLink from '../components/CopyLink';
 import { LoopVideo, MediaGroup, useOpenMedia } from '../components/MediaViewer';
 import ShareButton from '../components/ShareButton';
 import PageShell from '../components/PageShell';
+import BookBand from '../components/BookBand';
 import { trackEvent } from '../lib/analytics';
 import { responsive } from '../lib/img';
 import { LICENSE_PATH, SITE } from '../lib/rights';
@@ -107,7 +107,6 @@ const jsonLd = {
 };
 
 export default function PerformancesPage() {
-  const book = useBookingDialog();
   const [view, setView] = useState<View>('all');
 
   // A shared filter link (?show=violin) opens on that filter.
@@ -135,7 +134,7 @@ export default function PerformancesPage() {
   const nights = ORDER.map(id => ({ id, slugs: shown.filter(s => media(s).event === id) })).filter(n => n.slugs.length);
 
   return (
-    <PageShell>
+    <PageShell tone="night">
       <Helmet>
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
@@ -183,8 +182,8 @@ export default function PerformancesPage() {
           return (
             <section className="pf-night" id={id} key={id} aria-labelledby={`pf-${id}`}>
               <header>
-                <p className="pf-date"><time dateTime={ev.iso}>{ev.date}</time></p>
                 <h2 className="sp-h2" id={`pf-${id}`}>{HEADINGS[id]}</h2>
+                <p className="pf-date"><time dateTime={ev.iso}>{ev.date}</time></p>
                 <p className="pf-story">{ev.story}</p>
                 <p className="pf-place">{ev.place}<br />{ev.area}</p>
                 <p className="pf-links">
@@ -208,14 +207,11 @@ export default function PerformancesPage() {
         })}
       </MediaGroup>
 
-      <section className="gig-cta sp-cta">
-        <div>
-          <h2>Have a room like one of these?</h2>
-          <p>Tell us your date, venue and guest count. We’ll confirm availability and send a written quote within 24–48 hours.</p>
-        </div>
-        <button type="button" className="ss-hero-btn" aria-haspopup="dialog" onClick={() => book('duo-dj-violin')}>Check Your Date</button>
-      </section>
       <p className="pf-rights">Photos and video: DJ DX / Soul Shades, except three Met photos courtesy of Scarlett Entertainment. <a href={LICENSE_PATH}>How to credit or license them</a>.</p>
+      <BookBand
+        title="Have a room like one of these?"
+        text="Tell us your date, venue and guest count. We’ll confirm availability and send a written quote within 24–48 hours."
+      />
     </PageShell>
   );
 }

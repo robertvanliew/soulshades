@@ -21,6 +21,7 @@ const RULES = [
   [/^met-museum-(live-violin-and-dj-duo|dj-booth-laurelton|engelhard-court-set)/, null, null],
   [/^(met-museum|hutong-nyc|glasshouse|nautadutilh)-/, 'DJ DX', 2026],
   [/^ss-hero[.-]/, 'Soul Shades', null],
+  [/^soul-shades-get-up-visualizer-poster[.-]/, 'Soul Shades', 2026],
   // Guest photographers: credited by name, with no Soul Shades licence offer.
   [/^soul-shades-(live-violin-and-dj-set|dj-booth-with-live-violin)[.-]/, 'Llance Swanston', 2025],
 ];

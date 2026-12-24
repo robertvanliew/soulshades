@@ -29,7 +29,7 @@ export const ROSTER: Act[] = [
     id: 'duo',
     name: 'Soul Shades',
     tagline: 'The duo: DJ DX and Julie Schatz together',
-    photo: { src: '/soul-shades-dj-booth-with-live-violin.jpg', alt: 'DJ DX in headphones at a white DJ booth with Julie Schatz playing violin beside him, in front of tall mirrored windows and chandeliers', focus: '55% 50%', credit: 'Llance Swanston' },
+    photo: { src: '/ss-hero.jpg', alt: 'Soul Shades, DJ DX and Julie Schatz, in dark coats and sunglasses, both looking to the right against a deep amber and green backdrop', focus: '40% 70%' },
     site: { label: 'the duo page', href: '/dj-violin-duo-nyc' },
     services: [
       {

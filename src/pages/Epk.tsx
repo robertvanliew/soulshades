@@ -2,7 +2,6 @@ import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
 import { MailLink, useBookingDialog } from '../components/BookingDialog';
 import { responsive } from '../lib/img';
-import { photographerRights } from '../lib/rights';
 import { DownloadIcon, ExternalIcon } from '../components/icons';
 
 /* The printable press kit. Source: brand/epk/epk.html, printed to this path;
@@ -83,7 +82,7 @@ function Body() {
         isPartOf: { '@id': `${SITE}/#website` },
         about: { '@id': `${SITE}/#soulshades` },
         mainEntity: { '@id': `${SITE}/#soulshades` },
-        primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/soul-shades-dj-dx-julie-schatz-press-kit.jpg`, contentUrl: `${SITE}/soul-shades-dj-dx-julie-schatz-press-kit.jpg`, ...photographerRights('Morgan Kropilak') },
+        primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/ss-hero.jpg`, contentUrl: `${SITE}/ss-hero.jpg`, creditText: 'Soul Shades', copyrightNotice: '© Soul Shades. All rights reserved.' },
       },
       {
         '@type': 'BreadcrumbList',
@@ -122,9 +121,8 @@ function Body() {
       </nav>
 
       <header className="sp-hero">
+        <h1 className="sp-h1">Soul Shades <span>Press Kit</span></h1>
         <div className="sp-hero-text">
-          <p className="ss-section-label">Electronic Press Kit</p>
-          <h1 className="sp-h1">Soul Shades <span>Press Kit</span></h1>
           <p className="sp-lead">
             Bios, fast facts, photos and logos for press, promoters, venues and event planners. The bios, facts and logos
             are free to use when writing about or promoting Soul Shades. Photos are available on request.
@@ -136,9 +134,8 @@ function Body() {
         </div>
         <figure className="epk-hero-figure">
           <div className="sp-hero-photo">
-            <img {...responsive('/soul-shades-dj-dx-julie-schatz-press-kit.jpg', '(min-width: 901px) 520px, 100vw')} alt="DJ DX in a black tuxedo with a red rose and Julie Schatz in a white dress and veil, the New York duo Soul Shades, laughing together" style={{ objectPosition: '50% 6%' }} fetchPriority="high" />
+            <img {...responsive('/ss-hero.jpg', '(min-width: 901px) 46vw, 100vw')} alt="Soul Shades, DJ DX and Julie Schatz, in dark coats and sunglasses, both looking to the right against a deep amber and green backdrop" style={{ objectPosition: '50% 40%' }} fetchPriority="high" />
           </div>
-          <figcaption>Photo: Morgan Kropilak</figcaption>
         </figure>
       </header>
 
@@ -269,7 +266,7 @@ function Body() {
             <span>The Met, Charles Engelhard Court · December 16, 2026 · DJ set with live violin</span>
           </li>
           <li>
-            <a href="https://djdxmusic.com/venues/hutong-nyc" target="_blank" rel="noopener"><strong>Private event</strong> <span aria-hidden="true">↗</span></a>
+            <a href="https://djdxmusic.com/venues/hutong-nyc" target="_blank" rel="noopener"><strong>Private event</strong></a>
             <span>Hutong NYC, Bloomberg Tower · November 21, 2026 · DJ set with live violin</span>
           </li>
           <li>
@@ -301,7 +298,7 @@ function Body() {
         <h2 id="epk-listen" className="sp-h2">Listen and watch</h2>
         <ul className="epk-links">
           {LISTEN.map(([name, href]) => (
-            <li key={name}><a href={href} target="_blank" rel="noopener noreferrer">{name} <span aria-hidden="true">↗</span></a></li>
+            <li key={name}><a href={href} target="_blank" rel="noopener noreferrer">{name}</a></li>
           ))}
         </ul>
         <p className="sp-note">
@@ -314,11 +311,11 @@ function Body() {
         <h2 id="epk-members" className="sp-h2">The members</h2>
         <ul className="epk-list">
           <li>
-            <a href="https://djdxmusic.com/" target="_blank" rel="noopener"><strong>DJ DX</strong> <span aria-hidden="true">↗</span></a>
+            <a href="https://djdxmusic.com/" target="_blank" rel="noopener"><strong>DJ DX</strong></a>
             <span>DJ, turntablist, producer and rapper. 25+ years behind the decks. djdxmusic.com</span>
           </li>
           <li>
-            <a href="https://julieschatzmusic.com/" target="_blank" rel="noopener"><strong>Julie Schatz</strong> <span aria-hidden="true">↗</span></a>
+            <a href="https://julieschatzmusic.com/" target="_blank" rel="noopener"><strong>Julie Schatz</strong></a>
             <span>Vocalist, violinist, pianist and producer. julieschatzmusic.com</span>
           </li>
         </ul>

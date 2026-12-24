@@ -52,7 +52,6 @@ function LegalPage({ path, title, description, intro, sections }: { path: string
 
       <article className="legal">
         <header className="legal-head">
-          <p className="ss-section-label">Legal</p>
           <h1 className="legal-title">{title}</h1>
           <p className="legal-updated">Last updated {UPDATED}</p>
           <div className="legal-intro">{intro}</div>
@@ -66,9 +65,9 @@ function LegalPage({ path, title, description, intro, sections }: { path: string
             </ol>
           </nav>
           <div className="legal-body">
-            {sections.map((s, i) => (
+            {sections.map(s => (
               <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
-                <h2 id={`${s.id}-h`}><span>{String(i + 1).padStart(2, '0')}</span>{s.title}</h2>
+                <h2 id={`${s.id}-h`}>{s.title}</h2>
                 {s.body}
               </section>
             ))}
@@ -126,7 +125,7 @@ const PRIVACY: Section[] = [
           <li><strong>Cloudflare</strong>: stores purchased audio files and delivers time-limited download links. Where enabled, Cloudflare Turnstile checks that form submissions come from a person rather than a bot.</li>
           <li><strong>Google Fonts</strong>: serves the site’s typefaces; your browser requests them from Google.</li>
         </ul>
-        <p>Videos on the site are embedded from <strong>YouTube</strong> and <strong>TikTok</strong>, and the YouTube player on our home page connects to YouTube when the page loads, before you press play. When you play an embedded video or follow a link to another service, that service’s own privacy policy applies.</p>
+        <p>Videos on the site are embedded from <strong>YouTube</strong> and <strong>TikTok</strong>, and some films play directly from our own site. On our home page, the TikTok player connects to TikTok when you scroll to the TikTok section, before you press play. The YouTube player there loads only when you choose a YouTube film. Other pages may connect to YouTube when a video player comes into view. When you play an embedded video or follow a link to another service, that service’s own privacy policy applies.</p>
       </>
     ),
   },

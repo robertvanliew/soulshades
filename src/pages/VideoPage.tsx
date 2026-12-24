@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useParams } from 'react-router-dom';
 import PageShell from '../components/PageShell';
@@ -6,6 +7,9 @@ import NotFound from './NotFound';
 import { small } from '../lib/img';
 import { SITE } from '../lib/rights';
 import { CLIPS, clipPath, creditOf, eventOf, media, mediaSchema, PEOPLE, shareCard, SHARE_H, SHARE_W, type MediaSlug } from '../data/media';
+import SoundFilm from '../components/SoundFilm';
+import KeyMoments from '../components/KeyMoments';
+import { clipParts, momentsOf } from '../data/moments';
 import ShareButton from '../components/ShareButton';
 
 /* /videos/<clip>: one clip per page, with the video as the main thing on it.
@@ -18,6 +22,10 @@ const isClip = (s: string): s is MediaSlug => (CLIPS as string[]).includes(s);
 
 function Clip({ slug }: { slug: MediaSlug }) {
   const openBooking = useBookingDialog();
+  const glow = useRef<HTMLCanvasElement>(null);
+  const seek = useRef<((at: number) => void) | null>(null);
+  const film = useRef<HTMLDivElement>(null);
+  const [moment, setMoment] = useState(-1);
   const m = media(slug);
   const ev = eventOf(m);
   const path = clipPath(slug);
@@ -36,7 +44,7 @@ function Clip({ slug }: { slug: MediaSlug }) {
         '@type': 'WebPage', '@id': `${url}#webpage`, url, name: pageTitle, description, inLanguage: 'en-US',
         isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@id': `${url}#${slug}` }, breadcrumb: { '@id': `${url}#breadcrumb` },
       },
-      mediaSchema(slug, url),
+      { ...mediaSchema(slug, url), url, ...clipParts(m.src, m.seconds!, url) },
       {
         '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`,
         itemListElement: [
@@ -81,13 +89,15 @@ function Clip({ slug }: { slug: MediaSlug }) {
       </nav>
 
       <div className="clip-main">
-        <div className="clip-film">
-          <video src={m.src} poster={m.poster} width={m.w} height={m.h} controls playsInline preload="metadata" aria-label={m.alt} />
+        <canvas ref={glow} className="hear-glow" width={18} height={32} aria-hidden="true" />
+        <div className="clip-film" ref={film}>
+          <SoundFilm key={slug} film={{ src: m.src, poster: m.poster!, name: m.cap, alt: m.alt, w: m.w, h: m.h, seconds: m.seconds! }} glow={glow} seek={seek} onMoment={setMoment} fromLink />
         </div>
 
         <div className="clip-text">
-          <p className="clip-when">{ev.date} · {ev.place}</p>
           <h1>{title}</h1>
+          <p className="clip-when">{ev.date} · {ev.place}</p>
+          <KeyMoments moments={momentsOf(m.src)} current={moment} onPick={at => { seek.current?.(at); film.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }} />
           {m.story.map(p => <p key={p} className="clip-story">{p}</p>)}
 
           {m.people && (
@@ -116,7 +126,7 @@ function Clip({ slug }: { slug: MediaSlug }) {
 
           <div className="clip-cta">
             <button type="button" className="ss-hero-btn" aria-haspopup="dialog" onClick={e => { e.currentTarget.focus(); openBooking('duo-dj-violin'); }}>Check Your Date</button>
-            <a href={ev.href} {...(ev.external ? { target: '_blank', rel: 'noopener' } : {})}>{ev.hrefLabel} <span aria-hidden="true">{ev.external ? '↗' : '→'}</span></a>
+            <a href={ev.href} {...(ev.external ? { target: '_blank', rel: 'noopener' } : {})}>{ev.hrefLabel}</a>
             <ShareButton page={{ url, text: title }} />
           </div>
         </div>
@@ -138,7 +148,7 @@ function Clip({ slug }: { slug: MediaSlug }) {
             );
           })}
         </ul>
-        <p><a href="/performances">Every photo and clip, on one page →</a></p>
+        <p><a href="/performances">Every photo and clip, on one page</a></p>
       </section>
     </article>
   );
@@ -147,5 +157,5 @@ function Clip({ slug }: { slug: MediaSlug }) {
 export default function VideoPage() {
   const { slug = '' } = useParams();
   if (!isClip(slug)) return <NotFound />;
-  return <PageShell><Clip slug={slug} /></PageShell>;
+  return <PageShell tone="night"><Clip slug={slug} /></PageShell>;
 }

@@ -14,40 +14,40 @@ colors:
   night-black: "#0a0805"
 typography:
   display:
-    fontFamily: "'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif"
+    fontFamily: "'Mona Sans', system-ui, sans-serif"
     fontSize: "clamp(60px, 6.6vw, 96px)"
     fontWeight: 400
     lineHeight: 0.92
     letterSpacing: "-0.015em"
   headline:
-    fontFamily: "'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif"
+    fontFamily: "'Mona Sans', system-ui, sans-serif"
     fontSize: "clamp(44px, 5.2vw, 84px)"
     fontWeight: 400
     lineHeight: 0.98
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif"
+    fontFamily: "'Mona Sans', system-ui, sans-serif"
     fontSize: "clamp(26px, 2.6vw, 38px)"
     fontWeight: 400
     lineHeight: 1.28
   byline:
-    fontFamily: "'Schibsted Grotesk', 'Geist', system-ui, sans-serif"
+    fontFamily: "'Mona Sans', system-ui, sans-serif"
     fontSize: "21px"
     fontWeight: 500
     lineHeight: 1.3
   body:
-    fontFamily: "'Schibsted Grotesk', 'Geist', system-ui, sans-serif"
+    fontFamily: "'Mona Sans', system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.65
   label:
-    fontFamily: "'Schibsted Grotesk', 'Geist', system-ui, sans-serif"
+    fontFamily: "'Mona Sans', system-ui, sans-serif"
     fontSize: "14.5px"
     fontWeight: 700
     lineHeight: 1.5
     letterSpacing: "0em"
   caption:
-    fontFamily: "'Schibsted Grotesk', 'Geist', system-ui, sans-serif"
+    fontFamily: "'Mona Sans', system-ui, sans-serif"
     fontSize: "13.5px"
     fontWeight: 400
     lineHeight: 1.5
@@ -106,7 +106,7 @@ Scope: this system is the home page only, everything inside the `.mx` page wrapp
 
 **Creative North Star: "The Collection Object"**
 
-The act is presented the way a great museum presents a work: one photograph on a warm stone stage, a serif title, and a precise label of checkable facts. Daylight galleries come first, white walls with hairline rules, ink type and almost no color. Gold appears as a thin rule or a fill, never as decoration. Authority comes from restraint and exactness, not from scale effects or darkness.
+The act is presented the way a great museum presents a work: one photograph on a warm stone stage, a wide title, and a precise label of checkable facts. Daylight galleries come first, white walls with hairline rules, ink type and almost no color. Gold appears as a thin rule or a fill, never as decoration. Authority comes from restraint and exactness, not from scale effects or darkness.
 
 The page then turns to night. An "After hours" act opens on The Met's Fifth Avenue facade after dark and carries the existing dark modules (videos, store, services, FAQ, booking) with the gallery's Caslon lettering, so the two halves read as one building at two hours of the day.
 
@@ -114,7 +114,7 @@ Density is generous: big gutters, long section padding, one idea per room. Photo
 
 **Key Characteristics:**
 - White wall and stone stage, ink type, gold reserved for rules, fills and links.
-- Libre Caslon Display titles at weight 400, Schibsted Grotesk for everything else.
+- Mona Sans throughout: its widest cut (125%) for titles, normal width for everything else.
 - Object labels: bold term, then value, with rules between. Never tracked caps.
 - Square photographs and cards; only buttons carry a 2px corner.
 - A day-to-night turn at "After hours", lettering continuous across it.
@@ -125,7 +125,7 @@ A near-monochrome gallery palette of warm whites and warm blacks, with one brand
 
 ### Primary
 - **Brand Gold** (#C6A07A): the established Soul Shades gold. In the galleries it is a material, not a text color: the 2px rule that opens a label list or a quote credit, the inset underline on a selected thumbnail or event card, link underlines on hover, the text-selection tint. On night black it may also color link text on hover.
-- **Deep Gold** (#8a6240): the text-safe gold for the light walls. Text links ("View this photo", artist sites, "more" links), the SHADES half of the wordmark on the white bar, focus outlines, and the hover fill of solid buttons.
+- **Deep Gold** (#8a6240): the text-safe gold for the light walls. Text links ("View this photo", artist sites, "more" links), focus outlines, and the hover fill of solid buttons.
 
 ### Neutral
 - **Gallery Wall** (#ffffff): the default page and top-bar ground.
@@ -142,19 +142,20 @@ A near-monochrome gallery palette of warm whites and warm blacks, with one brand
 
 **The Quiet Wall Rule.** In the galleries, color beyond ink and stone appears only as gold rules, gold links and photographs. No tinted panels and no gradient fills on panels or headings.
 
-Wordmark note: PRODUCT.md fixes the logo as Bebas Neue with SHADES in a gold gradient. The home build currently renders SHADES in flat Deep Gold on the white bar. That is a divergence from the brand commitment awaiting the owner's decision, not a rule of this system.
+Wordmark: Bebas Neue, SOUL in ink and SHADES in the brand gold gradient (#E2C8AA to #C6A07A to #8A6240), the same on the white bar as on every other page. The wordmark is the one place a gradient appears in the galleries.
 
 ## Typography
 
-**Display Font:** Libre Caslon Display (with Libre Caslon Text, Georgia)
-**Body Font:** Schibsted Grotesk (with Geist, system-ui)
+**Display Font:** Mona Sans at font-stretch 125%, weight 500 by day and 600 by night, tracking -0.035em
+**Body Font:** Mona Sans at normal width
 
-**Character:** a high-contrast museum serif for names and titles against a plain, sturdy grotesk for facts. The serif always sits at weight 400; emphasis in the sans comes from weight, never from case or tracking.
+**Character:** one variable family with a width axis. Titles are wide and close-set, facts are plain. In the screening room the width and weight of each letter follow the sound of the film that is playing. The logo keeps Bebas Neue.
 
 ### Hierarchy
-- **Display** (400, clamp(60px, 6.6vw, 96px), 0.92): the page title, "Soul Shades", in the hero label. The After hours title uses the same voice at clamp(60px, 8vw, 96px), 0.95.
+- **Wordmark** (Bebas Neue 400, clamp(84px, 11.5vw, 176px), 0.82): the page title, "Soul Shades", set as the logo on the hero film.
+- **Display** (400, clamp(60px, 6.6vw, 96px), 0.92): large wide titles. The After hours title uses the same voice at clamp(60px, 8vw, 96px), 0.95.
 - **Headline** (400, clamp(44px, 5.2vw, 84px), 0.98): section titles in the galleries. A small variant runs clamp(28px, 2.4vw, 36px) at 1.1. In the night act, section titles run clamp(40px, 4.6vw, 68px) at 1.
-- **Title** (400 serif, clamp(26px, 2.6vw, 38px), 1.28): client quotes and the artists' wall-text lead (clamp(24px, 2.4vw, 34px), 1.3). Artist names in portraits at 30px, event card titles at 22px.
+- **Title** (500 wide, clamp(26px, 2.6vw, 38px), 1.28): client quotes and the artists' wall-text lead (clamp(24px, 2.4vw, 34px), 1.3). Artist names in portraits at 30px, event card titles at 22px.
 - **Byline** (500 sans, 21px, 1.3): the line under the display title.
 - **Body** (400, 17px, 1.65): ledes and section copy, max 44 to 52ch. Wall-text columns at 15.5px, 1.7.
 - **Label** (700, 14.5px, no tracking, sentence case): the term in a label list; values sit beside it at 400 in Ink Secondary.
@@ -169,9 +170,13 @@ Wordmark note: PRODUCT.md fixes the logo as Bebas Neue with SHADES in a gold gra
 
 Content sits in a 1360px wrap with a fluid gutter of clamp(20px, 4vw, 56px); the hero runs wider at 1520px. Sections are separated by long vertical padding, clamp(88px, 10vw, 140px) and up to clamp(96px, 11vw, 150px), and by alternating wall and stone grounds rather than borders.
 
-The hero is a collection viewer: a two-column grid (about 1.32fr stage to 1fr label) with the photograph contained, centered and padded inside a stone frame sized to the viewport (clamp(440px, 100svh minus 236px, 780px)), a thumbnail strip and caption under it. Two-column splits repeat for the release and quotes; artist wall text runs as a serif lead over three sans columns; portraits sit in two columns at 4:3.
+The hero is the film: the Get Up visualizer loop runs full width under the top bar at the viewport's height (at least 560px), with two dark washes (from the foot and from the left) under the type. The wordmark sits on it in Bebas Neue at clamp(84px, 11.5vw, 176px), SOUL in light stone and SHADES in the brand gold gradient with a soft drop shadow, then the lede, which opens on the artists' names set in the serif at 1.3em, a light solid button and a ghost button. A chapter rail (Studio, Canvas, Skyline) runs along the foot: 2px tracks that fill in Brand Gold with the video clock, each one a button that jumps to its chapter, beside a square play and pause control. On scroll the film draws in from the sides onto the stone wall (a scroll-driven clip-path, skipped where unsupported or under reduced motion). Two-column splits repeat for the release and quotes; artist wall text runs as a serif lead over three sans columns, followed by the label list; portraits sit in two columns at 4:3.
 
-Below 1000px every split stacks. The hero reorders so the title, byline, lede and buttons come before the photograph, and the label list follows it. Below 640px portraits go to one column, label-list term columns narrow from 92px to 78px, and buttons stretch to share the row.
+The planner ("Plan your night") is a white panel with a gold top rule that rises 64px over the foot of the film (40px on phones), on a stone strip so the wall runs unbroken. A wide title, an event-type select and a date field (48px, hairline strong border, gold focus ring) and a solid ink button sit in one row; the four practical facts run beneath in hairline-divided columns with serif titles. Its button hands the type and date to the booking form, which opens filled in with the cursor on the name field.
+
+The release cover hangs under a gallery light: a warm pool of light on the stone above it, a layered soft shadow down the wall, and on a mouse a few degrees of turn toward the pointer with a soft-light sheen, skipped under reduced motion. A caption under it links back to the film's Canvas chapter, and a "Watch the visualizer" button opens the official video with sound in a screening room over the page: a dark backdrop, the serif title, a square close button and a 16:9 player under a gold rule, loaded only when opened and unloaded on close.
+
+Below 1000px every split stacks. Below 600px the film plays a 3:4 portrait cut and the hero buttons stretch to share the row. Below 640px portraits go to one column, label-list term columns narrow from 92px to 78px, and buttons stretch to share the row.
 
 ## Elevation & Depth
 
@@ -199,7 +204,7 @@ Precise and plain, like museum wayfinding.
 - **Round:** 46px circle, 1px ink border; hover fills ink. For previous and next.
 
 ### Navigation
-White top bar with a hairline bottom edge, no blur. Links in Schibsted Grotesk 500 at 14.5px, Ink Secondary, sentence case; hover darkens to ink and reveals a Brand Gold underline offset 6px. A solid ink "Book" button (2px, 12px by 20px) ends the bar and turns Deep Gold on hover.
+White top bar with a hairline bottom edge, no blur. Links in Mona Sans 500 at 14.5px, Ink Secondary, sentence case; hover darkens to ink and reveals a Brand Gold underline offset 6px. A solid ink "Book" button (2px, 12px by 20px) ends the bar and turns Deep Gold on hover.
 
 ### Collection Viewer (signature)
 A stone frame holding one contained photograph, a caption line with a Deep Gold "View this photo" link and the photographer credit, and a strip of 64px square thumbnails with a counter. Selecting a thumbnail crossfades the stage (opacity and a 6px blur clearing over 0.7s on the shared ease-out curve) and updates the caption and credit. The selected thumbnail gets an ink border and the gold inset underline. Reduced motion falls back to a 0.2s plain fade.
@@ -214,15 +219,24 @@ The definition list described in Typography: 92px term column, 16px gap, 11px ro
 - **Border:** 1px hairline; selected cards take an ink border and the gold inset underline.
 
 ### Portrait
-4:3 photograph on stone that slowly scales to 1.03 on hover (0.9s), then a serif name at 30px, role in Ink Secondary, and a Deep Gold site link that underlines on hover.
+4:3 photograph on stone that slowly scales to 1.03 on hover (0.9s), then a wide name at 30px, role in Ink Secondary, and a Deep Gold site link that underlines on hover.
 
 ### After Hours Panel
-Full-bleed night photograph (up to 92svh) under a Night Black scrim graded from 0.94 at the bottom to 0.15 near the top. Serif title and copy in Stone Stage, links in 600 sans with a gold underline that brightens to Brand Gold on hover.
+Full-bleed night photograph (up to 92svh) under a Night Black scrim graded from 0.94 at the bottom to 0.15 near the top. Wide title and copy in Stone Stage, links in 600 sans with a gold underline that brightens to Brand Gold on hover.
+
+### The Player (signature)
+`SoundFilm.tsx`, used for every film on our own site: home screening room, clip pages, release page. The logo sits top left over a dark wash. The film's own sound is its timeline, as on Julie's site: thin upright bars in the row of controls, which sits straight on the picture over a dark fade (never in a box), quiet white that turns gold as it plays, and you drag it to move (`SoundBars.tsx`). No wave or other drawing over the picture. The logo is small in the corner. Logo and controls belong to the picture (`.film-picture`), never to the space around it, so they fit an upright clip. The photo and video viewer uses the same player, and the small silent loops carry the same bars. Key moments (`src/data/moments.json`) are small dots under the wave, named under the pointer, with the current one shown above the controls (it opens a panel of moments in the player), and with a strip of stills (`KeyMoments.tsx`) on the clip pages and the release page; name them only by what is really on screen or in the sound.
+
+### Night Sections
+Square edges, hairline rows, no boxes, no pills. TikTok shows one lead clip with three beside it; the screening room runs the full width of the window; platform links are large names in running text.
+
+### Inner Pages
+`PageShell.tsx` gives every page the home menu and footer; `src/pages/pages.css` holds the look, scoped to `.ss-page.pg`. Day tone (white walls) for services, events, press kit and policies; night tone for films, photographs, the release and the two short pages. The title's first line is 600, its second 300, both wide. Landscape lead photos run the full window under the title; portrait ones bleed off the right edge beside it. Each service page has one "Hear it" band (`HearIt.tsx`): a real clip with sound whose picture lights the room. Every booking page ends in `BookBand.tsx`, where the date picked opens the form already filled in.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** set every title in Libre Caslon Display at weight 400 with slight negative tracking (-0.01em to -0.015em).
+- **Do** set every title in Mona Sans at 125% width with -0.035em tracking. The `font` shorthand resets width, so set `font-stretch` after it.
 - **Do** present facts as object labels: bold term, plain value, gold rule on top, hairlines between.
 - **Do** use Deep Gold (#8a6240) for text links on white or stone, and Brand Gold (#C6A07A) only for rules, fills and underlines.
 - **Do** contain the hero photograph on the stone stage, with a caption and photographer credit beside every photograph.
@@ -235,3 +249,6 @@ Full-bleed night photograph (up to 92svh) under a Night Black scrim graded from 
 - **Don't** add shadows to cards or frames; the release cover is the only hung object.
 - **Don't** lead with wedding photography; rooms played and the music are the imagery.
 - **Don't** apply this system outside the home page wrapper until that page is intentionally moved into it.
+
+### Drop-downs and calendar
+`Pick.tsx` (`PickList`, `PickDate`, `PickTime`) replaces the browser's own menus on computers: gold highlight, check mark on the choice, dark on dark forms and white on white ones. Phones and tablets keep their own pickers. Never add a bare `<select>` or date input.

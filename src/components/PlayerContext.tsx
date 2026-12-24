@@ -1,4 +1,4 @@
-import { createContext, useContext, useRef, useState, useCallback } from 'react';
+import { useEffect, createContext, useContext, useRef, useState, useCallback } from 'react';
 import type { Track } from '../catalog';
 import { useCart } from './CartContext';
 import { Check } from 'lucide-react';
@@ -35,7 +35,15 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     setIsPlaying(false);
   }, []);
 
+  // A film started with sound: the preview gives way to it.
+  useEffect(() => {
+    const quiet = (e: Event) => { if ((e as CustomEvent).detail !== 'store') pause(); };
+    window.addEventListener('ss:sound', quiet);
+    return () => window.removeEventListener('ss:sound', quiet);
+  }, [pause]);
+
   const play = useCallback((track: Track) => {
+    window.dispatchEvent(new CustomEvent('ss:sound', { detail: 'store' }));
     // If same track, toggle play/pause
     if (audioRef.current && playingTrack?.id === track.id) {
       if (isPlaying) {

@@ -1,8 +1,18 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { useLocation } from 'react-router-dom';
+import { useBookingDialog } from './BookingDialog';
+import { NAV_GROUPS } from './navMenu';
 
 const EXIT_MS = 260;
+const HOVER_OPEN_MS = 120;
+const HOVER_CLOSE_MS = 220;
 
-export default function SiteNav() {
+/** On inner pages, anchors lead back to the home page and Book Now opens the form in place. */
+export default function SiteNav({ home = true }: { home?: boolean }) {
+  const book = useBookingDialog();
+  const { pathname } = useLocation();
+  const to = (href: string) => (href.startsWith('#') && !home ? `/${href}` : href);
+  const here = (href: string) => (href === pathname ? 'page' as const : undefined);
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const exitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -19,6 +29,42 @@ export default function SiteNav() {
   }, []);
 
   useEffect(() => () => { if (exitTimer.current) clearTimeout(exitTimer.current); }, []);
+
+  /* Desktop dropdowns: one panel under the bar, its contents set by the open
+     group. Click or Enter toggles; a pointer resting on a label opens it too.
+     Escape, a click outside, or tabbing out of the nav closes it. */
+  const [menu, setMenu] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const finePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const clearHover = () => { if (hoverTimer.current) clearTimeout(hoverTimer.current); };
+  const hoverOpen = (id: string) => {
+    if (!finePointer()) return;
+    clearHover();
+    hoverTimer.current = setTimeout(() => setMenu(id), menu ? 0 : HOVER_OPEN_MS);
+  };
+  const hoverClose = () => {
+    if (!finePointer()) return;
+    clearHover();
+    hoverTimer.current = setTimeout(() => setMenu(null), HOVER_CLOSE_MS);
+  };
+  useEffect(() => () => clearHover(), []);
+
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      const trigger = navRef.current?.querySelector<HTMLButtonElement>(`[aria-controls="nav-panel-${menu}"]`);
+      setMenu(null);
+      trigger?.focus();
+    };
+    const onDown = (e: PointerEvent) => { if (!navRef.current?.contains(e.target as Node)) setMenu(null); };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown);
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown); };
+  }, [menu]);
+
+  const active = NAV_GROUPS.find(g => g.id === menu) ?? null;
 
   // Lock the page behind the drawer, and preserve scroll position on close.
   useEffect(() => {
@@ -46,12 +92,18 @@ export default function SiteNav() {
 
   return (
     <>
-      <nav className="nav">
+      <nav
+        className="nav"
+        ref={navRef}
+        aria-label="Site"
+        onMouseLeave={hoverClose}
+        onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu(null); }}
+      >
         <a
-          href="#"
+          href={home ? '#' : '/'}
           className="nav-logo"
-          aria-label="Soul Shades, back to top"
-          onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); close(); }}
+          aria-label={home ? 'Soul Shades, back to top' : 'Soul Shades, home'}
+          onClick={(e) => { if (!home) return; e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); close(); }}
         >
           <span className="nav-logo-soul" aria-hidden="true">Soul</span>
           <span className="nav-logo-shades" aria-hidden="true">Shades</span>
@@ -59,13 +111,21 @@ export default function SiteNav() {
 
         {/* Desktop links */}
         <ul className="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="/corporate-event-entertainment-nyc">Corporate</a></li>
-          <li><a href="/wedding-dj-violin-duo-nyc">Weddings</a></li>
-          <li><a href="/performances">Performances</a></li>
-          <li><a href="#catalog">Music</a></li>
-          <li><a href="/epk">Press Kit</a></li>
+          {NAV_GROUPS.map(g => (
+            <li key={g.id} onMouseEnter={() => hoverOpen(g.id)}>
+              <button
+                type="button"
+                className="nav-menu-btn"
+                aria-expanded={menu === g.id}
+                aria-controls={`nav-panel-${g.id}`}
+                onClick={() => { clearHover(); setMenu(m => (m === g.id ? null : g.id)); }}
+              >
+                {g.label}
+                <svg className="nav-menu-caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>
+              </button>
+            </li>
+          ))}
+          <li><a href="/epk" aria-current={here('/epk')}>Press Kit</a></li>
           <li className="nav-stream-group">
             <a href="https://open.spotify.com/artist/2GES5fSFNcx25lv9RFcQjP?autoplay=true" target="_blank" rel="noopener noreferrer" className="nav-stream-btn" aria-label="Listen on Spotify">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -83,8 +143,41 @@ export default function SiteNav() {
               </svg>
             </a>
           </li>
-          <li><a href="#ss-booking" className="nav-book">Book Now</a></li>
+          <li><a href={to('#ss-booking')} className="nav-book" onClick={e => { if (home || e.metaKey || e.ctrlKey) return; e.preventDefault(); e.currentTarget.focus(); book(); }}>Book Now</a></li>
         </ul>
+
+        {NAV_GROUPS.map(g => (
+          <div
+            key={g.id}
+            id={`nav-panel-${g.id}`}
+            className={`nav-panel${active?.id === g.id ? ' is-open' : ''}`}
+            hidden={active?.id !== g.id}
+            onMouseEnter={clearHover}
+          >
+            <div className="nav-panel-inner">
+              <div className="nav-panel-intro">
+                <p className="nav-panel-title">{g.title}</p>
+                <p className="nav-panel-blurb">{g.blurb}</p>
+              </div>
+              <ul className="nav-panel-links">
+                {g.links.map(l => (
+                  <li key={l.href}>
+                    <a
+                      href={to(l.href)}
+                      aria-current={here(l.href)}
+                      onClick={() => setMenu(null)}
+                      {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                      {l.label}
+                      {l.external && <svg className="nav-panel-ext" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" /></svg>}
+                      {l.external && <span className="sr-only"> (opens in a new tab)</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
 
         {/* Hamburger — mobile only */}
         <button
@@ -115,16 +208,30 @@ export default function SiteNav() {
                 <line x1="20" y1="4" x2="4" y2="20"/>
               </svg>
             </button>
+            <div className="nav-drawer-groups">
+              {NAV_GROUPS.map(g => (
+                <details key={g.id} className="nav-drawer-group">
+                  <summary>{g.label}</summary>
+                  <ul>
+                    {g.links.map(l => (
+                      <li key={l.href}>
+                        <a
+                          href={to(l.href)}
+                          aria-current={here(l.href)}
+                          onClick={close}
+                          {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        >
+                          {l.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
+              <a href="/epk" className="nav-drawer-plain" onClick={close}>Press Kit</a>
+            </div>
             <ul className="nav-drawer-links">
-              <li><a href="#about" onClick={close}>About</a></li>
-              <li><a href="#services" onClick={close}>Book the Roster</a></li>
-              <li><a href="/corporate-event-entertainment-nyc">Corporate Events</a></li>
-              <li><a href="/wedding-dj-violin-duo-nyc">Weddings</a></li>
-              <li><a href="/performances">Performances</a></li>
-              <li><a href="#catalog" onClick={close}>Music Store</a></li>
-              <li><a href="#viral" onClick={close}>Viral Moments</a></li>
-              <li><a href="/epk">Press Kit</a></li>
-              <li><a href="#ss-booking" onClick={close} className="nav-drawer-book">Book Now</a></li>
+              <li><a href={to('#ss-booking')} onClick={e => { close(); if (home) return; e.preventDefault(); setTimeout(() => book(), EXIT_MS); }} className="nav-drawer-book">Book Now</a></li>
             </ul>
             <div className="nav-drawer-streams">
               <a href="https://open.spotify.com/artist/2GES5fSFNcx25lv9RFcQjP" target="_blank" rel="noopener noreferrer" aria-label="Spotify">

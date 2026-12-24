@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
+import BookBand from '../components/BookBand';
 import { useBookingDialog } from '../components/BookingDialog';
 import MediaNotes from '../components/MediaNotes';
 import { MediaGroup, MediaTile, useOpenMedia } from '../components/MediaViewer';
@@ -280,9 +281,8 @@ function Body({ d }: { d: Study }) {
       </nav>
 
       <header className="sp-hero">
+        <h1 className="sp-h1">{d.h1}</h1>
         <div className="sp-hero-text">
-          <p className="ss-section-label">Recent event</p>
-          <h1 className="sp-h1">{d.h1}</h1>
           <p className="sp-lead">{d.lead}</p>
           <div className="sp-actions">
             <button type="button" className="ss-hero-btn" aria-haspopup="dialog" onClick={book}>Check Your Date</button>
@@ -292,7 +292,7 @@ function Body({ d }: { d: Study }) {
         </div>
         <div className="sp-hero-photo">
           {d.hero.slug && <HeroHit slug={d.hero.slug} />}
-          <img data-tile={d.hero.slug} {...responsive(d.hero.src, '(min-width: 901px) 520px, 100vw')} alt={d.hero.alt} style={{ objectPosition: d.hero.position }} fetchPriority="high" />
+          <img data-tile={d.hero.slug} {...responsive(d.hero.src, '(min-width: 901px) 46vw, 100vw')} alt={d.hero.alt} style={{ objectPosition: d.hero.position }} fetchPriority="high" />
         </div>
       </header>
 
@@ -334,13 +334,11 @@ function Body({ d }: { d: Study }) {
         </section>
       )}
 
-      <section className="gig-cta sp-cta">
-        <div>
-          <h2>Planning an event like this?</h2>
-          <p>Tell us your date, venue and guest count. We’ll confirm availability and send a written quote within 24–48 hours.</p>
-        </div>
-        <button type="button" className="ss-hero-btn" aria-haspopup="dialog" onClick={book}>Check Your Date</button>
-      </section>
+      <BookBand
+        title="Planning an event like this?"
+        text="Tell us your date, venue and guest count. We’ll confirm availability and send a written quote within 24–48 hours."
+        eventType="Corporate Event"
+      />
 
       <nav className="sp-related" aria-label="Related">
         {d.related.map(r => (
