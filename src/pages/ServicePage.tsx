@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import PageShell from '../components/PageShell';
 import BookBand from '../components/BookBand';
 import HearIt from '../components/HearIt';
+import HearYourNight from '../components/HearYourNight';
 import { useBookingDialog } from '../components/BookingDialog';
 import { LoopVideo, MediaGroup, MediaTile, useOpenMedia } from '../components/MediaViewer';
 import MediaNotes from '../components/MediaNotes';
@@ -211,6 +212,26 @@ const DUO: PageData = {
       a: <>Soul Shades’ DJ + live violin duo starts at $3,500. The violin and piano duo starts at $2,875 for a wedding ceremony. The final quote depends on the date, hours, location and production, and every inquiry gets a written quote.</>,
     },
     {
+      q: 'What is a hybrid DJ?',
+      text: 'A hybrid DJ performs with live musicians instead of records alone. Soul Shades is a hybrid duo: DJ DX mixes on the decks while Julie Schatz plays violin and keys and sings over the set.',
+      a: <>A hybrid DJ performs with live musicians instead of records alone. Soul Shades is a hybrid duo: DJ DX mixes on the decks while Julie Schatz plays violin and keys and sings over the set.</>,
+    },
+    {
+      q: 'How many hours does the starting price cover?',
+      text: 'The DJ + live violin duo starts at $3,500 for up to 6 hours. An additional hour is $400.',
+      a: <>The DJ + live violin duo starts at $3,500 for up to 6 hours. An additional hour is $400.</>,
+    },
+    {
+      q: 'What power and space do you need?',
+      text: 'Two dedicated 15-amp circuits at the DJ booth, separate power where Julie plays, and a steady 6-foot table for the decks. Dedicated means nothing else is on them, such as catering or lighting, which is what keeps a breaker from tripping. We confirm load-in and soundcheck times with your venue beforehand.',
+      a: <>Two dedicated 15-amp circuits at the DJ booth, separate power where Julie plays, and a steady 6-foot table for the decks. Dedicated means nothing else is on them, such as catering or lighting, which is what keeps a breaker from tripping. We confirm load-in and soundcheck times with your venue beforehand.</>,
+    },
+    {
+      q: 'How do we hold our date?',
+      text: 'A signed contract and a 50% deposit hold the date. The deposit is non-refundable, because the date is taken off the calendar for you.',
+      a: <>A signed contract and a 50% deposit hold the date. The deposit is non-refundable, because the date is taken off the calendar for you.</>,
+    },
+    {
       q: 'Can we book just the DJ or just the violinist?',
       text: 'Yes. DJ DX books solo from $2,800 for weddings, corporate events and private parties, and Julie Schatz books solo from $725 for a wedding ceremony. One inquiry reaches both of them.',
       a: <>Yes. DJ DX books solo from $2,800 for weddings, corporate events and private parties (<Ext href="https://djdxmusic.com/">djdxmusic.com</Ext>), and Julie Schatz books solo from $725 for a wedding ceremony (<Ext href="https://julieschatzmusic.com/">julieschatzmusic.com</Ext>). One inquiry here reaches both of them.</>,
@@ -319,6 +340,21 @@ const CORPORATE: PageData = {
       a: <>Yes. A certificate of insurance (COI) and W-9 are available on request.</>,
     },
     {
+      q: 'How many hours does the starting price cover?',
+      text: 'The DJ + live violin duo starts at $3,500 for up to 6 hours. An additional hour is $400.',
+      a: <>The DJ + live violin duo starts at $3,500 for up to 6 hours. An additional hour is $400.</>,
+    },
+    {
+      q: 'Can you name our venue on the certificate of insurance?',
+      text: 'Yes. Send the exact name and address your venue wants on the certificate, along with the coverage limits it requires, and we will confirm them with you before you book.',
+      a: <>Yes. Send the exact name and address your venue wants on the certificate, along with the coverage limits it requires, and we will confirm them with you before you book.</>,
+    },
+    {
+      q: 'What power and space do you need?',
+      text: 'Two dedicated 15-amp circuits at the DJ booth, separate power where Julie plays, and a steady 6-foot table for the decks. Dedicated means nothing else is on them, such as catering or lighting, which is what keeps a breaker from tripping. We confirm load-in and soundcheck times with your venue beforehand.',
+      a: <>Two dedicated 15-amp circuits at the DJ booth, separate power where Julie plays, and a steady 6-foot table for the decks. Dedicated means nothing else is on them, such as catering or lighting, which is what keeps a breaker from tripping. We confirm load-in and soundcheck times with your venue beforehand.</>,
+    },
+    {
       q: 'What size of event can you play?',
       text: 'Recent corporate events range from 175 guests on a Rockefeller Center rooftop to more than 1,000 guests at The Glasshouse.',
       a: <>Recent corporate events range from 175 guests on a Rockefeller Center rooftop to more than 1,000 guests at The Glasshouse.</>,
@@ -385,6 +421,23 @@ const WEDDING: PageData = {
       ),
     },
     {
+      h: 'A wedding music timeline: what plays when',
+      body: (
+        <>
+          <p>
+            For a 5:00 PM ceremony, violin and piano begin while guests take their seats, then play the processional
+            and the recessional. At 5:30 the violin moves into cocktail hour, or Julie switches to jazz piano.
+            Around 6:30 DJ DX starts the reception: entrances, dinner, the first dance. By 9:00 it is a dance set
+            with violin over the records.
+          </p>
+          <p>
+            Your times will differ. <a href="#hear-your-night">Play the evening in order</a>, untick the parts you
+            don’t need, and the rest goes into your inquiry.
+          </p>
+        </>
+      ),
+    },
+    {
       h: 'What does live violin add to a wedding reception?',
       body: (
         <>
@@ -415,6 +468,26 @@ const WEDDING: PageData = {
       q: 'How much does a DJ and violinist cost for a wedding in NYC?',
       text: 'With Soul Shades, ceremony music with the violin and piano duo starts at $2,875, and the DJ + live violin reception starts at $3,500. A full day from ceremony to reception is quoted per wedding, based on the date, hours, location and production.',
       a: <>With Soul Shades, ceremony music with the violin and piano duo starts at $2,875, and the DJ + live violin reception starts at $3,500. A full day from ceremony to reception is quoted per wedding, based on the date, hours, location and production.</>,
+    },
+    {
+      q: 'How many hours does the starting price cover?',
+      text: 'The DJ + live violin duo starts at $3,500 for up to 6 hours. An additional hour is $400.',
+      a: <>The DJ + live violin duo starts at $3,500 for up to 6 hours. An additional hour is $400.</>,
+    },
+    {
+      q: 'Can you play outdoors, and what if it rains?',
+      text: 'Yes. We agree on a rain plan with you before the event: a covered spot or an indoor backup. Outdoors, the setup needs to be fully covered by a tent or waterproof canopy, which the venue or host provides.',
+      a: <>Yes. We agree on a rain plan with you before the event: a covered spot or an indoor backup. Outdoors, the setup needs to be fully covered by a tent or waterproof canopy, which the venue or host provides.</>,
+    },
+    {
+      q: 'How do we hold our date?',
+      text: 'A signed contract and a 50% deposit hold the date. The deposit is non-refundable, because the date is taken off the calendar for you.',
+      a: <>A signed contract and a 50% deposit hold the date. The deposit is non-refundable, because the date is taken off the calendar for you.</>,
+    },
+    {
+      q: 'Do you need a DJ for the ceremony and the reception?',
+      text: 'Not for both. Live violin and piano can carry the ceremony, and a DJ with live violin covers the reception. Soul Shades plays both parts, so it is one inquiry and one quote.',
+      a: <>Not for both. Live violin and piano can carry the ceremony, and a DJ with live violin covers the reception. Soul Shades plays both parts, so it is one inquiry and one quote.</>,
     },
     {
       q: 'Can we book only the DJ or only the violinist for our wedding?',
@@ -867,12 +940,16 @@ function recordTabs(slugs: readonly MediaSlug[]): RecordTab[] {
 // The clip each page plays with its sound. Pages with a guide already show one, so theirs is different.
 const HEAR: Record<string, MediaSlug> = {
   '/dj-violin-duo-nyc': 'hutong-violin-over-the-set',
-  '/corporate-event-entertainment-nyc': 'cx-circle-reception',
-  '/wedding-dj-violin-duo-nyc': 'live-violin-in-the-court',
   '/dj-violin-residency-nyc': 'hutong-dance-floor',
-  '/private-estate-entertainment-ny-nj-ct': 'hutong-violin-over-the-set',
   '/college-arena-entertainment-ny-nj-ct': 'hutong-dance-floor',
   '/corporate-event-entertainment-stamford-greenwich-ct': 'from-the-violin-to-the-party',
+};
+
+// Pages for one kind of event play the whole evening in order instead of a single clip.
+const NIGHT: Record<string, 'wedding' | 'company' | 'private'> = {
+  '/wedding-dj-violin-duo-nyc': 'wedding',
+  '/corporate-event-entertainment-nyc': 'company',
+  '/private-estate-entertainment-ny-nj-ct': 'private',
 };
 
 // ── Layout ───────────────────────────────────────────────────────────────────
@@ -1019,7 +1096,7 @@ function Body({ d }: { d: PageData }) {
       </div>
       </>)}
 
-      <HearIt slug={HEAR[d.path] ?? 'hutong-violin-over-the-set'} title={d.path.includes('residency') ? 'Hear the room' : 'Hear the duo'} />
+      {NIGHT[d.path] ? <HearYourNight start={NIGHT[d.path]} /> : <HearIt slug={HEAR[d.path] ?? 'hutong-violin-over-the-set'} title={d.path.includes('residency') ? 'Hear the room' : 'Hear the duo'} />}
 
       {!g && formats}
 

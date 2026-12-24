@@ -252,3 +252,9 @@ Square edges, hairline rows, no boxes, no pills. TikTok shows one lead clip with
 
 ### Drop-downs and calendar
 `Pick.tsx` (`PickList`, `PickDate`, `PickTime`) replaces the browser's own menus on computers: gold highlight, check mark on the choice, dark on dark forms and white on white ones. Phones and tablets keep their own pickers. Never add a bare `<select>` or date input.
+
+## Hear your night and the New York sky
+
+- **Hear your night** (`HearYourNight.tsx`, `night.css`, `data/nights.ts`): a wedding, company event or private party played in order. Two video elements fade into each other over 1.6 seconds, a clock runs through the evening, and the section background is the sky at that time, always dark enough for light text. Every part sits under its own stretch of the sound wave, with who plays, a starting price and an include box. The kept parts go into the booking form. The caption always says the clips are not from weddings.
+- **New York sky** (`lib/newYorkSky.ts`): the home film and walls take the light of the hour in New York, worked out from the sun's position. Walls stay light at every hour. Add `?sky=21:00` to check a time.
+- Keep the font family in a variable when `font-stretch` follows: written out, the build folds the width into the shorthand and the browser drops the whole rule.

@@ -111,11 +111,11 @@ const LABELS: Record<FieldKey, string> = {
   eventStartTime: 'Start time', eventEndTime: 'End time', location: 'Location', message: 'About your event',
 };
 
-export default function BookingForm({ autoFocus = false, initialService = '', initialEventType = '', initialEventDate = '' }: { autoFocus?: boolean; initialService?: string; initialEventType?: string; initialEventDate?: string }) {
+export default function BookingForm({ autoFocus = false, initialService = '', initialEventType = '', initialEventDate = '', initialMessage = '' }: { autoFocus?: boolean; initialService?: string; initialEventType?: string; initialEventDate?: string; initialMessage?: string }) {
   // Unique per instance: the form appears both on the page and in the pop-up.
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
-  const [fields, setFields] = useState<Fields>(() => ({ ...EMPTY(initialService), eventType: initialEventType, eventDate: initialEventDate }));
+  const [fields, setFields] = useState<Fields>(() => ({ ...EMPTY(initialService), eventType: initialEventType, eventDate: initialEventDate, message: initialMessage }));
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');

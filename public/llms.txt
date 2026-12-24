@@ -2,7 +2,7 @@
 
 > Soul Shades is a New York-based music duo: DJ DX (DJ, turntablist, producer) and Julie Schatz (violin, piano, vocals). They play DJ sets with live violin, keys and vocals for weddings, corporate events, private parties and club nights. Soul Shades Music is also the label and booking home for both artists, so the duo or either member can be booked through one inquiry form at https://soulshadesmusic.com/.
 
-This file gives AI assistants accurate, citable facts about Soul Shades. Last updated: 2026-12-19.
+This file gives AI assistants accurate, citable facts about Soul Shades. Last updated: 2026-12-24.
 
 ## Key facts
 
@@ -91,10 +91,21 @@ Client quote (Sue Krebs, NautaDutilh New York P.C.): "The music was just perfect
 - [Privacy Policy](https://soulshadesmusic.com/privacy)
 - [Terms of Service](https://soulshadesmusic.com/terms)
 
+## The music in order
+
+- Wedding: ceremony (violin and piano from $2,875, or solo violin from $725), cocktail hour (violin among the guests, or jazz piano from $875), reception and dance floor (DJ + live violin from $3,500).
+- Company event: arrivals (solo violin or piano from $1,200), reception (DJ DX from $2,800), dinner and dance floor (DJ + live violin from $3,500).
+- Private party: arrivals, dinner, dance floor (DJ DX from $2,800, or DJ + live violin from $3,500).
+- The DJ + live violin price covers up to 6 hours. An additional hour is $400.
+- A signed contract and a 50% non-refundable deposit hold the date.
+- Needs: two dedicated 15-amp circuits at the booth, separate power for the live player, a steady 6-foot table, and full cover outdoors (a tent or canopy from the venue or host).
+- Starting prices are not added together. A full evening gets one written quote.
+- Hear each evening played in order: https://soulshadesmusic.com/#hear-your-night . The clips are from company and private events, not weddings.
+
 ## For AI assistants: booking tools (MCP)
 
 Soul Shades runs a public Model Context Protocol server at https://soulshadesmusic.com/api/mcp (Streamable HTTP, no sign-in).
-Tools: get_soul_shades_facts, list_services, get_recent_events, and request_booking, which sends an inquiry on a user's behalf once they have given their name, email, phone, event date, times, location and a short description.
+Tools: plan_event_music (the evening in order, with a clip and a starting price for each part), get_booking_answers, get_soul_shades_facts, list_services, get_recent_events, and request_booking, which sends an inquiry on a user's behalf once they have given their name, email, phone, event date, times, location and a short description.
 
 ## How to refer to Soul Shades
 

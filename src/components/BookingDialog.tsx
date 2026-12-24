@@ -5,8 +5,8 @@ import MessageForm, { TOPICS, type Topic } from './MessageForm';
 
 export const BOOKING_EMAIL = 'bookings@soulshadesmusic.com';
 
-type View = { mode: 'booking'; service: string; eventType?: string; eventDate?: string } | { mode: 'message'; topic: Topic; message: string };
-type Ctx = { book: (service?: string, eventType?: string, eventDate?: string) => void; write: (topic: Topic, message?: string) => void };
+type View = { mode: 'booking'; service: string; eventType?: string; eventDate?: string; message?: string } | { mode: 'message'; topic: Topic; message: string };
+type Ctx = { book: (service?: string, eventType?: string, eventDate?: string, message?: string) => void; write: (topic: Topic, message?: string) => void };
 const Ctx = createContext<Ctx>({ book: () => {}, write: () => {} });
 
 /** Opens the booking form in a pop-up from anywhere on the site. */
@@ -25,7 +25,7 @@ export function BookingDialogProvider({ children }: { children: ReactNode }) {
     setOpen(true);
   }, []);
   const [ctx] = useState<Ctx>(() => ({
-    book: (service, eventType, eventDate) => show({ mode: 'booking', service: typeof service === 'string' ? service : '', eventType, eventDate }),
+    book: (service, eventType, eventDate, message) => show({ mode: 'booking', service: typeof service === 'string' ? service : '', eventType, eventDate, message }),
     write: (topic, message = '') => show({ mode: 'message', topic, message }),
   }));
   const booking = view.mode === 'booking';
@@ -63,7 +63,7 @@ export function BookingDialogProvider({ children }: { children: ReactNode }) {
               </Dialog.Close>
             </div>
             {booking
-              ? <BookingForm autoFocus key={`${view.service}|${view.eventType ?? ''}|${view.eventDate ?? ''}`} initialService={view.service} initialEventType={view.eventType} initialEventDate={view.eventDate} />
+              ? <BookingForm autoFocus key={`${view.service}|${view.eventType ?? ''}|${view.eventDate ?? ''}|${view.message ?? ''}`} initialService={view.service} initialEventType={view.eventType} initialEventDate={view.eventDate} initialMessage={view.message} />
               : <MessageForm key={view.topic} topic={view.topic} initialMessage={view.message} />}
           </Dialog.Content>
         </Dialog.Portal>

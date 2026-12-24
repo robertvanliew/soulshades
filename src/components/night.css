@@ -1,0 +1,68 @@
+/* Hear your night: the sky is the section's own background, set from the clock. */
+/* The family stays in a variable: written out, the build folds font-stretch into
+   the font shorthand, which browsers reject. */
+.hn { --hn-font: 'Mona Sans', system-ui, sans-serif; position: relative; padding: clamp(64px, 8vw, 120px) clamp(20px, 4vw, 56px); background-color: #1a120b; color: #f4f1ec; font-family: var(--hn-font); color-scheme: dark; }
+.ss-page.pg .hn { --text-1: #f4f1ec; margin: clamp(80px, 9vw, 136px) calc(-1 * var(--edge-x)) 0; padding: clamp(56px, 7vw, 104px) var(--edge-x) !important; }
+.hn-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 5vw, 72px) clamp(32px, 6vw, 104px); max-width: 1248px; margin: 0 auto; }
+.hn p { margin: 0; }
+.hn-film { position: relative; justify-self: start; width: min(100%, calc((100svh - 220px) * 0.5625)); min-width: min(100%, 280px); aspect-ratio: 9 / 16; background: #0a0805; overflow: hidden; }
+.hn-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
+.hn-film video.is-on { opacity: 1; }
+.hn-film-hit { position: absolute; inset: 0; border: 0; background: none; cursor: pointer; }
+.hn-side { align-self: center; }
+.hn .hn-title, .ss-page.pg .hn .hn-title { margin: 0; font: 600 clamp(40px, 6vw, 88px)/0.98 var(--hn-font); font-stretch: 125%; letter-spacing: -0.04em; color: #f4f1ec !important; text-wrap: balance; }
+.hn .hn-lede { margin: 20px 0 28px; max-width: 48ch; font-size: 18px; line-height: 1.55; color: #ece5db; }
+.hn-tabs { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+.hn-tabs button { min-height: 44px; padding: 0; border: 0; background: none; color: #ddd3c6; font: 500 17px/1 var(--hn-font); cursor: pointer; text-decoration: underline 2px transparent; text-underline-offset: 9px; transition: color 0.2s, text-decoration-color 0.2s; }
+.hn-tabs button:hover { color: #fff; }
+.hn-tabs button[aria-pressed='true'] { color: #fff; font-weight: 650; text-decoration-color: #E2C8AA; }
+.hn-now { display: flex; align-items: center; gap: clamp(18px, 2vw, 28px); margin: clamp(24px, 3vw, 40px) 0 22px; }
+.hn-play { flex: none; display: grid; place-items: center; width: clamp(68px, 6.4vw, 92px); aspect-ratio: 1; border: 0; border-radius: 50%; background: #f4f1ec; color: #171513; cursor: pointer; transition: transform 0.16s ease-out, background 0.2s; }
+.hn-play:hover { background: #E2C8AA; }
+.hn-play:active { transform: scale(0.97); }
+.hn-play svg { width: 34%; fill: currentColor; }
+.hn .hn-clock { font: 600 clamp(38px, 4.8vw, 68px)/1 var(--hn-font); font-stretch: 118%; letter-spacing: -0.035em; color: #fff; }
+.hn .hn-part { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; font-size: 17px; line-height: 1.4; color: #ddd3c6; }
+.hn-part strong { font-weight: 650; color: #fff; }
+.hn .hn-where { max-width: 56ch; font-size: 15px; line-height: 1.6; color: #ddd3c6; }
+.hn-where a { color: #fff; text-decoration-color: rgba(226,200,170,0.8); text-underline-offset: 4px; }
+.hn-book { margin-top: 26px; min-height: 54px; padding: 0 28px; border: 0; border-radius: 2px; background: #f4f1ec; color: #171513; font: 650 17px/1 var(--hn-font); font-stretch: 108%; cursor: pointer; transition: transform 0.16s ease-out, background 0.2s; }
+.hn-book:hover { background: #E2C8AA; }
+.hn-book:active { transform: scale(0.98); }
+
+/* The evening as one wave: every part under its own stretch of sound. */
+.hn-parts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.hn-parts li { display: flex; flex-direction: column; padding-right: clamp(10px, 1.6vw, 26px); font-size: 16px; line-height: 1.5; color: #ece5db; transition: opacity 0.25s; }
+.hn-wave { position: relative; height: 84px; margin: 0 calc(-1 * clamp(10px, 1.6vw, 26px)) 18px 0; }
+.hn-wave input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.hn-wave input:disabled { cursor: default; }
+.hn-wave:has(input:focus-visible) { outline: 2px solid #E2C8AA; outline-offset: 3px; }
+.hn .hn-time { font-size: 15px; color: #E2C8AA; }
+.hn .hn-parts h3, .ss-page.pg .hn .hn-parts h3 { margin: 4px 0 8px; font: 600 clamp(20px, 1.9vw, 27px)/1.15 var(--hn-font); font-stretch: 118%; letter-spacing: -0.025em; color: #fff; }
+.hn .hn-price { margin-top: 10px; font-weight: 600; color: #fff; }
+.hn-keep { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: auto; padding-top: 10px; font-size: 15px; cursor: pointer; }
+.hn-keep input { width: 20px; height: 20px; margin: 0; accent-color: #C6A07A; cursor: inherit; }
+.hn-keep:has(input:disabled) { cursor: default; }
+.hn-parts li.is-off > :not(.hn-keep) { opacity: 0.45; }
+.hn .hn-small { grid-column: 1 / -1; font-size: 14px; line-height: 1.5; color: #ddd3c6; }
+.hn :is(button, a, .hn-keep input):focus-visible { outline: 2px solid #E2C8AA; outline-offset: 4px; }
+
+@media (max-width: 819px) {
+  .hn-in { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hn-side { display: contents; }
+  .hn-side > *, .hn-film { order: 1; }
+  .hn .hn-title, .ss-page.pg .hn .hn-title { order: 0; margin-bottom: -14px; }
+  .hn .hn-lede { order: 0; margin: 0; }
+  .hn-side > .hn-tabs { order: 0; gap: 0 18px; margin-top: -12px; }
+  .hn-tabs button { font-size: 16px; }
+  .hn-film { width: 100%; height: min(64svh, 560px); aspect-ratio: auto; }
+  .hn .hn-now { margin: 0; }
+  .hn .hn-parts { order: 2; grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .hn-parts li { padding: 0; }
+  .hn-wave { height: 60px; margin: 0 0 12px; }
+  .hn-keep { padding-top: 6px; }
+  .hn .hn-small { order: 3; }
+  .hn-where { order: 1; }
+  .hn-side > .hn-book { order: 4; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hn-film video { transition-duration: 0.01s; } }

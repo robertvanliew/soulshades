@@ -5,6 +5,8 @@ import SiteNav from './components/SiteNav';
 import HomeHero from './home/HomeHero';
 import HomeRelease from './home/HomeRelease';
 import HomeVisit from './home/HomeVisit';
+import HearYourNight from './components/HearYourNight';
+import { useNewYorkSky } from './lib/newYorkSky';
 import HomeArtists from './home/HomeArtists';
 import HomeQuotes from './home/HomeQuotes';
 import AfterHours from './home/AfterHours';
@@ -65,6 +67,7 @@ const SEO = {
 
 export default function App() {
   useScrollReveal();
+  const sky = useNewYorkSky();
   // Start from the built-in catalog so the store is never an empty list while
   // the saved order/visibility loads; the fetched version replaces it.
   const [allTracks, setAllTracks] = useState<Track[]>(() => [...defaultCatalog].sort((a, b) => a.order - b.order));
@@ -85,7 +88,7 @@ export default function App() {
   const catalog = allTracks.filter(t => t.visible);
 
   return (
-    <div className="ss-page mx">
+    <div className="ss-page mx" data-sky={sky?.phase}>
       <Helmet>
         <title>{SEO.title}</title>
         <meta name="description" content={SEO.description} />
@@ -134,8 +137,10 @@ export default function App() {
 
       {/* ── THE GALLERIES: daylight, set like a museum's collection pages ── */}
       <div className="mx-galleries">
-        <HomeHero />
+        <HomeHero sky={sky} />
         <HomeVisit />
+        {/* The evening in order, with sound: what a client is buying */}
+        <HearYourNight />
         <HomeRelease />
         <HomeArtists />
         {/* Where we've played: the event cards and photo walls */}

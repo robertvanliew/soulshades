@@ -22,7 +22,7 @@
 .ss-page.pg ::selection { background: rgba(198,160,122,0.45); }
 .ss-page.pg .page-main { padding: calc(64px + clamp(20px, 2.4vw, 36px)) var(--edge-x) 0; overflow-x: clip; }
 .ss-page.pg section { max-width: none; }
-.ss-page.pg .page-main section:not(:where(.bb, .hear, .pf-night)) { padding: 0 !important; }
+.ss-page.pg .page-main section:not(:where(.bb, .hear, .hn, .pf-night)) { padding: 0 !important; }
 .ss-page.pg .sf-in, .ss-page.mx .sf-in { max-width: none; padding-inline: max(var(--mx-pad), calc((100vw - 1248px) / 2)); }
 .ss-page.pg .nav-panel-links a[aria-current] { color: var(--mx-gold-ink); }
 
@@ -31,7 +31,7 @@
 .ss-page.pg .page-main h1:not(.st) {
   margin: 0; font: 600 clamp(38px, 6.6vw, 96px)/0.98 var(--font-body); font-stretch: 125%; letter-spacing: -0.04em; text-transform: none;
 }
-.ss-page.pg .page-main h2:not(.st):not(#bb-title) {
+.ss-page.pg .page-main h2:not(.st):not(#bb-title):not(#hn-title) {
   margin: 0 0 clamp(20px, 2.4vw, 32px); font: 600 clamp(27px, 3.1vw, 46px)/1.06 var(--font-body); font-stretch: 122%; letter-spacing: -0.035em;
 }
 .ss-page.pg .sp-h1 span { display: block; background: none; -webkit-text-fill-color: currentColor; color: var(--text-1); font-weight: 300; }

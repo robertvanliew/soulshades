@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { SpotifyIcon } from '../components/icons';
 import { LISTEN } from '../components/NewRelease';
+import type { Sky } from '../lib/newYorkSky';
 
 /* The opening is the work itself. The Get Up visualizer plays across the full
    screen, from a blank canvas to the painted city to the real skyline, and the
@@ -19,7 +20,7 @@ const CHAPTERS = [
 ];
 const LENGTH = 27.2;
 
-export default function HomeHero() {
+export default function HomeHero({ sky }: { sky: Sky | null }) {
   const vid = useRef<HTMLVideoElement>(null);
   const fills = useRef<(HTMLSpanElement | null)[]>([]);
   const [playing, setPlaying] = useState(false);
@@ -97,6 +98,8 @@ export default function HomeHero() {
             <source src={`${V}-1920.mp4`} type="video/mp4" media="(min-width: 1000px)" />
             <source src={`${V}.mp4`} type="video/mp4" />
           </video>
+          {/* The light in New York right now, laid over the film. */}
+          <div className="mx-film-sky" aria-hidden="true" />
           <div className="mx-film-scrim" aria-hidden="true" />
 
           <div className="mx-film-body">
@@ -147,6 +150,7 @@ export default function HomeHero() {
                 </li>
               ))}
             </ol>
+            {sky && <p className="mx-rail-sky"><strong>New York, {sky.time}</strong><span>{sky.note}</span></p>}
           </div>
         </div>
       </div>

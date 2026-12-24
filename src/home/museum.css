@@ -726,3 +726,19 @@
   .ss-page.mx .fullset-play { width: 58px; height: 58px; }
 }
 @media (prefers-reduced-motion: reduce) { .st-word span, .mx-programme li, .mx-programme-pic *, .mx-programme-pic::after, .tt-frame iframe { transition: none; } }
+
+/* ══ New York, right now: the film takes the light of the hour and the
+   gallery walls warm or dim with it (src/lib/newYorkSky.ts) ══ */
+.mx-film-sky { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 2s ease; }
+.mx[data-sky='dawn'] .mx-film-sky { opacity: 0.5; background: linear-gradient(#5b6f8f, #e8a878); mix-blend-mode: soft-light; }
+.mx[data-sky='golden'] .mx-film-sky { opacity: 0.75; background: linear-gradient(#d98a3c, #ffb75e); mix-blend-mode: soft-light; }
+.mx[data-sky='dusk'] .mx-film-sky { opacity: 0.6; background: linear-gradient(#26345a, #b0623c); mix-blend-mode: multiply; }
+.mx[data-sky='night'] .mx-film-sky { opacity: 0.62; background: linear-gradient(#1d2a4a, #6b5a5a); mix-blend-mode: multiply; }
+.mx-galleries, .ss-page.mx .nav { transition: background-color 2s ease; }
+.mx[data-sky='golden'], .mx[data-sky='dawn'] { --mx-wall: #fffaf2; --mx-stone: #f8efe2; }
+.mx[data-sky='dusk'] { --mx-wall: #f9f5ef; --mx-stone: #efe8de; }
+.mx[data-sky='night'] { --mx-wall: #f3efe8; --mx-stone: #e9e3d9; --mx-rule: #d8d1c5; }
+.mx-rail-sky { flex: none; margin: 0; text-align: right; font: 500 14px/1.4 var(--mx-sans); color: rgba(244,241,236,0.86); }
+.mx-rail-sky strong { display: block; font-weight: 650; color: #f4f1ec; }
+@media (max-width: 819px) { .mx-rail-sky span { display: none; } }
+@media (max-width: 599px) { .mx-rail-sky { position: absolute; right: var(--mx-pad); bottom: 100%; } }

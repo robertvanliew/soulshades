@@ -631,6 +631,62 @@ const FACTS = [
   'Duo page: https://soulshadesmusic.com/dj-violin-duo-nyc  Corporate page: https://soulshadesmusic.com/corporate-event-entertainment-nyc',
 ];
 
+// The evening in order, as the site plays it (src/data/nights.ts: change both).
+const clipAt = (slug: string) => `https://soulshadesmusic.com/videos/${slug}`;
+const CLIP = {
+  court: clipAt('live-violin-in-the-court'), pool: clipAt('violin-by-the-reflecting-pool'), booth: clipAt('the-booth-under-the-loggia'),
+  pan: clipAt('from-the-violin-to-the-party'), circle: clipAt('cx-circle-reception'), hutong: clipAt('hutong-violin-over-the-set'), floor: clipAt('hutong-dance-floor'),
+};
+type PlanPart = { name: string; time: string; plays: string; price: string; service_id: string; clip: string };
+const PLANS: Record<'wedding' | 'corporate' | 'private', { event_type: string; page: string; why: string; parts: PlanPart[] }> = {
+  wedding: {
+    event_type: 'Wedding', page: 'https://soulshadesmusic.com/wedding-dj-violin-duo-nyc',
+    why: 'One act covers the ceremony, cocktail hour and reception, so there is one inquiry, one quote and one contact instead of a string player and a DJ booked separately.',
+    parts: [
+      { name: 'Ceremony', time: '5:00 PM', plays: 'Violin and piano for the prelude, processional and recessional.', price: 'From $2,875 (violin and piano) or from $725 (solo violin)', service_id: 'duo-violin-piano', clip: CLIP.court },
+      { name: 'Cocktail hour', time: '5:30 PM', plays: 'Violin among the guests, or jazz piano.', price: 'Jazz piano from $875', service_id: 'julie-piano', clip: CLIP.pool },
+      { name: 'Reception', time: '6:30 PM', plays: 'DJ DX for the entrances, dinner and first dance, with live violin.', price: 'From $3,500', service_id: 'duo-dj-violin', clip: CLIP.booth },
+      { name: 'Dance floor', time: '9:00 PM', plays: 'House, hip-hop, R&B and reggaeton with live violin over the records.', price: 'Part of the reception set', service_id: 'duo-dj-violin', clip: CLIP.floor },
+    ],
+  },
+  corporate: {
+    event_type: 'Corporate Event', page: 'https://soulshadesmusic.com/corporate-event-entertainment-nyc',
+    why: 'The same two artists take the room from arrivals to dancing. Recent company events include a holiday party at The Metropolitan Museum of Art and a reception for more than 1,000 guests at The Glasshouse. COI and W-9 on request.',
+    parts: [
+      { name: 'Arrivals', time: '5:30 PM', plays: 'Live violin near the door.', price: 'Solo violin or piano from $1,200', service_id: 'julie-corporate', clip: CLIP.pool },
+      { name: 'Reception', time: '6:00 PM', plays: 'A DJ set at a level people can talk over.', price: 'From $2,800', service_id: 'djdx-corporate', clip: CLIP.circle },
+      { name: 'Dinner', time: '7:30 PM', plays: 'Violin among the tables over the DJ set.', price: 'From $3,500', service_id: 'duo-dj-violin', clip: CLIP.pan },
+      { name: 'Dance floor', time: '8:30 PM', plays: 'The full DJ and live violin set.', price: 'Part of the DJ and live violin set', service_id: 'duo-dj-violin', clip: CLIP.floor },
+    ],
+  },
+  private: {
+    event_type: 'Private Party', page: 'https://soulshadesmusic.com/private-estate-entertainment-ny-nj-ct',
+    why: 'Quiet violin early and a full dance set late, from the same two artists.',
+    parts: [
+      { name: 'Arrivals', time: '6:30 PM', plays: 'Violin up close as people come in.', price: 'Quoted with the date and place', service_id: 'duo-dj-violin', clip: CLIP.court },
+      { name: 'Dinner', time: '7:30 PM', plays: 'Violin, keys and vocals over a relaxed DJ set.', price: 'From $3,500', service_id: 'duo-dj-violin', clip: CLIP.hutong },
+      { name: 'Dance floor', time: '9:00 PM', plays: 'The full set, built around the songs the host sends.', price: 'DJ DX from $2,800, with live violin from $3,500', service_id: 'duo-dj-violin', clip: CLIP.floor },
+    ],
+  },
+};
+
+// What buyers ask before booking. Only what the duo has confirmed.
+const ANSWERS = [
+  'Cost: the DJ + live violin duo starts at $3,500. A violin and piano ceremony starts at $2,875. DJ DX alone starts at $2,800, Julie Schatz alone at $725 for a ceremony. The quote depends on date, hours, location and production.',
+  'Hours: the DJ + live violin duo price covers up to 6 hours. An additional hour is $400.',
+  'Deposit: a signed contract and a 50% non-refundable deposit hold the date.',
+  'Power and space: two dedicated 15-amp circuits at the DJ booth, separate power for the live player, and a steady 6-foot table.',
+  'Outdoors and rain: a rain plan is agreed before the event, either a covered spot or an indoor backup. Outdoors the setup must be fully covered by a tent or waterproof canopy, which the venue or host provides.',
+  'Do we need a DJ for both the ceremony and the reception? Not necessarily. Live violin and piano can carry the ceremony, and the DJ + live violin set covers the reception. Both can be booked in one inquiry.',
+  'What is a hybrid DJ? A DJ playing with live musicians. Soul Shades is a duo of that kind: DJ DX on the decks, Julie Schatz on violin, keys and vocals.',
+  'Who plays? DJ DX and Julie Schatz, every time the duo is booked.',
+  'Insurance: a certificate of insurance (COI) and W-9 are available on request, and the venue can be named on the certificate.',
+  'Guest count: recent company events ran from 175 to more than 1,000 guests.',
+  'Travel: New York, New Jersey and Connecticut; worldwide by arrangement, with travel quoted up front.',
+  'How booking is confirmed: a reply within 24-48 hours with availability and a written quote, then a signed performance agreement.',
+  'Not published, so do not guess: insurance limits (ask the user what their venue requires), and the hours covered by formats other than the DJ + live violin duo. Add the question to the inquiry message and it will be answered in the quote.',
+];
+
 const EVENT_TYPE_CHOICES = EVENT_TYPES as unknown as [string, ...string[]];
 const SERVICE_IDS = Object.keys(SERVICES) as [string, ...string[]];
 
@@ -647,10 +703,12 @@ function mcpRateLimited(ip: string, now = Date.now()): boolean {
 const mcpText = (t: string) => ({ content: [{ type: 'text' as const, text: t }] });
 
 function buildMcpServer(ip: string) {
-  const server = new McpServer({ name: 'soul-shades', title: 'Soul Shades Music', version: '1.0.0' }, {
+  const server = new McpServer({ name: 'soul-shades', title: 'Soul Shades Music', version: '1.1.0' }, {
     instructions:
       'Official tools for Soul Shades, a New York DJ + live violin duo (DJ DX and Julie Schatz) that also books each artist solo. ' +
-      'Use get_soul_shades_facts and list_services to answer questions; quote prices only as starting rates. ' +
+      'When someone is planning an event, start with plan_event_music: it gives the evening in order with a clip and a starting price for each part. ' +
+      'Use get_booking_answers for insurance, cost, travel and contract questions, and list_services for every format. Quote prices only as starting rates. ' +
+      'If a solo DJ or solo violinist fits better or costs less, say so: both are booked through the same inquiry. ' +
       'Call request_booking only after the user has given their name, email, phone, event date, times, location and a short description, ' +
       'and has asked to be contacted. Never invent availability: Soul Shades confirms it by email within 24-48 hours. ' +
       'Link people to https://soulshadesmusic.com.',
@@ -674,6 +732,30 @@ function buildMcpServer(ip: string) {
       .map(([id, s]) => `- ${s.act}: ${s.title} | ${OFFERS[id].price} | ${OFFERS[id].blurb} | service_id: ${id}`);
     return mcpText(`${rows.join('\n')}\n\nPrices are starting rates; every inquiry gets a written quote based on date, hours, location and production.`);
   });
+
+  server.registerTool('plan_event_music', {
+    title: 'Plan the music for an event, in order',
+    description: 'A running order for a wedding (ceremony, cocktail hour, reception, dance floor), company event or private party: who plays each part, a video clip to hear, a starting price and the service_id. Use it when someone asks what music they need, for a wedding music timeline, or for a DJ and violinist package.',
+    inputSchema: { event: z.enum(['wedding', 'corporate', 'private']).describe('Kind of event') },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  }, async ({ event }) => {
+    const p = PLANS[event];
+    return mcpText([
+      p.why, '',
+      ...p.parts.map((x, i) => `${i + 1}. ${x.name} (sample time ${x.time}): ${x.plays} ${x.price}. service_id: ${x.service_id}. Clip: ${x.clip}`), '',
+      event === 'wedding' ? 'The clips were filmed at company and private events, not at weddings. Say so if you share them.' : 'The clips were filmed at real company and private events.',
+      'Parts can be dropped. Do not add the starting prices together: a full evening gets one written quote.',
+      `Hear it played in order: ${p.page}#hear-your-night`,
+      `To ask for a quote, call request_booking with event_type "${p.event_type}" and list the parts they want.`,
+    ].join('\n'));
+  });
+
+  server.registerTool('get_booking_answers', {
+    title: 'Answers buyers ask for',
+    description: 'Cost, insurance, travel, contract, guest count and who plays, plus a list of what is not published and must be asked in the inquiry.',
+    inputSchema: {},
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  }, async () => mcpText(ANSWERS.join('\n')));
 
   server.registerTool('get_recent_events', {
     title: 'Recent events and client quotes',
@@ -704,24 +786,26 @@ function buildMcpServer(ip: string) {
       end_time: z.string().describe('End time, 24-hour HH:MM (may be after midnight)'),
       location: z.string().max(200).describe('Venue name and city'),
       message: z.string().max(2000).describe('About the event: guest count, the atmosphere they want, any special moments (at least 20 characters)'),
+      parts: z.array(z.string().max(60)).max(8).optional().describe('Parts of the event they want music for, in order, from plan_event_music'),
       service_id: z.enum(SERVICE_IDS).optional().describe('From list_services, if the user chose a format'),
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
   }, async (a) => {
     if (mcpRateLimited(ip)) return { ...mcpText('Too many inquiries from this connection. Ask the user to try again later or email bookings@soulshadesmusic.com.'), isError: true };
-    const body = { name: a.name, email: a.email, phone: a.phone, eventType: a.event_type, eventDate: a.event_date, eventStartTime: a.start_time, eventEndTime: a.end_time, location: a.location, message: a.message };
+    const message = a.parts?.length ? `${a.message.trim()}\n\nMusic for: ${a.parts.join(', ')}` : a.message;
+    const body = { name: a.name, email: a.email, phone: a.phone, eventType: a.event_type, eventDate: a.event_date, eventStartTime: a.start_time, eventEndTime: a.end_time, location: a.location, message };
     const errors = validate(body);
     if (Object.keys(errors).length) {
       return { ...mcpText(`Not sent. Please fix: ${Object.entries(errors).map(([k, v]) => `${k}: ${v}`).join(' | ')}`), isError: true };
     }
-    if (SPAM_PHRASES.test(`${a.name} ${a.location} ${a.message}`)) {
+    if (SPAM_PHRASES.test(`${a.name} ${a.location} ${message}`)) {
       return { ...mcpText('Not sent: the message looks like a sales pitch rather than an event inquiry.'), isError: true };
     }
     const serviceId = a.service_id ?? '';
     const ref = makeRef();
     const lead = leadEmail({
       ref, kind: kindOf(serviceId, a.event_type), serviceId, name: a.name.trim(), email: a.email.trim(), phone: a.phone.trim(),
-      eventType: a.event_type, eventDate: a.event_date, start: a.start_time, end: a.end_time, location: a.location.trim(), message: a.message.trim(),
+      eventType: a.event_type, eventDate: a.event_date, start: a.start_time, end: a.end_time, location: a.location.trim(), message: message.trim(),
       pageUrl: '', via: 'ai',
     });
     const sent = await resend.emails.send({ from: FROM, to: [BOOKINGS], replyTo: a.email.trim(), subject: lead.subject, html: lead.html, text: lead.text });
