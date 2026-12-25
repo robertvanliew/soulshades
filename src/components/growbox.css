@@ -1,0 +1,15 @@
+/* The message box and the handle that opens it further (GrowBox.tsx). */
+.form-field .grow textarea { display: block; resize: none; min-height: 116px; border-bottom: 0; }
+.grow-handle {
+  display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-top: 1px solid rgba(255,255,255,0.22);
+  background: rgba(198,160,122,0.09); color: #E2C8AA; font: 500 15px/1.2 var(--font-body); cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.grow-handle svg { transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1); }
+.grow-handle:hover, .grow:focus-within .grow-handle { border-color: #C6A07A; }
+.grow-handle:hover { background: rgba(198,160,122,0.17); }
+.grow-handle:hover svg { transform: translateY(2px); }
+.grow-handle:active { background: rgba(198,160,122,0.26); }
+.grow-handle:active svg { transform: translateY(4px); }
+.grow-handle:focus-visible { outline: 2px solid #E2C8AA; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .grow-handle, .grow-handle svg { transition: none; } }

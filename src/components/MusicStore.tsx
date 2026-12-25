@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
 import type { Track } from '../catalog';
 import { useCart, CartPanel, CartFab } from './CartContext';
@@ -27,6 +27,9 @@ interface MusicStoreProps {
 }
 
 export default function MusicStore({ catalog, title = "Music Store", subTitle = "Music", shareType = 'soul-shades' }: MusicStoreProps) {
+  // Phones list the first few songs; a link to one song opens the whole list.
+  const [all, setAll] = useState(false);
+  useEffect(() => { if (window.location.hash.startsWith('#track-')) setAll(true); }, []);
   const [shareTrack, setShareTrack] = useState<Track | null>(null);
   const { cart, addToCart } = useCart();
   const { play, playingTrack, isPlaying } = usePlayer();
@@ -45,7 +48,7 @@ export default function MusicStore({ catalog, title = "Music Store", subTitle = 
 
           {/* A numbered list on hairlines. The number doubles as the play
               control, so each row has exactly one obvious thing to press. */}
-          <ol className="tl">
+          <ol className="tl" data-short={!all || undefined}>
             {catalog.map((track, idx) => {
               const isCurrent = playingId === track.id;
               const inCart = cart.some(t => t.id === track.id);
@@ -67,7 +70,7 @@ export default function MusicStore({ catalog, title = "Music Store", subTitle = 
                       <span className="tl-num-icon">{isCurrent && isPlaying ? <PauseGlyph /> : <PlayGlyph />}</span>
                     </span>
                     <span className="tl-text">
-                      <span className="tl-title">{track.title}</span>
+                      <span className="tl-title">{track.title}{track.note && <span className="tl-note">{track.note}</span>}</span>
                       <span className="tl-meta">
                         <span className="tl-artist">{track.artists}</span>
                         {track.album && <span>{track.album}</span>}
@@ -108,6 +111,7 @@ export default function MusicStore({ catalog, title = "Music Store", subTitle = 
               );
             })}
           </ol>
+          {!all && catalog.length > 5 && <button type="button" className="tl-all" onClick={() => setAll(true)}>Show all {catalog.length} songs</button>}
         </div>
       </section>
 

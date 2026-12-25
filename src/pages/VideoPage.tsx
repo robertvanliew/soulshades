@@ -97,7 +97,7 @@ function Clip({ slug }: { slug: MediaSlug }) {
         <div className="clip-text">
           <h1>{title}</h1>
           <p className="clip-when">{ev.date} · {ev.place}</p>
-          <KeyMoments moments={momentsOf(m.src)} current={moment} onPick={at => { seek.current?.(at); film.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }} />
+          <KeyMoments src={m.src} seconds={m.seconds!} moments={momentsOf(m.src)} current={moment} onPick={at => { seek.current?.(at); film.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }} />
           {m.story.map(p => <p key={p} className="clip-story">{p}</p>)}
 
           {m.people && (
@@ -121,6 +121,7 @@ function Clip({ slug }: { slug: MediaSlug }) {
             <div><dt>Date</dt><dd>{ev.date}</dd></div>
             <div><dt>Place</dt><dd>{ev.place}<br />{ev.area}</dd></div>
             <div><dt>Length</dt><dd>{m.seconds} seconds</dd></div>
+            {m.sound && <div><dt>Sound</dt><dd>{m.sound} <a href="/get-up">Hear Get Up</a></dd></div>}
             <div><dt>Credit</dt><dd>{creditOf(m)}</dd></div>
           </dl>
 

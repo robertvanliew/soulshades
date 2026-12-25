@@ -354,7 +354,7 @@
   .mx-visit-facts > div + div { border-top: 1px solid var(--mx-rule); }
 }
 
-.mx-release { padding: clamp(88px, 10vw, 140px) 0; background: var(--mx-stone); }
+.mx-release { padding: clamp(88px, 10vw, 140px) 0; background: var(--mx-stone); overflow: clip; } /* the gallery light stays on its own wall */
 .mx-release-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 6vw, 96px); }
 /* The cover hung under a gallery light: a pool of warm light on the stone
    above it, a soft shadow cast down the wall, and a few degrees of turn with
@@ -362,8 +362,8 @@
 .mx-release-art { position: relative; display: flex; flex-direction: column; align-items: flex-end; }
 .mx-release-art::before {
   content: ''; position: absolute; z-index: 0; pointer-events: none;
-  left: 50%; top: -18%; width: 130%; height: 90%; transform: translateX(-46%);
-  background: radial-gradient(ellipse 50% 55% at 50% 0%, rgba(255, 252, 244, 0.95), rgba(255, 252, 244, 0) 70%);
+  left: 50%; top: -17%; width: 124%; height: 60%; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(255, 252, 244, 0.95), rgba(255, 252, 244, 0.6) 45%, rgba(255, 252, 244, 0));
 }
 .mx-hang {
   --rx: 0deg; --ry: 0deg; --lx: 50%; --ly: 30%;
@@ -450,8 +450,11 @@
 /* ── What clients say ── */
 .mx-quotes { padding: clamp(88px, 10vw, 140px) 0; background: var(--mx-stone); }
 .mx-quotes-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: clamp(40px, 6vw, 96px); }
-.mx-quote-stage { margin-top: 32px; min-height: 300px; }
-.mx-quote { margin: 0; }
+.mx-quote-stage { display: grid; align-items: start; margin-top: 32px; }
+/* One leaves before the next arrives, so two quotes never overlap. */
+.mx-quote { grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; transition: opacity 0.3s ease, visibility 0s 0.3s; }
+.mx-quote[data-on] { visibility: visible; opacity: 1; transition: opacity 0.6s ease 0.3s, visibility 0s 0.3s; }
+@media (prefers-reduced-motion: reduce) { .mx-quote, .mx-quote[data-on], .mx-label, .mx-label[data-on] { transition: none; } }
 .mx-quote blockquote { margin: 0; font: 500 clamp(22.36px, 2.18vw, 32.68px)/1.28 var(--mx-display); font-stretch: 125%; color: var(--mx-ink); text-wrap: pretty; }
 .mx-quote figcaption { display: grid; gap: 2px; margin-top: 26px; padding-top: 14px; border-top: 2px solid var(--mx-gold); max-width: 420px; }
 .mx-quote-name { font-weight: 700; font-size: 15px; }
@@ -465,10 +468,16 @@
 .mx-round:active { transform: scale(0.95); }
 .mx-quote-count { margin-left: 8px; font-size: 14px; color: var(--mx-ink-3); font-variant-numeric: tabular-nums; }
 .mx-quote-photo { position: relative; margin: 0; }
-.mx-quote-photo::before { content: ''; display: block; aspect-ratio: 4 / 5; background: var(--mx-wall); }
-.mx-quote-photo img { position: absolute; inset: 0; width: 100%; height: calc(100% - 34px); object-fit: cover; }
-.mx-quote-photo::before { margin-bottom: 34px; }
-.mx-quote-photo figcaption { position: absolute; left: 0; bottom: 0; font-size: 13.5px; color: var(--mx-ink-2); }
+.mx-quote-pic { position: relative; aspect-ratio: 4 / 5; background: var(--mx-wall); overflow: hidden; }
+.mx-quote-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* The label beside a work: what, who, where and when, whose it is. */
+.mx-labels { display: grid; margin-top: 16px; }
+.mx-label { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.3s ease, visibility 0s 0.3s; display: grid; align-content: start; gap: 4px; padding-top: 14px; border-top: 1px solid var(--mx-ink); font-size: 15px; line-height: 1.45; color: var(--mx-ink-2); }
+.mx-label[data-on] { visibility: visible; opacity: 1; transition: opacity 0.6s ease 0.3s, visibility 0s 0.3s; }
+.mx-label strong { font-size: 18px; font-weight: 650; color: var(--mx-ink); }
+.mx-label-rights { font-size: 14px; }
+.mx-label-links { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.mx-label-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--mx-ink); }
 
 /* ── After hours: The Met at night ── */
 .mx-night { position: relative; display: grid; align-items: end; min-height: min(92svh, 980px); overflow: hidden; background: #0a0805; isolation: isolate; }
@@ -496,7 +505,6 @@
   .mx-release-art { align-items: center; }
   .mx-wall-cols { grid-template-columns: 1fr; gap: 18px; }
   .mx-quote-photo { order: -1; max-width: 520px; }
-  .mx-quote-stage { min-height: 0; }
 }
 @media (max-width: 640px) {
   .mx-portraits { grid-template-columns: 1fr; }
@@ -738,7 +746,36 @@
 .mx[data-sky='golden'], .mx[data-sky='dawn'] { --mx-wall: #fffaf2; --mx-stone: #f8efe2; }
 .mx[data-sky='dusk'] { --mx-wall: #f9f5ef; --mx-stone: #efe8de; }
 .mx[data-sky='night'] { --mx-wall: #f3efe8; --mx-stone: #e9e3d9; --mx-rule: #d8d1c5; }
-.mx-rail-sky { flex: none; margin: 0; text-align: right; font: 500 14px/1.4 var(--mx-sans); color: rgba(244,241,236,0.86); }
-.mx-rail-sky strong { display: block; font-weight: 650; color: #f4f1ec; }
-@media (max-width: 819px) { .mx-rail-sky span { display: none; } }
-@media (max-width: 599px) { .mx-rail-sky { position: absolute; right: var(--mx-pad); bottom: 100%; } }
+.mx[data-day] .mx-film-sky, .mx[data-day] .mx-galleries { transition-duration: 0.7s; }
+/* The shades: New York's sky in the lenses. Press to play a whole day. */
+.ny-now { flex: none; display: flex; align-items: center; gap: 16px; margin: 0; padding: 6px 0; border: 0; background: none; text-align: right; font: 500 14px/1.4 var(--mx-sans); color: rgba(244,241,236,0.9); cursor: pointer; text-shadow: 0 1px 10px rgba(10,8,5,0.55); }
+.ny-words { display: grid; }
+.ny-now strong { font-size: 15px; font-weight: 650; color: #f4f1ec; white-space: nowrap; }
+.ny-play { justify-self: end; font-weight: 600; color: #E2C8AA; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(226,200,170,0.5); }
+.ny-shades { flex: none; width: 146px; height: auto; overflow: visible; filter: drop-shadow(0 6px 14px rgba(10,8,5,0.5)); transition: transform 0.3s var(--ease-out); }
+.ny-glint { opacity: 0; }
+.ny-clouds { animation: nyDrift 16s ease-in-out infinite alternate; }
+.ny-rain { animation: nyFall 0.9s linear infinite; }
+.ny-snow { animation: nyFall 7s linear infinite; }
+@keyframes nyDrift { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+@keyframes nyFall { to { transform: translateY(44px); } }
+@keyframes nyGlint { from { opacity: 0.55; } to { opacity: 0.55; transform: translateX(156px); } }
+.ny-now:active .ny-shades { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .ny-now:hover .ny-glint { animation: nyGlint 0.8s cubic-bezier(0.23,1,0.32,1); } .ny-now:hover .ny-play { text-decoration-color: currentColor; } }
+@media (prefers-reduced-motion: reduce) { .ny-now .ny-shades * { animation: none !important; } }
+@media (max-width: 819px) { .ny-note { display: none; } }
+@media (max-width: 599px) { .ny-now { position: absolute; right: var(--mx-pad); bottom: 100%; gap: 12px; } .ny-shades { width: 104px; } .mx-film-body { padding-bottom: calc(122px + var(--plaque, 64px)); } }
+
+/* ── The phone: shorter, wider, swiped ── */
+.mx-wall-more, .tl-all { display: none; }
+@media (max-width: 819px) {
+  .mx-wall-cols[data-short] { display: none; }
+  .mx-wall-more { display: inline-flex; align-items: center; min-height: 48px; margin-top: 10px; padding: 0; border: 0; background: none; color: var(--mx-ink); font: 650 17px/1 var(--mx-sans); text-decoration: underline 2px var(--mx-gold); text-underline-offset: 7px; cursor: pointer; }
+  .tl[data-short] > li:nth-child(n+6) { display: none; }
+  .tl-all { display: block; width: 100%; min-height: 54px; margin-top: 18px; border: 1px solid rgba(244,241,236,0.4); border-radius: 2px; background: none; color: #f4f1ec; font: 650 16px/1 'Mona Sans', system-ui, sans-serif; cursor: pointer; }
+  .ss-page.mx :is(.mx-release, .mx-artists, .mx-quotes) { padding: 64px 0 !important; }
+  /* Two portraits side by side to swipe, the second always peeking in. */
+  .mx-portraits { display: flex; gap: 12px; margin-inline: calc(-1 * var(--mx-pad)); padding-inline: var(--mx-pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--mx-pad); scrollbar-width: none; }
+  .mx-portraits::-webkit-scrollbar { display: none; }
+  .mx-portrait { flex: 0 0 82%; scroll-snap-align: start; }
+}

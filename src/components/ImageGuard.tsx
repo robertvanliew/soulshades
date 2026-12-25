@@ -1,30 +1,32 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 
-/* No right-click menu, dragging or long-press save on photos and videos. It
-   stops casual saving only: a screenshot always works, and the files stay
-   public so Google Images can index them. Links, text and form fields keep
-   their normal menu: taking that away would annoy visitors for nothing. */
-const onMedia = (e: MouseEvent) => {
+/* No right-click menu, dragging or long-press save on photos and videos; a
+   notice says who owns the picture and how to get permission. It stops casual
+   saving only: a screenshot always works, and the files stay public so Google
+   Images can index them. Links, text and form fields keep their normal menu:
+   taking that away would annoy visitors for nothing. */
+const ProtectedNotice = lazy(() => import('./ProtectedNotice'));
+
+const mediaAt = (e: MouseEvent) => {
   const t = e.target as Element | null;
-  if (!t || t.closest?.('input, textarea, p a, figcaption a, .mv-panel')) return false;
-  return document.elementsFromPoint(e.clientX, e.clientY).some(el => el instanceof HTMLImageElement || el instanceof HTMLVideoElement);
+  if (!t || t.closest?.('input, textarea, p a, figcaption a, .mv-panel, .notice')) return null;
+  return document.elementsFromPoint(e.clientX, e.clientY).find((el): el is HTMLImageElement | HTMLVideoElement => el instanceof HTMLImageElement || el instanceof HTMLVideoElement) ?? null;
 };
 
 export default function ImageGuard() {
-  const [note, setNote] = useState(false);
+  const [on, setOn] = useState<{ file: string; video: boolean } | null>(null);
+  const close = useCallback(() => setOn(null), []);
   useEffect(() => {
-    let t = 0;
     const menu = (e: MouseEvent) => {
-      if (!onMedia(e)) return;
+      const el = mediaAt(e);
+      if (!el) return;
       e.preventDefault();
-      setNote(true);
-      clearTimeout(t);
-      t = window.setTimeout(() => setNote(false), 2800);
+      setOn({ file: el.currentSrc || el.src, video: el instanceof HTMLVideoElement });
     };
-    const drag = (e: DragEvent) => { if (onMedia(e)) e.preventDefault(); };
+    const drag = (e: DragEvent) => { if (mediaAt(e)) e.preventDefault(); };
     document.addEventListener('contextmenu', menu);
     document.addEventListener('dragstart', drag);
-    return () => { clearTimeout(t); document.removeEventListener('contextmenu', menu); document.removeEventListener('dragstart', drag); };
+    return () => { document.removeEventListener('contextmenu', menu); document.removeEventListener('dragstart', drag); };
   }, []);
-  return <p className="guard" role="status" data-on={note || undefined}>{note ? 'Our photos and videos are protected. Open one to share it or request a license.' : ''}</p>;
+  return on && <Suspense fallback={null}><ProtectedNotice {...on} onClose={close} /></Suspense>;
 }

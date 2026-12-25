@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { SpotifyIcon } from '../components/icons';
 import { LISTEN } from '../components/NewRelease';
+import NewYorkNow from './NewYorkNow';
 import type { Sky } from '../lib/newYorkSky';
 
 /* The opening is the work itself. The Get Up visualizer plays across the full
@@ -150,7 +151,7 @@ export default function HomeHero({ sky }: { sky: Sky | null }) {
                 </li>
               ))}
             </ol>
-            {sky && <p className="mx-rail-sky"><strong>New York, {sky.time}</strong><span>{sky.note}</span></p>}
+            {sky && <NewYorkNow sky={sky} />}
           </div>
         </div>
       </div>

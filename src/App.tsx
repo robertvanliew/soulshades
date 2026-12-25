@@ -67,7 +67,7 @@ const SEO = {
 
 export default function App() {
   useScrollReveal();
-  const sky = useNewYorkSky();
+  const { sky, light, playing } = useNewYorkSky();
   // Start from the built-in catalog so the store is never an empty list while
   // the saved order/visibility loads; the fetched version replaces it.
   const [allTracks, setAllTracks] = useState<Track[]>(() => [...defaultCatalog].sort((a, b) => a.order - b.order));
@@ -88,7 +88,7 @@ export default function App() {
   const catalog = allTracks.filter(t => t.visible);
 
   return (
-    <div className="ss-page mx" data-sky={sky?.phase}>
+    <div className="ss-page mx" data-sky={light} data-day={playing ? '' : undefined}>
       <Helmet>
         <title>{SEO.title}</title>
         <meta name="description" content={SEO.description} />
@@ -114,20 +114,21 @@ export default function App() {
           "name": "Soul Shades: Originals, Blends & Remixes",
           "url": "https://soulshadesmusic.com/",
           "itemListElement": [
-            {"@type": "ListItem", "position": 1,  "item": {"@type": "MusicRecording", "name": "Wait For Me",                          "datePublished": "2025", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
-            {"@type": "ListItem", "position": 2,  "item": {"@type": "MusicRecording", "name": "Beyond Your Mind",                     "datePublished": "2025", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
-            {"@type": "ListItem", "position": 3,  "item": {"@type": "MusicRecording", "name": "Kiss Of Life",                         "datePublished": "2025", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
-            {"@type": "ListItem", "position": 4,  "item": {"@type": "MusicRecording", "name": "Buzz In London",                       "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
-            {"@type": "ListItem", "position": 5,  "item": {"@type": "MusicRecording", "name": "Always On Time x Fired Up",            "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
-            {"@type": "ListItem", "position": 6,  "item": {"@type": "MusicRecording", "name": "Be Honest x Everything",               "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
-            {"@type": "ListItem", "position": 7,  "item": {"@type": "MusicRecording", "name": "Cola x Vivrant Thing",                 "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
-            {"@type": "ListItem", "position": 8,  "item": {"@type": "MusicRecording", "name": "Hannah x Everybody Everybody",         "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
-            {"@type": "ListItem", "position": 9,  "item": {"@type": "MusicRecording", "name": "Money Talks (Dirty Cash) x RIZZ",      "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
-            {"@type": "ListItem", "position": 10, "item": {"@type": "MusicRecording", "name": "Rock The Boat x You Are The One",      "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
-            {"@type": "ListItem", "position": 11, "item": {"@type": "MusicRecording", "name": "Streets x Rapture III x Violin",       "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
-            {"@type": "ListItem", "position": 12, "item": {"@type": "MusicRecording", "name": "The Way You x Everybody x Never x Beso","datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
-            {"@type": "ListItem", "position": 13, "item": {"@type": "MusicRecording", "name": "Unthinkable x Life Gets Hard",         "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
-            {"@type": "ListItem", "position": 14, "item": {"@type": "MusicRecording", "name": "Addicted x Give Me The Night",         "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}}
+            {"@type": "ListItem", "position": 1, "item": {"@type": "MusicRecording", "name": "Buzz In London",                       "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
+            {"@type": "ListItem", "position": 2, "item": {"@type": "MusicRecording", "name": "Get Up",                       "datePublished": "2026-12-18", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
+            {"@type": "ListItem", "position": 3, "item": {"@type": "MusicRecording", "name": "Wait For Me",                          "datePublished": "2025", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
+            {"@type": "ListItem", "position": 4, "item": {"@type": "MusicRecording", "name": "Beyond Your Mind",                     "datePublished": "2025", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
+            {"@type": "ListItem", "position": 5, "item": {"@type": "MusicRecording", "name": "Kiss Of Life",                         "datePublished": "2025", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
+            {"@type": "ListItem", "position": 6, "item": {"@type": "MusicRecording", "name": "Always On Time x Fired Up",            "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
+            {"@type": "ListItem", "position": 7, "item": {"@type": "MusicRecording", "name": "Be Honest x Everything",               "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
+            {"@type": "ListItem", "position": 8, "item": {"@type": "MusicRecording", "name": "Cola x Vivrant Thing",                 "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
+            {"@type": "ListItem", "position": 9, "item": {"@type": "MusicRecording", "name": "Hannah x Everybody Everybody",         "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
+            {"@type": "ListItem", "position": 10, "item": {"@type": "MusicRecording", "name": "Money Talks (Dirty Cash) x RIZZ",      "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
+            {"@type": "ListItem", "position": 11, "item": {"@type": "MusicRecording", "name": "Rock The Boat x You Are The One",      "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
+            {"@type": "ListItem", "position": 12, "item": {"@type": "MusicRecording", "name": "Streets x Rapture III x Violin",       "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
+            {"@type": "ListItem", "position": 13, "item": {"@type": "MusicRecording", "name": "The Way You x Everybody x Never x Beso","datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
+            {"@type": "ListItem", "position": 14, "item": {"@type": "MusicRecording", "name": "Unthinkable x Life Gets Hard",         "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}},
+            {"@type": "ListItem", "position": 15, "item": {"@type": "MusicRecording", "name": "Addicted x Give Me The Night",         "datePublished": "2024", "byArtist": {"@id": "https://soulshadesmusic.com/#soulshades"}}}
           ]
         }`}</script>
       </Helmet>

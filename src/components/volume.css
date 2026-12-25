@@ -1,0 +1,18 @@
+/* The sound button and its fader (VolumeMeter.tsx). */
+.vol { --vol-font: 'Mona Sans', system-ui, sans-serif; position: relative; flex: none; pointer-events: auto; }
+.vol-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: #f4f1ec; cursor: pointer; transition: background-color 0.2s; }
+.vol-bars { position: relative; display: flex; align-items: flex-end; gap: 3px; height: 22px; }
+.vol-bars i { width: 3.5px; height: 100%; background: #E3BE86; transform: scaleY(0.6); transform-origin: bottom; }
+.vol[data-muted] .vol-bars i { background: rgba(244,241,236,0.6); }
+.vol[data-muted] .vol-bars::after { content: ''; position: absolute; left: -4px; right: -4px; top: 10px; height: 2px; background: #f4f1ec; transform: rotate(-42deg); }
+.vol-panel { position: absolute; right: -8px; bottom: calc(100% + 8px); z-index: 6; display: grid; justify-items: center; gap: 10px; width: 76px; padding: 12px 0 4px; border-radius: 2px; background: rgba(15,11,7,0.94); color: #f4f1ec; }
+.vol-now { font: 600 17px/1 var(--vol-font); }
+.vol-fader { position: relative; display: flex; flex-direction: column-reverse; gap: 3px; width: 44px; height: 128px; }
+.vol-fader i { flex: 1; background: rgba(244,241,236,0.16); }
+.vol-fader i[data-set] { background: rgba(244,241,236,0.46); }
+.vol-fader i[data-lit='on'], .vol-fader i[data-lit='peak'] { background: #E3BE86; }
+.vol-fader input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; writing-mode: vertical-lr; direction: rtl; cursor: ns-resize; touch-action: none; }
+.vol-fader:has(input:focus-visible) { outline: 2px solid #C6A07A; outline-offset: 4px; }
+.vol-mute { min-height: 44px; width: 100%; padding: 0; border: 0; background: none; color: #f4f1ec; font: 600 14px/1 var(--vol-font); cursor: pointer; }
+.vol :is(button):focus-visible { outline: 2px solid #C6A07A; outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .vol-btn:hover { background: rgba(244,241,236,0.16); } .vol-mute:hover { color: #E3BE86; } }

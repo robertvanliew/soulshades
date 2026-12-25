@@ -50,6 +50,7 @@ export function CoverArt() {
     <div className="nr-art">
       <img
         className="nr-cover"
+        loading="lazy"
         {...responsive(COVER, '(min-width: 901px) 440px, 90vw')}
         alt="Cover art for Get Up by Soul Shades: a blue New York skyline under a burst of orange light"
         width={1500}

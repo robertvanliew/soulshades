@@ -255,6 +255,38 @@ Square edges, hairline rows, no boxes, no pills. TikTok shows one lead clip with
 
 ## Hear your night and the New York sky
 
-- **Hear your night** (`HearYourNight.tsx`, `night.css`, `data/nights.ts`): a wedding, company event or private party played in order. Two video elements fade into each other over 1.6 seconds, a clock runs through the evening, and the section background is the sky at that time, always dark enough for light text. Every part sits under its own stretch of the sound wave, with who plays, a starting price and an include box. The kept parts go into the booking form. The caption always says the clips are not from weddings.
+- **Hear your night** (`HearYourNight.tsx`, `night.css`, `data/nights.ts`): a wedding, company event or private party played in order. Two video elements take turns. The sounds cross over 1.6 seconds; halfway, on one frame, the picture, name, clock, wave and card all change together, and only once the next clip has a picture to show, a clock runs through the evening, and the section background is the sky at that time, always dark enough for light text. Every part sits under its own stretch of the sound wave, with who plays, a starting price and an include box. The kept parts go into the booking form. The caption always says the clips are not from weddings.
 - **New York sky** (`lib/newYorkSky.ts`): the home film and walls take the light of the hour in New York, worked out from the sun's position. Walls stay light at every hour. Add `?sky=21:00` to check a time.
 - Keep the font family in a variable when `font-stretch` follows: written out, the build folds the width into the shorthand and the browser drops the whole rule.
+
+## Speed, notices and small instruments
+
+- **First paint comes first.** Styles, then the opening picture, then code. The saved page only lays out what is near the screen (`#root[data-saved]`), scripts are asked for after the stylesheet, and the booking form's code comes last. Fonts are our own files in `public/fonts/`. Never add a stylesheet, font or script from another company to the first screen.
+- **Client quotes.** One quote fades out, then the next fades in with its photo label. The letters never move, are never typed out, and nothing on the page shifts. They can be stopped, they wait under a resting pointer, and with reduced motion they only change when asked.
+- **Photo label.** Event, who is playing, place and date, credit, rights, then "About this photo" and "License this photo". No licence link on a photo we don't hold the rights to, and no guessed credit.
+- **The notice.** Right-clicking a photo or video opens a black-on-white public notice: ruled, wide heavy title, facts in rows. No seal, eagle or agency name. Links, text and form fields keep the normal menu.
+- **The handle.** A message box shows a full-width "Drag down for more room" handle under it. Drag, tap or arrow keys; the box also grows with the text.
+- **The shades.** Beside the New York time (`home/NewYorkNow.tsx`): a pair of sunglasses with New York's sky in the lenses. The frame is clear crystal (`public/shades-crystal.webp`), light-traced from a 3D model of the shades so the page shows through it; its holes match the `LENS` path in both files, so change them together. The sun crosses them from sunrise to sunset, the moon has tonight's real shape, windows light up after dark, and temperature, cloud, rain and snow are Central Park's latest reading (`api/weather.ts`, National Weather Service, kept ten minutes, nothing about the visitor sent). No reading, no number. Pressing them plays 24 hours of light over the whole page in 14 seconds. The only other place is the shades rail.
+
+### The phone (up to 819px)
+
+- **The dock.** Menu, the page as a wave, and Book sit under the thumb once the opening screen has passed. Gold is what has been read; sliding along it travels and names each section. The top bar steps aside. It hides at the booking form, while typing and while the mini player is out.
+- **Swipe, don't stack.** Rows of like things (parts of a night, portraits, key moments) are swiped, with the next one always peeking in. Long text and long lists open on request.
+- **The shades rail** (`components/ShadesRail.tsx`). The scroll bar for a swiped row: a pair of clear crystal shades on a line, with the picture in view in the lenses and the next one sliding in as you drag. The name in view and a button to the next sit under it. It hides when the whole row fits.
+- **Covers.** A video always has its cover picture behind it until it is really moving. Phones draw nothing for a video that has not played.
+
+### Sound as the instrument
+
+- **Volume meter.** The sound button is four live bars (low notes to high), which open a stepped fader lit by the music. One volume for every player. iPhones don't let a page set volume, so there the button only mutes.
+- **The wave as scroll bar.** Under key moments, the gold stretch is the part of the film in view, so it widens over long scenes and narrows over quick ones.
+- **Mixed soundtracks are labelled.** If a clip's sound isn't all from the night, `sound` in `data/media.ts` says what it is and every record shows it.
+
+## The calendar
+
+One calendar everywhere, phones included (`src/components/Pick.tsx`, `pick.css`). Three ways to a date, all in view:
+
+- **Type it.** With the field focused, plain words move the calendar as they are typed: "second Saturday in June", "in 8 weeks", "New Year's Eve 2028" (`src/lib/dateWords.ts`). Enter accepts only a real, bookable day.
+- **Slide it.** Every bookable month is one bar, as tall as New York's sunset is late. The years read as waves.
+- **Open the title.** Year buttons over twelve months.
+
+Under the days, one evening from 4 PM to midnight in its real light, with the sunset time. Holidays get a dot. The calendar never says a date is free: only a reply from us does. Always six rows, so nothing jumps. No `tabular-nums` (slashed zeros).

@@ -1,3 +1,4 @@
+import GrowBox from './GrowBox';
 import { useId, useRef, useState, type FormEvent } from 'react';
 import { LIMITS, suggestEmail, validateField, type FieldKey, type InquiryInput } from '../lib/inquiryRules';
 import Turnstile, { TURNSTILE_SITE_KEY, type TurnstileHandle } from './Turnstile';
@@ -127,7 +128,7 @@ export default function MessageForm({ topic, initialMessage = '' }: { topic: Top
       </div>
       <div className="form-field">
         <label htmlFor={`${uid}-message`}>Message</label>
-        <textarea {...props('message')} rows={6} maxLength={LIMITS.message.max} onChange={e => set('message', e.target.value)} />
+        <GrowBox {...props('message')} rows={6} maxLength={LIMITS.message.max} onChange={e => set('message', e.target.value)} />
         {err('message')}
       </div>
       <Turnstile ref={turnstile} onToken={setToken} onUnavailable={() => setBotCheckDown(true)} />

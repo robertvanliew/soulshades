@@ -72,7 +72,12 @@ function StatCard({ s, n, progress, still }: { s: Stat; n: number; progress: Mot
   );
 }
 
-export const QUOTES = [
+/** `when` and `credit` are for photos without a record of their own in data/media.ts. */
+type Quote = { text: string; name: string; org: string; photo: string; photoAlt: string; focus: string; event: string; shows: string; when: { name: string; date: string; place: string }; credit?: string };
+const MET = { name: 'Baron Capital’s holiday party', date: 'December 16, 2026', place: 'The Metropolitan Museum of Art' };
+const HUTONG = { name: 'Private event at Hutong NYC', date: 'November 21, 2026', place: 'Bloomberg Tower' };
+const NAUTA = { name: 'NautaDutilh reception', date: 'June 2, 2026', place: '620 Loft & Garden, Rockefeller Center' };
+export const QUOTES: Quote[] = [
   {
     // From Camille's email of December 21, 2026. "Our client" replaces "He".
     text: '[Our client] said you were the perfect fit for The Met and made a point of mentioning how lovely you both were and how sharp you looked.',
@@ -82,6 +87,8 @@ export const QUOTES = [
     photoAlt: 'Julie Schatz playing violin beside DJ DX at a white DJ booth under the Tiffany loggia at The Met',
     focus: '36% 50%',
     event: 'Holiday party · The Met',
+    shows: 'Julie Schatz, violin, and DJ DX at the booth under the Tiffany loggia',
+    when: MET,
   },
   {
     // From the host's thank-you email. The Hutong client is never named.
@@ -92,6 +99,8 @@ export const QUOTES = [
     photoAlt: 'DJ DX behind a glowing violet DJ booth with speakers and a keyboard, beside tall windows at Hutong in Bloomberg Tower, New York',
     focus: '50% 55%',
     event: 'Private event · Hutong NYC',
+    shows: 'DJ DX at the booth, before live violin joined the set',
+    when: HUTONG,
   },
   {
     text: "The music was just perfect and the vibe was great. I love the uniqueness of keyboard and violin together with DJing — I don't think there are a lot of DJs who come with this built into the duo.",
@@ -101,6 +110,9 @@ export const QUOTES = [
     photoAlt: 'Julie Schatz playing violin beside the keyboard and DJ booth at NautaDutilh’s reception, 620 Loft & Garden rooftop, New York',
     focus: '50% 78%',
     event: 'NautaDutilh reception · 620 Loft & Garden',
+    shows: 'Julie Schatz, violin, beside the keyboard and DJ booth',
+    when: NAUTA,
+    credit: 'DJ DX / Soul Shades',
   },
   {
     text: "Your performance set the tone for our event, and the addition of the violin amplified our guests' experience and made the evening memorable.",
@@ -110,6 +122,8 @@ export const QUOTES = [
     photoAlt: 'DJ DX in sunglasses and headphones beside his booth and keyboard on the 620 Loft & Garden rooftop, St. Patrick’s Cathedral behind',
     focus: '58% 62%',
     event: 'NautaDutilh reception · 620 Loft & Garden',
+    shows: 'DJ DX on the rooftop, St. Patrick’s Cathedral behind',
+    when: NAUTA,
   },
   {
     // DJ DX played this one without Julie, so the card says so.
@@ -120,6 +134,8 @@ export const QUOTES = [
     photoAlt: 'DJ DX in a plaid shirt and headphones mixing at a white booth, brass pendant lamps above and glass walls onto the Midtown skyline',
     focus: '50% 50%',
     event: 'LS Power reception · Midtown Manhattan',
+    shows: 'DJ DX at the decks, a solo booking',
+    when: { name: 'LS Power office reception', date: 'September 2026', place: 'Midtown Manhattan' },
   },
 ];
 

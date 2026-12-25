@@ -1,5 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo+Black&family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Playfair+Display:wght@900&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Mona+Sans:wdth,wght@75..125,200..900&display=swap');
 @import "tailwindcss";
+
+/* The saved page (scripts/prerender.mjs) lays out only what is near the screen,
+   so a phone shows the top at once. The app takes the mark off as it starts. */
+#root[data-saved] :is(section, footer) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
 /* ─── TOKENS ───────────────────────────────────────── */
 :root {
@@ -4240,6 +4243,7 @@ html { scroll-padding-top: 92px; }
   text-overflow: ellipsis;
   color: var(--text-1);
 }
+.tl-note { margin-left: 10px; font-size: 13px; font-weight: 600; color: #E2C8AA; white-space: nowrap; }
 .tl-meta { font-size: 12.5px; color: var(--text-3); }
 .tl-artist { font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; }
 .tl-meta > span + span::before { content: '·'; margin: 0 0.45em; }

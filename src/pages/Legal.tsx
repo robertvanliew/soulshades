@@ -123,7 +123,6 @@ const PRIVACY: Section[] = [
           <li><strong>ImprovMX and Google (Gmail)</strong>: receive and store email sent to our addresses.</li>
           <li><strong>Stripe</strong>: payment processing for the music store. See <Ext href="https://stripe.com/privacy">Stripe’s Privacy Policy</Ext>.</li>
           <li><strong>Cloudflare</strong>: stores purchased audio files and delivers time-limited download links. Where enabled, Cloudflare Turnstile checks that form submissions come from a person rather than a bot.</li>
-          <li><strong>Google Fonts</strong>: serves the site’s typefaces; your browser requests them from Google.</li>
         </ul>
         <p>Videos on the site are embedded from <strong>YouTube</strong> and <strong>TikTok</strong>, and some films play directly from our own site. On our home page, the TikTok player connects to TikTok when you scroll to the TikTok section, before you press play. The YouTube player there loads only when you choose a YouTube film. Other pages may connect to YouTube when a video player comes into view. When you play an embedded video or follow a link to another service, that service’s own privacy policy applies.</p>
       </>

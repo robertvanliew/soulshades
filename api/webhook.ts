@@ -42,6 +42,7 @@ const TRACKS: Record<string, { title: string; file: string }> = {
   '112': { title: 'The Way You x Everybody x Never x Beso', file: 'Soul Shades DJ Mixes/Soul Shades - The Way You  x Everybody  x Never x Beso by (DJ DX & Julie Schatz).wav' },
   '113': { title: 'Unthinkable x Life Gets Hard', file: 'Soul Shades DJ Mixes/Soul Shades - Unthinkable x Life Gets Hard by (DJ DX & Julie Schatz).wav' },
   '114': { title: 'Addicted x Give Me The Night', file: "Soul Shades DJ Mixes/Soul Shades - 'Addicted' Chainsmokers x 'Give me the night' (Remix).wav" },
+  '115': { title: 'Get Up', file: 'Soul Shades DJ Mixes/Soul Shades, DJ DX, Julie Schatz - Get Up.mp3' },
 };
 
 // Set in Vercel. The DJ DX site sells the same files from its bucket

@@ -44,11 +44,51 @@
 .pick-panel .pick-title { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 12px; font-size: 18px; font-weight: 600; font-stretch: 114%; letter-spacing: -0.02em; }
 .pick-week { display: grid; grid-template-columns: repeat(7, 1fr); }
 .pick-days span { padding: 6px 0; text-align: center; font-size: 14px; font-weight: 500; color: var(--soft); }
-.pick-day { height: 42px; display: grid; place-items: center; border-radius: 2px; font-variant-numeric: tabular-nums; cursor: pointer; }
+.pick-day { height: 42px; display: grid; place-items: center; border-radius: 2px; position: relative; cursor: pointer; }
 .pick-day.is-at { box-shadow: inset 0 0 0 1.5px var(--mark); }
 .pick-panel :is(.pick-day, .pick-months button).is-chosen { background: #C6A07A; color: #171513; font-weight: 650; }
 .pick-day.is-off { color: var(--soft); opacity: 0.45; cursor: default; }
 .pick-months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .pick-panel .pick-months button { height: 58px; }
-.pick-panel :is(.pick-day:not(.is-off), button:not(:disabled)):hover { background: #C6A07A; color: #171513; }
-@media (prefers-reduced-motion: reduce) { .pick-panel { animation: none; } .pick-arrow { transition: none; } }
+/* A day under the pointer is outlined; only the chosen one is filled. */
+.pick-panel :is(.pick-day:not(.is-off, .is-chosen), .pick-months button:not(:disabled, .is-chosen)):hover { background: rgba(198,160,122,0.18); box-shadow: inset 0 0 0 1.5px #C6A07A; }
+.pick-panel :is(.pick-turn, .pick-title):not(:disabled):hover { color: var(--mark); }
+/* Type a date in plain words */
+.pick-panel p { margin: 0; }
+.pick-panel .pick-say { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-bottom: 14px; padding: 0 12px; border: 1px solid var(--line); border-radius: 2px; background: color-mix(in srgb, var(--ink) 4%, transparent); font-size: 15px; color: var(--soft); cursor: text; }
+.pick-panel .pick-say[data-on] { border-color: var(--mark); }
+.pick-say svg { flex: none; width: 18px; height: 18px; color: var(--mark); }
+.pick-say strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; font-size: 17px; font-weight: 600; color: var(--ink); }
+.pick-say u { flex: none; width: 2px; height: 20px; margin: 0 -8px 0 -2px; background: var(--mark); animation: pickBlink 1.1s steps(1) infinite; }
+.pick-say[data-on] u { margin: 0 0 0 -8px; }
+.pick-say em { flex: none; margin-left: auto; font-style: normal; font-weight: 600; color: var(--mark); }
+@keyframes pickBlink { 50% { opacity: 0; } }
+/* Every month we book: height is how late the sun sets */
+.pick-wave { display: flex; align-items: flex-end; height: 46px; cursor: ew-resize; touch-action: none; }
+.pick-wave i { flex: 1; border: solid transparent; border-width: 0 1.5px; background: var(--ink) padding-box; opacity: 0.26; transition: opacity 0.15s; }
+.pick-wave:hover i { opacity: 0.4; }
+.pick-wave i[data-on] { background-color: var(--mark); opacity: 1; }
+.pick-years p { position: relative; height: 20px; margin: 5px 0 8px; font-size: 14px; line-height: 20px; color: var(--soft); }
+.pick-years p span { position: absolute; padding-left: 1.5px; }
+.pick-day[data-holiday]::after { content: ''; position: absolute; left: 50%; bottom: 5px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--mark); }
+.pick-day[data-holiday].is-chosen::after { background: #171513; }
+.pick-gap { height: 42px; }
+.pick-grid[data-dir='on'] { --slide: 18px; animation: pickSlide 0.2s cubic-bezier(0.23,1,0.32,1); }
+.pick-grid[data-dir='back'] { --slide: -18px; animation: pickSlide 0.2s cubic-bezier(0.23,1,0.32,1); }
+@keyframes pickSlide { from { opacity: 0; transform: translateX(var(--slide)); } }
+.pick-year { display: flex; gap: 6px; margin: 4px 0 10px; }
+.pick-panel .pick-year button { flex: 1; min-height: 44px; border: 1px solid var(--line); font-size: 16px; }
+.pick-panel .pick-year button[aria-pressed='true'] { border-color: var(--mark); color: var(--mark); font-weight: 650; }
+/* What that evening looks like */
+.pick-eve { margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.pick-panel .pick-eve-day { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: var(--soft); }
+.pick-eve-day strong { font-weight: 650; color: var(--ink); }
+.pick-sky { position: relative; height: 26px; margin-top: 10px; background: linear-gradient(to right, #F0D3A2, #E3A861 calc(var(--set) - 9%), #B9653A var(--set), #4a3140 calc(var(--set) + 8%), #15131c calc(var(--set) + 20%)); }
+.pick-sky i { position: absolute; top: -4px; bottom: -4px; left: var(--set); width: 2px; background: var(--ink); transition: left 0.25s cubic-bezier(0.23,1,0.32,1); }
+.pick-panel .pick-hours { display: flex; justify-content: space-between; margin-top: 6px; font-size: 14px; color: var(--soft); }
+.pick-panel .pick-eve-note { min-height: 42px; margin-top: 8px; font-size: 15px; line-height: 1.4; }
+.pick-eve-note b { font-weight: 650; color: var(--mark); }
+.pick-panel .pick-done { width: 100%; min-height: 50px; margin-top: 8px; background: var(--ink); color: var(--bg); font-weight: 650; }
+.pick-panel.pick-cal { max-height: calc(100vh - 16px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+@media (max-height: 780px) { .pick-panel .pick-say { min-height: 42px; margin-bottom: 10px; } .pick-day, .pick-gap { height: 34px; } .pick-wave { height: 34px; } .pick-panel .pick-hours { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pick-grid[data-dir], .pick-say u { animation: none; } .pick-sky i { transition: none; } .pick-panel { animation: none; } .pick-arrow { transition: none; } }

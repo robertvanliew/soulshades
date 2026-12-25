@@ -1,0 +1,15 @@
+/* The strip of key moments and its scroll bar, which is the film's own sound (KeyMoments.tsx). */
+.km ol { position: relative; }
+.km-scroll { margin-top: 22px; }
+.km-wave { position: relative; height: 64px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.km-wave:active { cursor: grabbing; }
+.km-wave .bars { inset: 12px 0 18px; }
+.km-wave .bars span { fill: rgba(244,241,236,0.34); }
+.km-wave .bars .bars-done { fill: #E3BE86; transform: scaleY(1.45); }
+/* The two ends of the stretch in view. */
+.km-wave::before { content: ''; position: absolute; top: 2px; bottom: 8px; left: var(--from); right: calc(100% - var(--to)); border: solid #f4f1ec; border-width: 0 2px; pointer-events: none; }
+.km-dot { position: absolute; bottom: 0; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: rgba(244,241,236,0.6); pointer-events: none; }
+.km-dot:first-of-type { margin-left: 0; }
+.km-dot[data-on] { background: #E3BE86; transform: scale(1.5); }
+.ss-page.pg .page-main .km .km-range { margin: 10px 0 0; font-size: 15px; line-height: 1.4; color: var(--text-1); }
+.km-wave:focus-visible { outline: 2px solid #C6A07A; outline-offset: 6px; }

@@ -203,7 +203,7 @@ function Body() {
         <div className="gu-cover"><CoverArt /></div>
       </header>
 
-      <KeyMoments moments={momentsOf(GET_UP_FILM.src)} current={moment} onPick={at => { seek.current?.(at); document.getElementById('watch')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }} />
+      <KeyMoments src={GET_UP_FILM.src} seconds={GET_UP_FILM.seconds} moments={momentsOf(GET_UP_FILM.src)} current={moment} onPick={at => { seek.current?.(at); document.getElementById('watch')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }} />
 
       <section className="sp-block" id="listen" aria-labelledby="gu-listen-h">
         <h2 id="gu-listen-h" className="sp-h2">Listen</h2>

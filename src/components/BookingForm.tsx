@@ -1,3 +1,4 @@
+import GrowBox from './GrowBox';
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { SERVICE_OPTIONS, serviceLabel } from '../data/roster';
 import {
@@ -169,7 +170,8 @@ export default function BookingForm({ autoFocus = false, initialService = '', in
     id: id(k),
     'aria-invalid': errors[k] ? true : undefined,
     'aria-describedby': [errors[k] ? id(`${k}-err`) : '', id(`${k}-hint`)].filter(Boolean).join(' ') || undefined,
-    onBlur: () => blur(k),
+    // An empty field stays quiet until Send: an error here would move the form under the next tap.
+    onBlur: () => { if (String(fields[k]).trim() || errors[k]) blur(k); },
   });
 
   // Called, not rendered as a component: one made here would be new each time,
@@ -314,7 +316,7 @@ export default function BookingForm({ autoFocus = false, initialService = '', in
 
       <div className="form-field">
         <label htmlFor={id('message')}>Tell us about your event <Optional /></label>
-        <textarea {...fieldProps('message')} placeholder="Guest count, the atmosphere you want, any special moments or requests…" maxLength={LIMITS.message.max} value={fields.message} onChange={e => set('message', e.target.value)} />
+        <GrowBox {...fieldProps('message')} placeholder="Guest count, the atmosphere you want, any special moments or requests…" maxLength={LIMITS.message.max} value={fields.message} onChange={e => set('message', e.target.value)} />
         {err('message')}
         {msgLen > LIMITS.message.max * 0.8 && (
           <p className="field-hint field-count" id={id('message-hint')} aria-live="polite">{msgLen.toLocaleString()} / {LIMITS.message.max.toLocaleString()}</p>

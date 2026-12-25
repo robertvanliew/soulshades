@@ -94,6 +94,12 @@
   .film-time { font-size: 13px; }
 }
 @container picture (max-width: 300px) { .film-time { display: none; } }
+/* A very small picture keeps what matters: play, and a wave you can still use. */
+@container picture (max-width: 230px) {
+  .film-full, .film-bar .vol, .film .film-now { display: none; }
+  .film-mark { top: 10px; left: 10px; font-size: 18px; }
+  .film-tick { display: none; }
+}
 /* The small silent loops: the same bars, low in the picture. */
 .loop-bars { inset: auto 14px 42px; height: 28px; filter: drop-shadow(0 1px 5px rgba(10,8,5,0.6)); }
 .pf-pic .loop-bars { inset: auto 12px 12px 78px; }

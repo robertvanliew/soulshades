@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useBookingDialog } from './BookingDialog';
 import { NAV_GROUPS } from './navMenu';
+import Dock from './Dock';
 
 const EXIT_MS = 260;
 const HOVER_OPEN_MS = 120;
@@ -191,6 +192,11 @@ export default function SiteNav({ home = true }: { home?: boolean }) {
           <span className={`nav-ham-line${open ? ' nav-ham-line--open' : ''}`} />
         </button>
       </nav>
+
+      <Dock
+        onMenu={() => setOpen(true)}
+        onBook={() => book()}
+      />
 
       {/* Mobile drawer */}
       {(open || closing) && (

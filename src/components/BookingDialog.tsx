@@ -1,7 +1,10 @@
-import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react';
+import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import BookingForm from './BookingForm';
 import MessageForm, { TOPICS, type Topic } from './MessageForm';
+
+/* The form's code comes after the page is up, so it never holds the page back. */
+const loadForm = () => import('./BookingForm');
+const BookingForm = lazy(loadForm);
 
 export const BOOKING_EMAIL = 'bookings@soulshadesmusic.com';
 
@@ -29,6 +32,10 @@ export function BookingDialogProvider({ children }: { children: ReactNode }) {
     write: (topic, message = '') => show({ mode: 'message', topic, message }),
   }));
   const booking = view.mode === 'booking';
+  useEffect(() => {
+    const t = setTimeout(loadForm, 2500);
+    return () => clearTimeout(t);
+  }, []);
 
   return (
     <Ctx.Provider value={ctx}>
@@ -63,7 +70,7 @@ export function BookingDialogProvider({ children }: { children: ReactNode }) {
               </Dialog.Close>
             </div>
             {booking
-              ? <BookingForm autoFocus key={`${view.service}|${view.eventType ?? ''}|${view.eventDate ?? ''}|${view.message ?? ''}`} initialService={view.service} initialEventType={view.eventType} initialEventDate={view.eventDate} initialMessage={view.message} />
+              ? <Suspense fallback={<p className="bd-desc" role="status">Opening the form…</p>}><BookingForm autoFocus key={`${view.service}|${view.eventType ?? ''}|${view.eventDate ?? ''}|${view.message ?? ''}`} initialService={view.service} initialEventType={view.eventType} initialEventDate={view.eventDate} initialMessage={view.message} /></Suspense>
               : <MessageForm key={view.topic} topic={view.topic} initialMessage={view.message} />}
           </Dialog.Content>
         </Dialog.Portal>

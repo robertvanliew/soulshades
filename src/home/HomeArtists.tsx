@@ -1,11 +1,20 @@
+import { useRef, useState } from 'react';
 import Reveal from '../components/Reveal';
+import ShadesRail from '../components/ShadesRail';
 import { responsive } from '../lib/img';
+
+const WALL = [
+  { name: 'Julie Schatz', pic: '/nautadutilh-julie-violin-cathedral-nyc-640.webp', focus: '68% 40%' },
+  { name: 'DJ DX', pic: '/glasshouse-dj-dx-contentsquare-nyc-640.webp', focus: '40% 26%' },
+];
 
 /* The artists, as a gallery wall: wall text on the left, two portraits with
    their own labels. The bio is the same text as before, written to be quoted:
    keep it in step with the MusicGroup JSON-LD in index.html. Each portrait
    links to that artist's own site, which ranks for their name. */
 export default function HomeArtists() {
+  const [more, setMore] = useState(false); // phones only: the text is always in the page
+  const portraits = useRef<HTMLDivElement>(null);
   return (
     <section className="mx-artists" id="about" aria-labelledby="mx-artists-title">
       <div className="mx-wrap">
@@ -17,7 +26,7 @@ export default function HomeArtists() {
               multi-instrumentalist <span className="nobr">Julie Schatz</span>. Formed in 2024, they blend Deep House,
               Afro House, Jazz, R&amp;B and <span className="nobr">Hip-Hop</span>, playing DJ sets with live violin, vocals and keys on top.
             </p>
-            <div className="mx-wall-cols">
+            <div className="mx-wall-cols" data-short={!more || undefined}>
               <p>
                 Julie sings, writes and plays; DJ DX cuts, produces and raps. Mid-set, Julie lifts a violin
                 over DJ DX’s mix and the record stops being a record, which is why a Soul Shades booking reads
@@ -36,6 +45,7 @@ export default function HomeArtists() {
                 Glasshouse.
               </p>
             </div>
+            {!more && <button type="button" className="mx-wall-more" onClick={() => setMore(true)}>Read their story</button>}
           </Reveal>
           <dl className="mx-facts mx-artists-facts">
             <div><dt>Artists</dt><dd>DJ DX, DJ, turntablist and producer. Julie Schatz, violin, piano and vocals.</dd></div>
@@ -47,7 +57,7 @@ export default function HomeArtists() {
           </dl>
         </div>
 
-        <div className="mx-portraits">
+        <div className="mx-portraits" ref={portraits}>
           <Reveal as="article" className="mx-portrait">
             <a href="https://julieschatzmusic.com/" target="_blank" rel="noopener" aria-label="Julie Schatz: visit julieschatzmusic.com (opens in a new tab)">
               <span className="mx-portrait-photo">
@@ -83,6 +93,7 @@ export default function HomeArtists() {
             </a>
           </Reveal>
         </div>
+        <ShadesRail row={portraits} items={WALL} id="wall" />
       </div>
     </section>
   );

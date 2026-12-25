@@ -13,7 +13,7 @@
    The browser still loads the same app on top and takes over the page, so
    nothing changes for visitors. If any page fails to render, the build fails
    rather than shipping a site with missing pages. */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { createServer } from 'vite';
@@ -35,27 +35,67 @@ function split(rendered) {
   return { head: rendered.slice(0, at), body: rendered.slice(at) };
 }
 
-function page(rendered) {
+/* The files each page needs beyond the first script, so they are asked for at
+   once instead of one after another. */
+const manifest = JSON.parse(readFileSync(join(dist, '.vite', 'manifest.json'), 'utf8'));
+rmSync(join(dist, '.vite'), { recursive: true }); // only needed here, not on the site
+const entry = Object.values(manifest).find(c => c.isEntry);
+const routes = [...readFileSync(join(root, 'src', 'routes.tsx'), 'utf8').matchAll(/\['([^']+)', page\(\(\) => import\('\.\/([^']+)'\)/g)].map(m => [m[1], `src/${m[2]}.tsx`]);
+function codeFor(path) {
+  const hit = routes.find(([p]) => p === path || (p.includes(':') && path.startsWith(p.split(':')[0]))) ?? routes.find(([p]) => p === '*');
+  if (!manifest[hit[1]]) throw new Error(`no built code for ${path} (${hit[1]})`);
+  const files = new Set(), walk = k => { const c = manifest[k]; if (!c || c.isEntry || files.has(c.file)) return; files.add(c.file); (c.imports ?? []).forEach(walk); };
+  walk(hit[1]); (entry.imports ?? []).forEach(walk);
+  return [`/${entry.file}`, ...[...files].map(f => `/${f}`)];
+}
+
+/* On a slow phone the scripts used to share the line with the stylesheet, and
+   nothing shows until the styles are in. A plain script waits for the
+   stylesheets above it, so this one asks for the code only once the page can
+   be seen. */
+const codeAfterStyles = path => `<script>(function(d){if(location.hash)d.getElementById("root").removeAttribute("data-saved");${JSON.stringify(codeFor(path))}.forEach(function(u,i){var l=d.createElement("link");l.rel="modulepreload";l.crossOrigin="";l.href=u;d.head.appendChild(l);if(!i){var s=d.createElement("script");s.type="module";s.crossOrigin="";s.src=u;d.head.appendChild(s)}})})(document)</script>`;
+
+/* On a phone, the saved page used to fetch every video cover and the opening
+   film before it had its own styles. The app adds them back as it starts, and
+   search engines get each video from the page's VideoObject data. A video
+   page keeps its first cover: that is what the visitor came for. */
+function lighten(body, path) {
+  let keep = /^\/(videos\/|get-up)/.test(path) ? 1 : 0;
+  return body.replace(/<video\b[^>]*>[\s\S]*?<\/video>/g, v => {
+    const cover = keep > 0 && / poster="/.test(v);
+    if (cover) keep--;
+    return v.replace(/<source\b[^>]*>/g, '').replace(/^<video\b[^>]*>/, tag => {
+      const t = tag.replace(/ (?:src|preload|autoplay)="[^"]*"/gi, '');
+      return cover ? t : t.replace(/ poster="[^"]*"/, '');
+    });
+  });
+}
+
+function page(rendered, path) {
   let { head, body } = split(rendered);
   // Page-specific tags are marked so the app removes them before adding its
   // own (src/main.tsx); image preload hints are left alone.
   head = head.replace(/<(title|meta|link rel="canonical")/g, '<$1 data-rh="true"').replace(/<title data-rh="true">/, '<title data-rh="true">');
   // Scroll-reveal sections render hidden until JavaScript animates them in.
   // In the static file they are shown, so the text is visible without scripts.
+  body = lighten(body, path);
   body = body.replace(/style="opacity:0(?:;transform:[^";]+)?"/g, '');
   return template
     // drop the home page's static tags; this page brings its own
     .replace(/\s*<(?:title|meta|link) data-rh="true"[^>]*>(?:[^<]*<\/title>)?/g, '')
     .replace('</head>', `    ${head}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+    .replace(/\s*<script type="module" crossorigin src="[^"]*"><\/script>/, '')
+    .replace(/\s*<link rel="modulepreload" crossorigin href="[^"]*">/g, '')
+    .replace('<div id="root"></div>', () => `<div id="root" data-saved>${body}</div>\n    ${codeAfterStyles(path)}`);
 }
 
 let failed = false;
 try {
-  const { render, PRERENDER_PATHS } = await vite.ssrLoadModule('/src/entry-server.tsx');
+  const { render, preloadAll, PRERENDER_PATHS } = await vite.ssrLoadModule('/src/entry-server.tsx');
+  await preloadAll();
   const targets = [...PRERENDER_PATHS.map(p => [p, p === '/' ? 'index.html' : `${p.slice(1)}.html`]), ['/this-page-does-not-exist', '404.html']];
   for (const [path, file] of targets) {
-    const html = page(render(path));
+    const html = page(render(path), path);
     const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     const titles = (html.match(/<title/g) || []).length;
     if (titles !== 1 || !html.includes('<h1') || text.length < 300) {

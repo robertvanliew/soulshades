@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 
 /* The time and the sky in New York right now, worked out in the browser from
-   the sun's position. No weather service and nothing sent anywhere.
+   the sun's position, with nothing sent anywhere.
    ?sky=18:30 shows the site at that time, for checking and for sharing. */
 export type Phase = 'dawn' | 'day' | 'golden' | 'dusk' | 'night';
-export type Sky = { phase: Phase; time: string; note: string };
+export type Sky = { phase: Phase; time: string; note: string; sun: { altitude: number; azimuth: number }; moon: number;
+  /** How far the sun has come from sunrise to sunset, or the night from sunset to sunrise. */
+  pass: { day: boolean; at: number }; now: number };
 
 const LAT = 40.7128 * Math.PI / 180, LON = -74.006;
 const ny = (d: Date, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', ...o }).format(d);
@@ -22,12 +24,27 @@ export function sunTimes(now: Date) {
   return { rise: at(ha), set: at(-ha) };
 }
 
+/** Where the sun stands over New York, in degrees: height, and direction from north through east. */
+export function sunAt(now: Date) {
+  const { rise, set } = sunTimes(now), noon = (rise.getTime() + set.getTime()) / 2;
+  const day = (now.getTime() - Date.UTC(now.getUTCFullYear(), 0, 1)) / 864e5;
+  const dec = -23.44 * Math.PI / 180 * Math.cos(2 * Math.PI / 365.25 * (day + 10));
+  const h = (now.getTime() - noon) / 864e5 * 2 * Math.PI;
+  const alt = Math.asin(Math.sin(LAT) * Math.sin(dec) + Math.cos(LAT) * Math.cos(dec) * Math.cos(h));
+  const az = Math.atan2(-Math.cos(dec) * Math.sin(h), Math.sin(dec) * Math.cos(LAT) - Math.cos(dec) * Math.cos(h) * Math.sin(LAT));
+  return { altitude: alt * 180 / Math.PI, azimuth: (az * 180 / Math.PI + 360) % 360 };
+}
+/** The moon's age as a share of its cycle: 0 new, 0.5 full. Counted from the new moon of January 6, 2000. */
+export const moonAt = (now: Date) => ((now.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5 / 29.530588853 % 1 + 1) % 1;
+
 export function skyAt(now: Date): Sky {
   const { rise, set } = sunTimes(now);
   const r = (now.getTime() - rise.getTime()) / 6e4, s = (now.getTime() - set.getTime()) / 6e4;
   const phase: Phase = r < -35 ? 'night' : r < 45 ? 'dawn' : s < -70 ? 'day' : s < 5 ? 'golden' : s < 45 ? 'dusk' : 'night';
   const note = r < 0 ? `Sunrise at ${show(rise)}` : s < 0 ? `Sunset at ${show(set)}` : `Sun went down at ${show(set)}`;
-  return { phase, time: show(now), note };
+  const long = (set.getTime() - rise.getTime()) / 6e4, day = r >= 0 && s < 0;
+  const pass = { day, at: day ? r / long : s >= 0 ? s / (1440 - long) : 1 + r / (1440 - long) };
+  return { phase, time: show(now), note, sun: sunAt(now), moon: moonAt(now), pass, now: now.getTime() };
 }
 
 function current() {
@@ -40,14 +57,21 @@ function current() {
   return skyAt(now);
 }
 
+let shown: Sky | null = null;
+const hear = new Set<() => void>();
+/** Puts the page under another hour's light; null goes back to now. */
+export function showSky(sky: Sky | null) { shown = sky; hear.forEach(f => f()); }
+
 /** Null until the page is running, so the saved HTML never claims a time. */
 export function useNewYorkSky() {
   const [sky, setSky] = useState<Sky | null>(null);
+  const [other, setOther] = useState<Sky | null>(null);
   useEffect(() => {
     const set = () => setSky(current());
     set();
-    const t = setInterval(set, 20_000);
-    return () => clearInterval(t);
+    const t = setInterval(set, 20_000), f = () => setOther(shown);
+    hear.add(f);
+    return () => { clearInterval(t); hear.delete(f); };
   }, []);
-  return sky;
+  return { sky, light: (other ?? sky)?.phase, playing: !!other };
 }

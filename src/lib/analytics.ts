@@ -153,6 +153,12 @@ function disableTracking() {
   if (GA_ID) w[`ga-disable-${GA_ID}`] = true;
 }
 
+/** Pages can be made ready before they are opened (index.html): count only pages someone sees. */
+export function whenSeen(fn: () => void) {
+  if ((document as Document & { prerendering?: boolean }).prerendering) document.addEventListener('prerenderingchange', fn, { once: true });
+  else fn();
+}
+
 /** Call once at startup: loads tracking if this visitor already said yes. */
 export function initAnalytics() {
   if (TRACKING_CONFIGURED && getConsent() === 'granted') loadTracking();

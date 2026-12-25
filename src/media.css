@@ -432,13 +432,7 @@
 /* ── Photos can't be dragged or long-pressed to save (src/components/ImageGuard.tsx) ── */
 img, video { -webkit-touch-callout: none; -webkit-user-drag: none; }
 .lb-hit { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
-.guard {
-  position: fixed; left: 50%; bottom: 28px; z-index: 1500; width: max-content; max-width: calc(100vw - 32px); padding: 13px 20px; border-radius: 14px;
-  background: #f3ece3; color: #1b1712; font-family: var(--font-body); font-size: 15px; line-height: 1.4; pointer-events: none;
-  opacity: 0; transform: translate(-50%, 8px); transition: opacity 180ms ease, transform 180ms var(--ease-out);
-}
-.guard[data-on] { opacity: 1; transform: translate(-50%, 0); }
-@media (prefers-reduced-motion: reduce) { .shr-menu { animation: none; } .guard { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .shr-menu { animation: none; } }
 
 /* ── Guide tables and notes on the booking pages (cream, like the Met guide) ── */
 .sp.met .sp-block, .sp.met .sp-cta { margin-top: 96px; }

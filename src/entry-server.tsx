@@ -1,7 +1,8 @@
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import AppRoutes, { PRERENDER_PATHS } from './routes';
+import AppRoutes, { preloadAll } from './routes';
+import { PRERENDER_PATHS } from './prerenderPaths';
 import { CartProvider } from './components/CartContext';
 import { PlayerProvider } from './components/PlayerContext';
 
@@ -9,7 +10,7 @@ import { PlayerProvider } from './components/PlayerContext';
    browser would, as a string, so the HTML file for each page already contains
    its text, headings and links. Crawlers that don't run JavaScript — most AI
    search bots and every link-preview service — read that directly. */
-export { PRERENDER_PATHS };
+export { PRERENDER_PATHS, preloadAll };
 
 export function render(path: string): string {
   return renderToString(

@@ -225,6 +225,7 @@ function Panel({ slug, active, onActive, onBook }: { slug: MediaSlug; active: st
           <div><dt>Date</dt><dd>{ev.date}</dd></div>
           <div><dt>Place</dt><dd>{ev.place}<br />{ev.area}</dd></div>
           {m.seconds && <div><dt>Length</dt><dd>{m.seconds} seconds</dd></div>}
+          {m.sound && <div><dt>Sound</dt><dd>{m.sound} <a href="/get-up">Hear Get Up</a></dd></div>}
           <div><dt>Credit</dt><dd>{creditOf(m)}</dd></div>
           <div><dt>Rights</dt><dd>{m.courtesy ? 'Shown with permission. Not ours to license.' : copyrightLine(holder, yearOf(m))}</dd></div>
         </dl>

@@ -241,6 +241,8 @@ export type Media = {
   /** Who lent us the picture. Not ours: shown with permission, credited to
       them, never licensed or stamped with our rights. */
   courtesy?: string;
+  /** What a video’s soundtrack is, when it isn’t all recorded on the night. */
+  sound?: string;
 };
 
 export const MEDIA = {
@@ -460,6 +462,7 @@ export const MEDIA = {
     kind: 'video', src: '/videos/glasshouse-contentsquare-nyc.mp4', preview: '/videos/glasshouse-contentsquare-nyc-preview.mp4', poster: '/glasshouse-contentsquare-poster.jpg', w: 720, h: 1280, seconds: 36, event: 'contentsquare', people: ['djdx'], uploaded: '2026-11-13',
     alt: 'The evening reception at Contentsquare CX Circle NYC: a full room of guests at The Glasshouse, then DJ DX at the decks by the windows at dusk',
     cap: 'On the floor during the reception',
+    sound: '“Get Up” by Soul Shades over the crowd, then the live set once DJ DX is on screen.',
     title: 'DJ and live violin at Contentsquare CX Circle NYC, The Glasshouse, 1,000+ guests',
     story: [
       'The sessions were giving way to networking. More than 1,000 guests were at Contentsquare’s evening reception, moving between the stands, the bar and each other.',

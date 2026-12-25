@@ -1,4 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { HeadObjectCommand, S3Client } from '@aws-sdk/client-s3'
 import Stripe from 'stripe';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
@@ -29,7 +30,28 @@ const TRACKS: Record<string, { title: string; file: string }> = {
   '112': { title: 'The Way You x Everybody x Never x Beso', file: 'Soul Shades DJ Mixes/Soul Shades - The Way You  x Everybody  x Never x Beso by (DJ DX & Julie Schatz).wav' },
   '113': { title: 'Unthinkable x Life Gets Hard', file: 'Soul Shades DJ Mixes/Soul Shades - Unthinkable x Life Gets Hard by (DJ DX & Julie Schatz).wav' },
   '114': { title: 'Addicted x Give Me The Night', file: "Soul Shades DJ Mixes/Soul Shades - 'Addicted' Chainsmokers x 'Give me the night' (Remix).wav" },
+  '115': { title: 'Get Up', file: 'Soul Shades DJ Mixes/Soul Shades, DJ DX, Julie Schatz - Get Up.mp3' },
 };
+
+/* Before anyone pays, make sure the files they will be sent are there. Only a
+   clear "not found" stops the sale; any other trouble reaching storage is
+   logged, because the links in the email are made separately. */
+const r2 = new S3Client({
+  region: 'auto',
+  endpoint: process.env.R2_ENDPOINT,
+  forcePathStyle: true,
+  credentials: { accessKeyId: process.env.R2_ACCESS_KEY_ID!, secretAccessKey: process.env.R2_SECRET_ACCESS_KEY! },
+})
+const BUCKET = process.env.R2_BUCKET_NAME || 'djdx-masters'
+async function missing(ids: string[]): Promise<string[]> {
+  const found = await Promise.all(ids.map(id =>
+    r2.send(new HeadObjectCommand({ Bucket: BUCKET, Key: TRACKS[id].file }), { abortSignal: AbortSignal.timeout(4000) }).then(() => true, err => {
+      const gone = err?.$metadata?.httpStatusCode === 404
+      console.error(gone ? 'File missing from storage:' : 'Storage check failed:', TRACKS[id].file, gone ? '' : err)
+      return !gone
+    })))
+  return ids.filter((_, i) => !found[i])
+}
 
 /** Only our own pages may start a checkout (stops other sites calling this). */
 function allowedOrigin(origin: string | undefined): boolean {
@@ -90,6 +112,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const minRequiredAmount = trackIds.length * 3;
   if (!amount || typeof amount !== 'number' || amount < minRequiredAmount || amount > 500) {
     return res.status(400).json({ error: 'Invalid amount' })
+  }
+
+  const gone = await missing(trackIds)
+  if (gone.length) {
+    return res.status(409).json({ error: `${gone.map(id => `“${TRACKS[id].title}”`).join(' and ')} can’t be bought just yet. You haven’t been charged. Take it out of the cart to buy the rest, or try again soon.` })
   }
 
   try {

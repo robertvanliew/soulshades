@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type RefObject } from 'react';
 import { loadWave, sample, type Wave } from '../lib/soundwave';
 import SoundBars from './SoundBars';
+import VolumeMeter from './VolumeMeter';
+import { useVolume } from '../lib/volume';
 import { momentsOf } from '../data/moments';
 import { SoulShadesMark } from './Wordmarks';
 import './film.css';
@@ -62,7 +64,7 @@ export default function SoundFilm({ film, onFrame, autoPlay = false, loop = fals
   const frameCb = useRef(onFrame);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
-  const [muted, setMuted] = useState(false);
+  const { level, muted } = useVolume();
   const [failed, setFailed] = useState(false);
 
   useEffect(() => { frameCb.current = onFrame; momentCb.current = onMoment; }, [onFrame, onMoment]);
@@ -155,6 +157,8 @@ export default function SoundFilm({ film, onFrame, autoPlay = false, loop = fals
     return () => cancelAnimationFrame(raf);
   }, [playing, started, draw, light]);
   useEffect(() => () => frameCb.current?.(null), []);
+
+  useEffect(() => { const v = video.current; if (v) { v.volume = level; v.muted = muted; } }, [level, muted]);
 
   // Only one thing on the page plays sound at a time.
   useEffect(() => {
@@ -265,12 +269,8 @@ export default function SoundFilm({ film, onFrame, autoPlay = false, loop = fals
           />
         </div>
         <span className="film-time" ref={time}>{`0:00 / ${clock(film.seconds)}`}</span>
-        <button type="button" className="film-btn" onClick={() => { const v = video.current; if (v) { v.muted = !v.muted; setMuted(v.muted); } }} aria-pressed={muted} aria-label="Mute">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" />{muted ? <path d="M16 9.5l5 5M21 9.5l-5 5" /> : <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11" />}
-          </svg>
-        </button>
-        <button type="button" className="film-btn" onClick={fullscreen} aria-label="Full screen">
+        <VolumeMeter video={() => video.current} src={film.src} playing={playing} />
+        <button type="button" className="film-btn film-full" onClick={fullscreen} aria-label="Full screen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
         </button>
       </div>

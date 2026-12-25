@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import SoundFilm, { type Film, type LevelAt } from '../components/SoundFilm';
+import ShadesRail from '../components/ShadesRail';
 import SoundTitle from '../components/SoundTitle';
 import { media } from '../data/media';
 import { responsive } from '../lib/img';
@@ -26,7 +27,11 @@ const PROGRAMME: Item[] = [
   ...YOUTUBE_FILMS.map(v => ({ name: v.name, line: `${v.line}, ${clock(v.seconds)}`, pic: v.cover, youtube: v.id, page: { href: `https://www.youtube.com/watch?v=${v.id}`, label: 'Watch on YouTube' } })),
 ];
 
+const small = (src: string) => responsive(src, '').srcSet?.split(' ')[0] ?? src;
+const REEL = PROGRAMME.map(p => ({ name: p.name, pic: small(p.pic), focus: p.focus }));
+
 export default function ScreeningRoom() {
+  const reel = useRef<HTMLUListElement>(null);
   const [on, setOn] = useState(0);
   const title = useRef<((level: LevelAt | null) => void) | null>(null);
   const glow = useRef<HTMLCanvasElement>(null);
@@ -61,7 +66,7 @@ export default function ScreeningRoom() {
         </p>
       </div>
 
-      <ul className="mx-programme" aria-label="Choose a film">
+      <ul className="mx-programme" ref={reel} aria-label="Choose a film">
         {PROGRAMME.map((p, i) => (
           <li key={p.name}>
             <button type="button" aria-pressed={i === on} onClick={() => setOn(i)}>
@@ -72,6 +77,7 @@ export default function ScreeningRoom() {
           </li>
         ))}
       </ul>
+      <ShadesRail row={reel} items={REEL} id="reel" />
     </section>
   );
 }
