@@ -27,7 +27,8 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
 // holds the DJ DX masters.) Same list in api/create-checkout.ts and
 // api/webhook.ts — Vercel doesn't bundle shared files between functions here —
 // and it must match src/catalog.ts.
-const TRACKS: Record<string, { title: string; file: string }> = {
+// saveAs: the name buyers' downloads get, when the stored file's name isn't fit to show.
+const TRACKS: Record<string, { title: string; file: string; saveAs?: string }> = {
   '101': { title: 'Wait For Me', file: 'Soul Shades DJ Mixes/Soul Shades, DJ DX, Julie Schatz - Wait For Me.mp3' },
   '102': { title: 'Beyond Your Mind', file: 'Soul Shades DJ Mixes/Soul Shades, Julie Schatz, DJ DX - Beyond Your Mind.mp3' },
   '103': { title: 'Buzz In London', file: 'Soul Shades DJ Mixes/Soul Shades - Buzz In London ft. (DJ DX & Julie Schatz).wav' },
@@ -42,7 +43,7 @@ const TRACKS: Record<string, { title: string; file: string }> = {
   '112': { title: 'The Way You x Everybody x Never x Beso', file: 'Soul Shades DJ Mixes/Soul Shades - The Way You  x Everybody  x Never x Beso by (DJ DX & Julie Schatz).wav' },
   '113': { title: 'Unthinkable x Life Gets Hard', file: 'Soul Shades DJ Mixes/Soul Shades - Unthinkable x Life Gets Hard by (DJ DX & Julie Schatz).wav' },
   '114': { title: 'Addicted x Give Me The Night', file: "Soul Shades DJ Mixes/Soul Shades - 'Addicted' Chainsmokers x 'Give me the night' (Remix).wav" },
-  '115': { title: 'Get Up', file: 'Soul Shades DJ Mixes/Soul Shades, DJ DX, Julie Schatz - Get Up.mp3' },
+  '115': { title: 'Get Up', file: 'Soul Shades DJ Mixes/Soul Shades,Julie Schatz,DJ DX - Get Up (Master Fixed).mp3', saveAs: 'Soul Shades, DJ DX, Julie Schatz - Get Up.mp3' },
 };
 
 // Set in Vercel. The DJ DX site sells the same files from its bucket
@@ -89,7 +90,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const session = event.data.object as Stripe.Checkout.Session;
 
-  const trackIdsStr = session.metadata?.trackIds
+  // The DJ DX site sells through the same Stripe account and sends its own
+  // emails, so only orders placed in this store are answered here. "trackIds"
+  // is the old name, still on checkouts opened before the change.
+  const fromDjdx = /^https:\/\/(www\.)?djdxmusic\.com(\/|$)/.test(session.success_url || '')
+  const trackIdsStr = session.metadata?.soulShadesTrackIds || (fromDjdx ? undefined : session.metadata?.trackIds)
+  if (fromDjdx && !trackIdsStr) {
+    return res.status(200).json({ received: true, skipped: 'DJ DX order' })
+  }
   const customerEmailRaw = session.metadata?.customerEmail || session.customer_details?.email
   const customerNameRaw = session.metadata?.customerName || session.customer_details?.name || 'Music Fan'
 
@@ -119,7 +127,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       r2FileNames.map(async (fileName, index) => {
         const title = trackTitles[index] || formatTrackName(trackIds[index]);
         // Extract the raw filename for the download attachment
-        const attachmentName = fileName.split('/').pop()?.replace(/"/g, '') || 'soulshades-track.wav';
+        const attachmentName = TRACKS[trackIds[index]].saveAs || fileName.split('/').pop()?.replace(/"/g, '') || 'soulshades-track.wav';
 
         const command = new GetObjectCommand({
           Bucket: BUCKET,

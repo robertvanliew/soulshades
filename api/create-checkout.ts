@@ -30,7 +30,7 @@ const TRACKS: Record<string, { title: string; file: string }> = {
   '112': { title: 'The Way You x Everybody x Never x Beso', file: 'Soul Shades DJ Mixes/Soul Shades - The Way You  x Everybody  x Never x Beso by (DJ DX & Julie Schatz).wav' },
   '113': { title: 'Unthinkable x Life Gets Hard', file: 'Soul Shades DJ Mixes/Soul Shades - Unthinkable x Life Gets Hard by (DJ DX & Julie Schatz).wav' },
   '114': { title: 'Addicted x Give Me The Night', file: "Soul Shades DJ Mixes/Soul Shades - 'Addicted' Chainsmokers x 'Give me the night' (Remix).wav" },
-  '115': { title: 'Get Up', file: 'Soul Shades DJ Mixes/Soul Shades, DJ DX, Julie Schatz - Get Up.mp3' },
+  '115': { title: 'Get Up', file: 'Soul Shades DJ Mixes/Soul Shades,Julie Schatz,DJ DX - Get Up (Master Fixed).mp3' },
 };
 
 /* Before anyone pays, make sure the files they will be sent are there. For
@@ -167,8 +167,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       success_url: `${siteUrl}/thank-you`,
       cancel_url: `${siteUrl}/#catalog`,
       // Only track numbers are stored; the webhook looks up the files.
+      // The DJ DX site shares this Stripe account, so its webhook hears about
+      // this sale too, and it emails any order that carries "trackIds". This
+      // store uses its own name for the list so each buyer gets one email.
       metadata: {
-        trackIds: trackIds.join(','),
+        soulShadesTrackIds: trackIds.join(','),
         customerEmail: email,
         customerName: cleanName,
       },
