@@ -6074,6 +6074,13 @@ html { scrollbar-width: auto; scrollbar-color: #8A6240 #0f0b07; }
 @media (max-width: 520px) {
   .cookie { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 18px; }
 }
+/* Wide screens: one slim row along the bottom, clear of the page's main buttons. */
+@media (min-width: 960px) {
+  .cookie { right: 20px; bottom: 12px; width: auto; display: flex; align-items: center; gap: 20px; padding: 9px 10px 9px 20px; }
+  .cookie-title { flex: none; }
+  .cookie-text { flex: 1; margin-top: 0; }
+  .cookie-actions { flex: none; margin-top: 0; }
+}
 
 /* ── Service landing pages (/dj-violin-duo-nyc, /corporate-event-entertainment-nyc) ── */
 .sp { max-width: var(--wrap); margin: 0 auto; }

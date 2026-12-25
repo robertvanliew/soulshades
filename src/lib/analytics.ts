@@ -1,12 +1,12 @@
 /* Analytics and ad pixels, loaded only after the visitor says yes.
 
    Each platform switches on by itself when its ID is set in the environment
-   (Vercel → Settings → Environment Variables); with none set, nothing loads,
-   no cookie is written and the cookie banner never appears.
+   (Vercel → Settings → Environment Variables). Nothing loads and no cookie is
+   written until the visitor accepts.
 
      VITE_GA_ID            Google Analytics 4      e.g. G-XXXXXXXXXX
      VITE_GOOGLE_ADS_ID    Google Ads              e.g. AW-XXXXXXXXXX
-     VITE_META_PIXEL_ID    Meta (Facebook/Instagram) pixel
+     VITE_META_PIXEL_ID    Meta (Facebook/Instagram) pixel; the site's own is built in below
      VITE_TIKTOK_PIXEL_ID  TikTok pixel
 
    Consent is stored in this browser only. A browser sending the Global
@@ -14,13 +14,14 @@
 
 const GA_ID: string | undefined = import.meta.env.VITE_GA_ID || undefined;
 const ADS_ID: string | undefined = import.meta.env.VITE_GOOGLE_ADS_ID || undefined;
-const META_ID: string | undefined = import.meta.env.VITE_META_PIXEL_ID || undefined;
+// The Soul Shades pixel. It is a public ID, so it lives here; the variable overrides it.
+const META_ID: string | undefined = import.meta.env.VITE_META_PIXEL_ID || '4431468413832652';
 const TIKTOK_ID: string | undefined = import.meta.env.VITE_TIKTOK_PIXEL_ID || undefined;
 
 /** True when at least one tracking ID is configured. */
 export const TRACKING_CONFIGURED = Boolean(GA_ID || ADS_ID || META_ID || TIKTOK_ID);
 
-type Fbq = ((...args: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue?: unknown[]; loaded?: boolean; version?: string };
+type Fbq = ((...args: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue?: unknown[]; loaded?: boolean; version?: string; push?: unknown; disablePushState?: boolean };
 type Ttq = unknown[] & {
   methods: string[];
   setAndDefer: (t: unknown, e: string) => void;
@@ -66,6 +67,7 @@ export function getConsent(): Consent | null {
 export function setConsent(choice: Consent) {
   try { localStorage.setItem(KEY, JSON.stringify({ choice, at: new Date().toISOString() })); } catch { /* private mode: ask again next visit */ }
   window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: choice }));
+  window.fbq?.('consent', choice === 'granted' ? 'grant' : 'revoke');
   if (choice === 'granted') loadTracking();
   else disableTracking();
 }
@@ -106,9 +108,14 @@ function loadMeta() {
   fbq.queue = [];
   fbq.loaded = true;
   fbq.version = '2.0';
+  fbq.push = fbq;
+  // Meta counts route changes by itself too; trackPageView() is the single source.
+  fbq.disablePushState = true;
   window.fbq = fbq;
   window._fbq = fbq;
   script('https://connect.facebook.net/en_US/fbevents.js');
+  // Off: Meta otherwise also records every button pressed. We send page views and inquiries only.
+  fbq('set', 'autoConfig', false, META_ID);
   fbq('init', META_ID);
 }
 
@@ -147,8 +154,8 @@ function loadTracking() {
 }
 
 function disableTracking() {
-  // Stops Google from sending further hits in this tab; the other pixels
-  // stop with the next page load because they are never loaded again.
+  // Stops Google from sending further hits in this tab (setConsent stops Meta);
+  // TikTok stops with the next page load because it is never loaded again.
   const w = window as unknown as Record<string, unknown>;
   if (GA_ID) w[`ga-disable-${GA_ID}`] = true;
 }
