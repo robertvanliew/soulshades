@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { HeadObjectCommand, S3Client } from '@aws-sdk/client-s3'
+import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3'
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import Stripe from 'stripe';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
@@ -45,13 +46,26 @@ const r2 = new S3Client({
   credentials: { accessKeyId: process.env.R2_ACCESS_KEY_ID!, secretAccessKey: process.env.R2_SECRET_ACCESS_KEY! },
 })
 const BUCKET = process.env.R2_BUCKET_NAME || 'djdx-masters'
+/** Asks for the first byte through a signed link, exactly how a buyer downloads.
+    (A signed HEAD request is refused by this storage key; signed links work.) */
+async function inStorage(file: string): Promise<boolean | 'unknown'> {
+  try {
+    const url = await getSignedUrl(r2, new GetObjectCommand({ Bucket: BUCKET, Key: file }), { expiresIn: 60 })
+    const r = await fetch(url, { headers: { Range: 'bytes=0-0' }, signal: AbortSignal.timeout(4000) })
+    if (r.ok) { await r.body?.cancel(); return true }
+    const reason = (await r.text()).match(/<Code>([^<]+)/)?.[1] || ''
+    console.error(r.status === 404 ? 'File missing from storage:' : 'Storage check failed:', file, r.status, reason)
+    return r.status === 404 ? false : 'unknown'
+  } catch (err) {
+    console.error('Storage check failed:', file, err instanceof Error ? err.message : err)
+    return 'unknown'
+  }
+}
 async function missing(ids: string[]): Promise<string[]> {
-  const found = await Promise.all(ids.map(id =>
-    r2.send(new HeadObjectCommand({ Bucket: BUCKET, Key: TRACKS[id].file }), { abortSignal: AbortSignal.timeout(4000) }).then(() => true, err => {
-      const gone = err?.$metadata?.httpStatusCode === 404
-      console.error(gone ? 'File missing from storage:' : 'Storage check failed:', TRACKS[id].file, gone ? '' : err)
-      return !gone && !UNPROVEN.has(id)
-    })))
+  const found = await Promise.all(ids.map(async id => {
+    const there = await inStorage(TRACKS[id].file)
+    return there === 'unknown' ? !UNPROVEN.has(id) : there
+  }))
   return ids.filter((_, i) => !found[i])
 }
 
