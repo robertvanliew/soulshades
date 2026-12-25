@@ -33,9 +33,11 @@ const TRACKS: Record<string, { title: string; file: string }> = {
   '115': { title: 'Get Up', file: 'Soul Shades DJ Mixes/Soul Shades, DJ DX, Julie Schatz - Get Up.mp3' },
 };
 
-/* Before anyone pays, make sure the files they will be sent are there. Only a
-   clear "not found" stops the sale; any other trouble reaching storage is
-   logged, because the links in the email are made separately. */
+/* Before anyone pays, make sure the files they will be sent are there. For
+   songs known to be there, only a clear "not found" stops the sale; any other
+   trouble reaching storage is logged. A song in UNPROVEN sells only when storage
+   says yes. Take it off the list once a real order has been delivered. */
+const UNPROVEN = new Set(['115'])
 const r2 = new S3Client({
   region: 'auto',
   endpoint: process.env.R2_ENDPOINT,
@@ -48,7 +50,7 @@ async function missing(ids: string[]): Promise<string[]> {
     r2.send(new HeadObjectCommand({ Bucket: BUCKET, Key: TRACKS[id].file }), { abortSignal: AbortSignal.timeout(4000) }).then(() => true, err => {
       const gone = err?.$metadata?.httpStatusCode === 404
       console.error(gone ? 'File missing from storage:' : 'Storage check failed:', TRACKS[id].file, gone ? '' : err)
-      return !gone
+      return !gone && !UNPROVEN.has(id)
     })))
   return ids.filter((_, i) => !found[i])
 }
